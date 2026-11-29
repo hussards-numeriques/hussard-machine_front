@@ -1,5 +1,16 @@
 # Calc Rush Front
 
+## [0.40.0] - 2026-11-29
+
+### Added
+
+- Install page `/app` (« Installer l'appli »): iPhone / Android tabs, pre-selected from the visitor's device, with step-by-step home-screen instructions (Safari → Share → Add to Home Screen, Chrome → ⋮ → Install app). App Store / Google Play buttons appear when `VITE_IOS_APP_URL` / `VITE_ANDROID_APP_URL` are set; otherwise a text-free "coming soon" illustration with a translated caption. Linked from the home page (hidden inside an installed app) and the footer, listed in the sitemap, with its own page title. Translated in all six languages.
+- Speaker button to mute / unmute sounds in one tap, in the header, the lobby and the in-game top bar.
+
+### Fixed
+
+- Sounds on iPhone (Safari and home-screen app) were mostly silent. Audio is now unlocked again on every tap after iOS suspends it (screen lock, app switch, notification). A silent buffer is played in the unlocking tap, a stuck audio context is replaced, stale sounds are dropped instead of played in a burst, and sounds play in silent mode on Safari 16.4+ (Audio Session `playback`).
+
 ## [0.39.4] - 2026-11-14
 
 ### Fixed
