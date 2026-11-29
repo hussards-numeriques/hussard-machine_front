@@ -21,6 +21,11 @@ export const Footer: React.FC = () => {
         >
           {t('footer.contact')}
         </a>
+        {import.meta.env.MODE !== 'mobile' && (
+          <Link to="/app" className="hover:text-primary transition-colors">
+            {t('footer.app')}
+          </Link>
+        )}
         <Link to="/terms-of-sale" className="hover:text-primary transition-colors">
           {t('footer.termsOfSale')}
         </Link>

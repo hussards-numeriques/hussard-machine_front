@@ -231,6 +231,11 @@ export const de = {
     legalNotice: 'Impressum',
     privacy: 'Datenschutz',
     rights: '© {{year}} Calc Rush. Alle Rechte vorbehalten.',
+    app: 'Die App',
+  },
+  soundToggle: {
+    mute: 'Ton ausschalten',
+    unmute: 'Ton einschalten',
   },
   header: {
     home: 'Startseite',
@@ -470,6 +475,53 @@ export const de = {
   },
   progression: {
     title: 'Fortschritt & Belohnungen',
+  },
+  install: {
+    title: 'App installieren',
+    intro:
+      'Füge Calc Rush zu deinem Home-Bildschirm hinzu: Die App öffnet sich dann im Vollbild, mit nur einem Tippen, wie deine anderen Apps.',
+    alreadyInstalled: 'Du nutzt Calc Rush schon über deinen Home-Bildschirm. Super gemacht!',
+    perks: {
+      fullscreen: 'Vollbild, ohne Browserleiste',
+      oneTap: 'Direkt vom Home-Bildschirm starten',
+      free: 'Kostenlos, nichts Großes zum Herunterladen',
+    },
+    platforms: 'Wähle dein Handy',
+    recommended: 'Empfohlen',
+    homeScreenTitle: 'Am einfachsten: der Home-Bildschirm',
+    comingSoon: 'Bald verfügbar',
+    homeLink: 'App auf deinem Handy installieren',
+    ios: {
+      tab: 'iPhone',
+      steps: {
+        browser: 'Öffne calc-rush.fr in <strong>Safari</strong>.',
+        share:
+          'Tippe auf die Schaltfläche <strong>Teilen</strong> <icon/> (unten am Bildschirm oder im Menü ··· je nach Version).',
+        add: 'Scrolle nach unten und wähle <strong>Zum Home-Bildschirm</strong>.',
+        confirm:
+          'Tippe auf <strong>Hinzufügen</strong>: Rushy wartet schon auf deinem Home-Bildschirm!',
+      },
+      storeTitle: 'Im App Store',
+      storeText: 'Du bevorzugst den App Store? Die Calc Rush App gibt es dort auch.',
+      storeCta: 'Laden im App Store',
+      comingSoonText:
+        'Die App kommt bald in den App Store. Bis dahin funktioniert der Home-Bildschirm genauso gut!',
+    },
+    android: {
+      tab: 'Android',
+      steps: {
+        browser: 'Öffne calc-rush.fr in <strong>Chrome</strong>.',
+        menu: 'Tippe oben rechts auf das Menü <strong>⋮</strong>.',
+        add: 'Wähle <strong>Zum Startbildschirm hinzufügen</strong> (oder <strong>App installieren</strong>).',
+        confirm:
+          'Bestätige mit <strong>Installieren</strong>: Rushy wartet schon auf deinem Startbildschirm!',
+      },
+      storeTitle: 'Bei Google Play',
+      storeText: 'Du bevorzugst Google Play? Die Calc Rush App gibt es dort auch.',
+      storeCta: 'Jetzt bei Google Play',
+      comingSoonText:
+        'Die App kommt bald zu Google Play. Bis dahin funktioniert der Startbildschirm genauso gut!',
+    },
   },
   grade: {
     progression: 'Fortschritt',

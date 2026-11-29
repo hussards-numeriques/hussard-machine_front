@@ -3,7 +3,7 @@ import { renderHook } from '@testing-library/react';
 import type { Answer } from '../types';
 
 const play = vi.fn();
-vi.mock('../services/sound', () => ({ soundPlayer: { play, unlock: vi.fn() } }));
+vi.mock('../services/sound', () => ({ soundPlayer: { play, unlock: vi.fn(), suspend: vi.fn() } }));
 
 const { useAnswerSound } = await import('./useAnswerSound');
 

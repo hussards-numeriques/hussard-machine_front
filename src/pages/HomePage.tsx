@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useGame } from '../contexts/useGame';
 import { useAuth } from '../contexts/useAuth';
 import { useSubscriptionStatus } from '../hooks/useSubscription';
@@ -7,11 +7,26 @@ import { Button } from '../components/Button';
 import { Input } from '../components/Input';
 import { Mascot } from '../components/Mascot';
 import { useShinySession } from '../hooks/useShinySession';
+import { isInstalledApp } from '../lib/installPlatform';
+import { DownloadIcon } from '../components/install/InstallIcons';
 import { resolveApiErrorMessage } from '../lib/labels';
 import { LEVELS, resolveLevelLabel } from '../lib/grades';
 import { Trans, useTranslation } from 'react-i18next';
 
 const DEFAULT_MAX_PLAYERS = 6;
+
+const InstallAppLink: React.FC = () => {
+  const { t } = useTranslation();
+  return (
+    <Link
+      to="/app"
+      className="inline-flex items-center gap-2 rounded-full border-2 border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-500 hover:border-primary hover:text-primary transition-colors"
+    >
+      <DownloadIcon className="h-4 w-4" />
+      {t('install.homeLink')}
+    </Link>
+  );
+};
 
 interface MenuChoiceProps extends React.ComponentProps<typeof Button> {
   label: string;
@@ -253,6 +268,8 @@ export const HomePage: React.FC = () => {
           </div>
         )}
       </div>
+
+      {!isInstalledApp() && <InstallAppLink />}
     </div>
   );
 };

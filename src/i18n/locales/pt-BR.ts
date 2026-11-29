@@ -231,6 +231,11 @@ export const ptBR = {
     legalNotice: 'Aviso legal',
     privacy: 'Privacidade',
     rights: '© {{year}} Calc Rush. Todos os direitos reservados.',
+    app: 'O app',
+  },
+  soundToggle: {
+    mute: 'Desativar o som',
+    unmute: 'Ativar o som',
   },
   header: {
     home: 'Início',
@@ -467,6 +472,53 @@ export const ptBR = {
   },
   progression: {
     title: 'Progresso e recompensas',
+  },
+  install: {
+    title: 'Instalar o app',
+    intro:
+      'Adicione o Calc Rush à sua Tela de Início: ele abre em tela cheia, com um toque, como os seus outros apps.',
+    alreadyInstalled: 'Você já usa o Calc Rush pela Tela de Início. Mandou bem!',
+    perks: {
+      fullscreen: 'Tela cheia, sem a barra do navegador',
+      oneTap: 'Abre direto da Tela de Início',
+      free: 'Grátis, nada pesado para baixar',
+    },
+    platforms: 'Escolha o seu celular',
+    recommended: 'Recomendado',
+    homeScreenTitle: 'O mais simples: a Tela de Início',
+    comingSoon: 'Em breve',
+    homeLink: 'Instalar o app no seu celular',
+    ios: {
+      tab: 'iPhone',
+      steps: {
+        browser: 'Abra calc-rush.fr no <strong>Safari</strong>.',
+        share:
+          'Toque no botão <strong>Compartilhar</strong> <icon/> (na parte de baixo da tela, ou no menu ··· dependendo da versão).',
+        add: 'Role a tela e escolha <strong>Adicionar à Tela de Início</strong>.',
+        confirm:
+          'Toque em <strong>Adicionar</strong>: o Rushy está esperando por você na sua Tela de Início!',
+      },
+      storeTitle: 'Na App Store',
+      storeText: 'Prefere a App Store? O app do Calc Rush está disponível por lá.',
+      storeCta: 'Baixar na App Store',
+      comingSoonText:
+        'O app chega em breve à App Store. Enquanto isso, a Tela de Início funciona muito bem!',
+    },
+    android: {
+      tab: 'Android',
+      steps: {
+        browser: 'Abra calc-rush.fr no <strong>Chrome</strong>.',
+        menu: 'Toque no menu <strong>⋮</strong> no canto superior direito.',
+        add: 'Escolha <strong>Adicionar à tela inicial</strong> (ou <strong>Instalar app</strong>).',
+        confirm:
+          'Confirme com <strong>Instalar</strong>: o Rushy está esperando por você na sua Tela de Início!',
+      },
+      storeTitle: 'No Google Play',
+      storeText: 'Prefere o Google Play? O app do Calc Rush está disponível por lá.',
+      storeCta: 'Disponível no Google Play',
+      comingSoonText:
+        'O app chega em breve ao Google Play. Enquanto isso, a Tela de Início funciona muito bem!',
+    },
   },
   grade: {
     progression: 'Progresso',

@@ -6,7 +6,14 @@ import { AuthProvider } from '../contexts/AuthProvider';
 import { GameProvider } from '../contexts/GameProvider';
 import { StreakProvider } from '../contexts/StreakProvider';
 
-const FOOTER_PATHS = new Set(['/', '/terms', '/terms-of-sale', '/legal-notice', '/privacy-policy']);
+const FOOTER_PATHS = new Set([
+  '/',
+  '/app',
+  '/terms',
+  '/terms-of-sale',
+  '/legal-notice',
+  '/privacy-policy',
+]);
 
 const PushRegistration =
   import.meta.env.MODE === 'mobile'

@@ -27,6 +27,7 @@ describe('isTitledPath', () => {
   it('recognises the public pages listed in the sitemap', () => {
     expect(isTitledPath('/terms-of-sale')).toBe(true);
     expect(isTitledPath('/legal-notice')).toBe(true);
+    expect(isTitledPath('/app')).toBe(true);
   });
 
   it('rejects other paths', () => {

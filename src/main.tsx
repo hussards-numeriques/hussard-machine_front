@@ -6,7 +6,8 @@ import './index.css';
 import './i18n';
 import App from './App.tsx';
 import { soundPlayer } from './services/sound';
-import { unlockOnFirstGesture } from './services/sound/unlockOnFirstGesture';
+import { unlockOnGesture } from './services/sound/unlockOnGesture';
+import { isSoundEnabled } from './hooks/useSoundEnabled';
 
 const sentryDsn: unknown = import.meta.env.VITE_SENTRY_DSN;
 if (typeof sentryDsn === 'string' && sentryDsn) {
@@ -23,7 +24,7 @@ if (typeof posthogKey === 'string' && posthogKey) {
   });
 }
 
-unlockOnFirstGesture(soundPlayer);
+unlockOnGesture(soundPlayer, isSoundEnabled);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -224,6 +224,11 @@ export const en = {
     legalNotice: 'Legal notice',
     privacy: 'Privacy',
     rights: '© {{year}} Calc Rush. All rights reserved.',
+    app: 'The app',
+  },
+  soundToggle: {
+    mute: 'Turn sound off',
+    unmute: 'Turn sound on',
   },
   header: {
     home: 'Home',
@@ -458,6 +463,52 @@ export const en = {
   },
   progression: {
     title: 'Progress & rewards',
+  },
+  install: {
+    title: 'Install the app',
+    intro:
+      'Add Calc Rush to your home screen: it opens full screen, in one tap, like your other apps.',
+    alreadyInstalled: 'You already use Calc Rush from your home screen. Well done!',
+    perks: {
+      fullscreen: 'Full screen, no browser bar',
+      oneTap: 'Launch straight from the home screen',
+      free: 'Free, nothing heavy to download',
+    },
+    platforms: 'Choose your phone',
+    recommended: 'Recommended',
+    homeScreenTitle: 'The easiest: the home screen',
+    comingSoon: 'Coming soon',
+    homeLink: 'Install the app on your phone',
+    ios: {
+      tab: 'iPhone',
+      steps: {
+        browser: 'Open calc-rush.fr in <strong>Safari</strong>.',
+        share:
+          'Tap the <strong>Share</strong> button <icon/> (at the bottom of the screen, or in the ··· menu depending on your version).',
+        add: 'Scroll down and choose <strong>Add to Home Screen</strong>.',
+        confirm: 'Tap <strong>Add</strong>: Rushy is waiting for you on your home screen!',
+      },
+      storeTitle: 'On the App Store',
+      storeText: 'Prefer the App Store? The Calc Rush app is available there.',
+      storeCta: 'Download on the App Store',
+      comingSoonText:
+        'The app is coming soon to the App Store. In the meantime, the home screen works just as well!',
+    },
+    android: {
+      tab: 'Android',
+      steps: {
+        browser: 'Open calc-rush.fr in <strong>Chrome</strong>.',
+        menu: 'Tap the <strong>⋮</strong> menu at the top right.',
+        add: 'Choose <strong>Add to Home screen</strong> (or <strong>Install app</strong>).',
+        confirm:
+          'Confirm with <strong>Install</strong>: Rushy is waiting for you on your home screen!',
+      },
+      storeTitle: 'On Google Play',
+      storeText: 'Prefer Google Play? The Calc Rush app is available there.',
+      storeCta: 'Get it on Google Play',
+      comingSoonText:
+        'The app is coming soon to Google Play. In the meantime, the home screen works just as well!',
+    },
   },
   grade: {
     progression: 'Progression',

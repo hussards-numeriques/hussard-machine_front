@@ -428,10 +428,12 @@ describe('LobbyView - launch countdown', () => {
     return { setReady, pushSeconds };
   };
 
-  it('shows no button at all during the launch', () => {
+  it('shows no game action during the launch, only the sound toggle', () => {
     renderLaunching();
 
-    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    expect(
+      screen.getAllByRole('button').map((button) => button.getAttribute('aria-label'))
+    ).toEqual(['Couper le son']);
   });
 
   it('shows the overlay driven by the server countdown, then GO', () => {

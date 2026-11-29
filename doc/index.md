@@ -67,6 +67,11 @@ the `selected_icon_url` field on `GET /me/details`, and the front-end `/icons` p
 → Read when: displaying a player's profile icon, building an icon picker, or touching
 `/me/details`'s response shape.
 
+### [install.md](install.md)
+
+Page `/app` « Installer l'appli » : onglets iPhone / Android (pré-sélection par user agent), étapes « écran d'accueil » (Safari → Partager, Chrome → ⋮), liens App Store / Google Play via `VITE_IOS_APP_URL` / `VITE_ANDROID_APP_URL` (sinon illustration « Bientôt disponible »), points d'entrée (accueil, footer) et SEO.
+→ Read when: touching the install page, store links, or detecting the installed (standalone) app.
+
 ### [mascot.md](mascot.md)
 
 Rushy, la mascotte (calculatrice speedy) : composant `<Mascot>` et ses 5 poses,
@@ -81,7 +86,7 @@ Android app (Capacitor): `mobileandroid/` native project, `build:mobile` / `cap:
 
 ### [sound.md](sound.md)
 
-Synthesized sound effects (Web Audio, no files, no music): `SoundId` + `SOUND_NOTES` score in `lib/sounds.ts`, `SoundPlayer` port/adapter, `useSound` / `useSoundEnabled`, the list of triggers, and the Settings toggle.
+Synthesized sound effects (Web Audio, no files, no music): `SoundId` + `SOUND_NOTES` score in `lib/sounds.ts`, `SoundPlayer` port/adapter, iOS unlock/interruption handling, `useSound` / `useSoundEnabled` / `useSoundToggle`, the list of triggers, the speaker button and the Settings toggle.
 → Read when: adding or tuning a sound, or wiring a sound to a new action.
 
 ### [i18n.md](i18n.md)

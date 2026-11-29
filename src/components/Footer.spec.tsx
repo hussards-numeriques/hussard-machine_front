@@ -19,6 +19,11 @@ describe('Footer', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
+  it('links to the install page', () => {
+    render(<Footer />, { wrapper: MemoryRouter });
+    expect(screen.getByRole('link', { name: "L'appli" })).toHaveAttribute('href', '/app');
+  });
+
   it('links to the legal notice and privacy policy pages', () => {
     render(<Footer />, { wrapper: MemoryRouter });
     expect(screen.getByRole('link', { name: 'Mentions légales' })).toHaveAttribute(

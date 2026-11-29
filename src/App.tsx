@@ -21,6 +21,7 @@ import { SubscriptionCancelPage } from './pages/SubscriptionCancelPage';
 import { VipPage } from './pages/VipPage';
 import { LegalNoticePage } from './pages/LegalNoticePage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { InstallPage } from './pages/InstallPage';
 import { OAuthCallbackPage } from './pages/OAuthCallbackPage';
 
 const NativeAppBridge =
@@ -59,6 +60,7 @@ function App() {
             <Route path="terms" element={<TermsPage />} />
             <Route path="terms-of-sale" element={<TermsOfSalePage />} />
             <Route path="progression" element={<ProgressionPage />} />
+            <Route path="app" element={<InstallPage />} />
             <Route path="subscription" element={<SubscriptionPage />} />
             <Route path="subscription/success" element={<SubscriptionSuccessPage />} />
             <Route path="subscription/cancel" element={<SubscriptionCancelPage />} />

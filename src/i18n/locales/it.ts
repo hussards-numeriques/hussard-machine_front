@@ -228,6 +228,11 @@ export const it = {
     legalNotice: 'Note legali',
     privacy: 'Privacy',
     rights: '© {{year}} Calc Rush. Tutti i diritti riservati.',
+    app: "L'app",
+  },
+  soundToggle: {
+    mute: 'Disattiva il suono',
+    unmute: 'Attiva il suono',
   },
   header: {
     home: 'Home',
@@ -465,6 +470,51 @@ export const it = {
   },
   progression: {
     title: 'Progressi e premi',
+  },
+  install: {
+    title: "Installa l'app",
+    intro:
+      'Aggiungi Calc Rush alla schermata Home: si apre a schermo intero, con un solo tocco, come le tue altre app.',
+    alreadyInstalled: 'Usi già Calc Rush dalla schermata Home. Bravo!',
+    perks: {
+      fullscreen: 'A schermo intero, senza la barra del browser',
+      oneTap: 'Si avvia direttamente dalla schermata Home',
+      free: 'Gratis, niente di pesante da scaricare',
+    },
+    platforms: 'Scegli il tuo telefono',
+    recommended: 'Consigliato',
+    homeScreenTitle: 'La più semplice: la schermata Home',
+    comingSoon: 'Presto disponibile',
+    homeLink: "Installa l'app sul tuo telefono",
+    ios: {
+      tab: 'iPhone',
+      steps: {
+        browser: 'Apri calc-rush.fr in <strong>Safari</strong>.',
+        share:
+          'Tocca il pulsante <strong>Condividi</strong> <icon/> (in basso nello schermo, oppure nel menu ··· a seconda della versione).',
+        add: 'Scorri e scegli <strong>Aggiungi alla schermata Home</strong>.',
+        confirm: 'Tocca <strong>Aggiungi</strong>: Rushy ti aspetta sulla schermata Home!',
+      },
+      storeTitle: "Sull'App Store",
+      storeText: "Preferisci l'App Store? L'app di Calc Rush è disponibile lì.",
+      storeCta: 'Scarica su App Store',
+      comingSoonText:
+        "L'app arriverà presto su App Store. Nel frattempo, la schermata Home funziona benissimo!",
+    },
+    android: {
+      tab: 'Android',
+      steps: {
+        browser: 'Apri calc-rush.fr in <strong>Chrome</strong>.',
+        menu: 'Tocca il menu <strong>⋮</strong> in alto a destra.',
+        add: 'Scegli <strong>Aggiungi a schermata Home</strong> (o <strong>Installa app</strong>).',
+        confirm: 'Conferma con <strong>Installa</strong>: Rushy ti aspetta sulla schermata Home!',
+      },
+      storeTitle: 'Su Google Play',
+      storeText: "Preferisci Google Play? L'app di Calc Rush è disponibile lì.",
+      storeCta: 'Disponibile su Google Play',
+      comingSoonText:
+        "L'app arriverà presto su Google Play. Nel frattempo, la schermata Home funziona benissimo!",
+    },
   },
   grade: {
     progression: 'Progressi',

@@ -4,7 +4,8 @@ export const SOUND_ENABLED_STORAGE_KEY = 'calc-rush:sound-enabled';
 
 const listeners = new Set<() => void>();
 
-const readEnabled = (): boolean => localStorage.getItem(SOUND_ENABLED_STORAGE_KEY) !== 'false';
+export const isSoundEnabled = (): boolean =>
+  localStorage.getItem(SOUND_ENABLED_STORAGE_KEY) !== 'false';
 
 const subscribe = (listener: () => void): (() => void) => {
   listeners.add(listener);
@@ -21,6 +22,6 @@ const setEnabled = (enabled: boolean): void => {
 };
 
 export const useSoundEnabled = (): readonly [boolean, (enabled: boolean) => void] => {
-  const enabled = useSyncExternalStore(subscribe, readEnabled, () => true);
+  const enabled = useSyncExternalStore(subscribe, isSoundEnabled, () => true);
   return [enabled, setEnabled] as const;
 };

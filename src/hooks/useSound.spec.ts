@@ -3,7 +3,7 @@ import { renderHook } from '@testing-library/react';
 import { SOUND_ENABLED_STORAGE_KEY } from './useSoundEnabled';
 
 const play = vi.fn();
-vi.mock('../services/sound', () => ({ soundPlayer: { play, unlock: vi.fn() } }));
+vi.mock('../services/sound', () => ({ soundPlayer: { play, unlock: vi.fn(), suspend: vi.fn() } }));
 
 const { useSound } = await import('./useSound');
 

@@ -15,10 +15,12 @@
 
 ## Environment variables
 
-| Variable            | Default value           | Usage                                |
-| ------------------- | ----------------------- | ------------------------------------ |
-| `VITE_API_URL`      | _(same origin)_         | Base URL for backend API + WebSocket |
-| `VITE_FASTAUTH_URL` | `http://localhost:8000` | URL of the authentication service    |
+| Variable               | Default value           | Usage                                                                                              |
+| ---------------------- | ----------------------- | -------------------------------------------------------------------------------------------------- |
+| `VITE_API_URL`         | _(same origin)_         | Base URL for backend API + WebSocket                                                               |
+| `VITE_FASTAUTH_URL`    | `http://localhost:8000` | URL of the authentication service                                                                  |
+| `VITE_IOS_APP_URL`     | _(empty)_               | App Store listing shown on `/app`; empty → « Bientôt disponible » (see [install.md](install.md))   |
+| `VITE_ANDROID_APP_URL` | _(empty)_               | Google Play listing shown on `/app`; empty → « Bientôt disponible » (see [install.md](install.md)) |
 
 In production, `VITE_API_URL` and `VITE_FASTAUTH_URL` point to the deployed backends.
 In development without `.env`, REST/WS calls use the page origin (Vite proxy).

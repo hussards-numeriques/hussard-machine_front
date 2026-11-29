@@ -10,6 +10,7 @@ import { LaunchCountdownOverlay } from '../components/LaunchCountdownOverlay';
 import { cn } from '../lib/utils';
 import { useResolvedAnswerInputMode } from '../hooks/useAnswerInputMode';
 import { digitRecognitionPort } from '../services/digit-recognition';
+import { SoundToggle } from '../components/SoundToggle';
 
 interface LobbyViewProps {
   client: GameClient;
@@ -55,6 +56,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({ client, game, currentPlaye
 
   return (
     <div className="flex flex-col items-center min-h-screen p-4 space-y-8 max-w-2xl mx-auto w-full">
+      <SoundToggle className="fixed top-4 right-4 z-40 h-11 w-11 bg-white/90 backdrop-blur shadow border border-slate-200" />
       <div className="text-center space-y-2 mt-8">
         {game.is_quick_game ? (
           <h2 className="text-2xl font-bold text-slate-500">{t('home.rankedGame')}</h2>

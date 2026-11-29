@@ -8,6 +8,7 @@ import { resolveGradeLabel, resolveLevelLabel } from '../lib/grades';
 import { AuthModal } from './AuthModal';
 import { Mascot } from './Mascot';
 import { PlayerAvatar } from './PlayerAvatar';
+import { SoundToggle } from './SoundToggle';
 import { StreakBadge } from './streak/StreakBadge';
 import { SubscriptionMenuCard, SupporterCrown } from './SubscriptionStatus';
 import { useTranslation } from 'react-i18next';
@@ -126,21 +127,24 @@ export const Header: React.FC = () => {
       <header className="fixed top-0 right-0 left-0 z-40 flex justify-between items-center p-4 bg-transparent pointer-events-none">
         {location.pathname !== '/' ? <HomeLink /> : <div />}
 
-        {isLoading ? null : isAuthenticated && user ? (
-          <div className="pointer-events-auto relative flex items-center gap-1 h-11 p-1 rounded-full bg-white/90 backdrop-blur shadow border border-slate-200">
-            <StreakBadge />
-            <span className="w-px h-6 bg-slate-200" />
-            <UserMenu username={user.username} />
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setShowAuthModal(true)}
-            className="pointer-events-auto text-sm font-black text-white bg-primary px-4 py-2 rounded-full shadow hover:bg-primary-dark transition-colors"
-          >
-            {t('header.login')}
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          <SoundToggle className="pointer-events-auto h-11 w-11 bg-white/90 backdrop-blur shadow border border-slate-200" />
+          {isLoading ? null : isAuthenticated && user ? (
+            <div className="pointer-events-auto relative flex items-center gap-1 h-11 p-1 rounded-full bg-white/90 backdrop-blur shadow border border-slate-200">
+              <StreakBadge />
+              <span className="w-px h-6 bg-slate-200" />
+              <UserMenu username={user.username} />
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowAuthModal(true)}
+              className="pointer-events-auto text-sm font-black text-white bg-primary px-4 py-2 rounded-full shadow hover:bg-primary-dark transition-colors"
+            >
+              {t('header.login')}
+            </button>
+          )}
+        </div>
       </header>
 
       {showAuthModal && <AuthModal onClose={() => setShowAuthModal(false)} />}

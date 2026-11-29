@@ -13,6 +13,7 @@ BrowserRouter
 │   ├── /terms      → TermsPage
 │   ├── /terms-of-sale → TermsOfSalePage
 │   ├── /progression → ProgressionPage
+│   ├── /app         → InstallPage (install the app: home screen + store links — see doc/install.md)
 │   ├── /subscription → SubscriptionPage
 │   ├── /subscription/success → SubscriptionSuccessPage
 │   ├── /subscription/cancel → SubscriptionCancelPage
@@ -30,9 +31,8 @@ Default layout for all non-game pages. Provides:
 - `AuthProvider` (user session management)
 - `GameProvider` (shared WebSocket client — used by HomePage to create games)
 - Fixed `Header` at the top
-- `Footer` — rendered only when `location.pathname === '/'`, hidden on all
-  other routes (`/profile`, `/quests`, `/terms`, `/terms-of-sale`, `/progression`,
-  `/legal-notice`, `/privacy-policy`). Discreet copyright notice + link to an
+- `Footer` — rendered only on `FOOTER_PATHS` (`/`, `/app` and the legal pages),
+  hidden on all other routes. Discreet copyright notice + link to an
   external contact page (no dedicated contact page in Calc Rush) + links to
   `/terms-of-sale`, `/legal-notice` and `/privacy-policy`.
 
@@ -79,6 +79,7 @@ triggers a fresh connect — without it, React sees no changed dependency and sk
 - `Header` → Rushy + « Calc Rush » home pill on all pages except `/`
 - `Header` → user menu → "Quêtes & Titres" → `navigate('/quests')` (authenticated users only, see `doc/quests-titles.md`)
 - `HomePage` → « S'entraîner » / `Header` → user menu → « Entraînement » → `navigate('/practice')` (active subscribers only, see `doc/practice.md`)
+- `HomePage` (below the card, hidden in an installed app) / `Footer` → « L'appli » → `/app` (see `doc/install.md`)
 - `Header` → user menu → Supporter card → `navigate('/subscription')` (authenticated users only, see `doc/subscription.md`)
 
 ## Adding a new page

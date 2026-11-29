@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { useAnswerSound } from '../hooks/useAnswerSound';
 import { useCountdown } from '../hooks/useCountdown';
 import { CountdownBadge } from '../components/CountdownBadge';
+import { SoundToggle } from '../components/SoundToggle';
 
 interface GameViewProps {
   client: GameClient;
@@ -207,11 +208,14 @@ export const GameView: React.FC<GameViewProps> = ({ client, game, currentPlayerI
     <div className="flex flex-col min-h-screen bg-slate-50">
       <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm p-4 shadow-sm">
         <div className="max-w-lg mx-auto w-full space-y-2">
-          <div className="font-bold text-slate-500">
-            {t('game.question', {
-              current: displayedQuestionIndex + 1,
-              total: game.questions.length,
-            })}
+          <div className="flex items-center justify-between gap-2">
+            <div className="font-bold text-slate-500">
+              {t('game.question', {
+                current: displayedQuestionIndex + 1,
+                total: game.questions.length,
+              })}
+            </div>
+            <SoundToggle className="-my-1 h-9 w-9 border border-slate-200 bg-white" />
           </div>
           <div className="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
             <div

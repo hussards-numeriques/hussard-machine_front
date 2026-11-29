@@ -4,6 +4,7 @@ export const DEFAULT_TITLE = 'Calc Rush - Calcul Mental';
 
 export const PAGE_TITLE_KEYS = {
   '/progression': 'progression.title',
+  '/app': 'install.title',
   '/terms': 'legal.terms.title',
   '/terms-of-sale': 'legal.sale.title',
   '/legal-notice': 'legal.notice.title',

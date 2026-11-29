@@ -230,6 +230,11 @@ export const es = {
     legalNotice: 'Aviso legal',
     privacy: 'Privacidad',
     rights: '© {{year}} Calc Rush. Todos los derechos reservados.',
+    app: 'La app',
+  },
+  soundToggle: {
+    mute: 'Silenciar',
+    unmute: 'Activar el sonido',
   },
   header: {
     home: 'Inicio',
@@ -464,6 +469,52 @@ export const es = {
   },
   progression: {
     title: 'Progreso y recompensas',
+  },
+  install: {
+    title: 'Instala la app',
+    intro:
+      'Añade Calc Rush a tu pantalla de inicio: se abre a pantalla completa, con un solo toque, como tus otras apps.',
+    alreadyInstalled: 'Ya usas Calc Rush desde tu pantalla de inicio. ¡Muy bien!',
+    perks: {
+      fullscreen: 'Pantalla completa, sin la barra del navegador',
+      oneTap: 'Se abre directamente desde la pantalla de inicio',
+      free: 'Gratis, nada pesado que descargar',
+    },
+    platforms: 'Elige tu teléfono',
+    recommended: 'Recomendado',
+    homeScreenTitle: 'Lo más sencillo: la pantalla de inicio',
+    comingSoon: 'Próximamente',
+    homeLink: 'Instala la app en tu teléfono',
+    ios: {
+      tab: 'iPhone',
+      steps: {
+        browser: 'Abre calc-rush.fr en <strong>Safari</strong>.',
+        share:
+          'Toca el botón <strong>Compartir</strong> <icon/> (abajo de la pantalla, o en el menú ··· según tu versión).',
+        add: 'Desplázate y elige <strong>Añadir a pantalla de inicio</strong>.',
+        confirm: 'Toca <strong>Añadir</strong>: ¡Rushy te espera en tu pantalla de inicio!',
+      },
+      storeTitle: 'En la App Store',
+      storeText: '¿Prefieres la App Store? La app de Calc Rush está disponible ahí.',
+      storeCta: 'Descárgalo en el App Store',
+      comingSoonText:
+        'La app llegará pronto a la App Store. Mientras tanto, ¡la pantalla de inicio funciona igual de bien!',
+    },
+    android: {
+      tab: 'Android',
+      steps: {
+        browser: 'Abre calc-rush.fr en <strong>Chrome</strong>.',
+        menu: 'Toca el menú <strong>⋮</strong> arriba a la derecha.',
+        add: 'Elige <strong>Añadir a pantalla de inicio</strong> (o <strong>Instalar aplicación</strong>).',
+        confirm:
+          'Confirma con <strong>Instalar</strong>: ¡Rushy te espera en tu pantalla de inicio!',
+      },
+      storeTitle: 'En Google Play',
+      storeText: '¿Prefieres Google Play? La app de Calc Rush está disponible ahí.',
+      storeCta: 'Disponible en Google Play',
+      comingSoonText:
+        'La app llegará pronto a Google Play. Mientras tanto, ¡la pantalla de inicio funciona igual de bien!',
+    },
   },
   grade: {
     progression: 'Progreso',

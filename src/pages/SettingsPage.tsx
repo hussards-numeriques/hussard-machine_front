@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/useAuth';
 import { useAnswerInputMode } from '../hooks/useAnswerInputMode';
 import { useLocalePreference } from '../hooks/useLocalePreference';
-import { useSoundEnabled } from '../hooks/useSoundEnabled';
-import { soundPlayer } from '../services/sound';
+import { useSoundToggle } from '../hooks/useSoundToggle';
 import { ANSWER_INPUT_MODES } from '../components/AnswerInput/mode';
 import { LoadingScreen } from '../components/LoadingScreen';
 import { LOCALES, LOCALE_NAMES, type LocalePreference } from '../i18n/locale';
@@ -75,12 +74,7 @@ const InputModeCard: React.FC = () => {
 
 const SoundCard: React.FC = () => {
   const { t } = useTranslation();
-  const [enabled, setEnabled] = useSoundEnabled();
-
-  const choose = (value: boolean) => {
-    setEnabled(value);
-    if (value) soundPlayer.play('correct');
-  };
+  const [enabled, choose] = useSoundToggle();
 
   return (
     <section
