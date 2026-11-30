@@ -1,6 +1,6 @@
 # Calc Rush Front
 
-## [Unreleased]
+## [0.41.0] - 2026-11-30
 
 ### Changed
 
