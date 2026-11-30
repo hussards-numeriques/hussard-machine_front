@@ -45,6 +45,11 @@ export const PrivacyPolicyPage: React.FC = () => {
           <Trans i18nKey="legal.privacy.payment.body" />
         </p>
       </LegalSection>
+      <LegalSection title={t('legal.privacy.notifications.title')}>
+        <p className={LEGAL_TEXT_CLASS}>
+          <Trans i18nKey="legal.privacy.notifications.body" />
+        </p>
+      </LegalSection>
       <LegalSection title={t('legal.privacy.minors.title')}>
         <p className={LEGAL_TEXT_CLASS}>
           <Trans

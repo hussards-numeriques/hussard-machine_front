@@ -16,8 +16,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Upload key lives outside the repo (~/.calcrush-keys); back it up, Play needs it for every update.
+    def ksFile = new File(System.getProperty("user.home"), ".calcrush-keys/keystore.properties")
+    signingConfigs {
+        if (ksFile.exists()) {
+            release {
+                def ks = new Properties(); ksFile.withInputStream { ks.load(it) }
+                storeFile file(ks.storeFile); storePassword ks.storePassword
+                keyAlias ks.keyAlias; keyPassword ks.keyPassword
+            }
+        }
+    }
     buildTypes {
         release {
+            if (ksFile.exists()) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

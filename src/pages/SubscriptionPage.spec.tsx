@@ -161,4 +161,18 @@ describe('SubscriptionPage', () => {
       '/terms-of-sale'
     );
   });
+
+  it('offers no purchase in the mobile app, only a members-only notice', () => {
+    vi.stubEnv('MODE', 'mobile');
+    mocks.isAuthenticated = true;
+    mocks.plans = plans;
+    mocks.status = { active: false, expires_at: null };
+    renderPage();
+
+    expect(
+      screen.getByText('Les avantages Calc Rush+ sont disponibles pour les abonnés connectés.')
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    vi.unstubAllEnvs();
+  });
 });

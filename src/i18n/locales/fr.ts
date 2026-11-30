@@ -689,6 +689,7 @@ export const fr = {
     title: 'Abonnement',
     loginRequired: 'Connecte-toi pour gérer ton abonnement.',
     plansUnavailable: 'Impossible de charger les formules pour le moment.',
+    membersOnly: 'Les avantages Calc Rush+ sont disponibles pour les abonnés connectés.',
     perks: {
       private: {
         title: 'Parties privées',
@@ -841,6 +842,10 @@ export const fr = {
       payment: {
         title: 'Paiement (Stripe)',
         body: "Lors d'un achat d'abonnement, les données nécessaires au paiement (votre email, le montant et la devise) sont transmises à Stripe, notre sous-traitant chargé du traitement du paiement. Calc Rush ne stocke ni ne voit jamais vos données de carte bancaire. Stripe peut traiter ces données en dehors de l'Union européenne (États-Unis), dans le cadre de garanties contractuelles types reconnues par la Commission européenne.",
+      },
+      notifications: {
+        title: 'Notifications (OneSignal)',
+        body: "Dans l'application mobile, un identifiant technique de notification est attribué à votre appareil par OneSignal (OneSignal, Inc., États-Unis), notre sous-traitant pour l'envoi de rappels (par exemple quand votre série est en danger). Si vous êtes connecté, cet identifiant est relié à votre compte, uniquement pour vous envoyer ces rappels. Vous pouvez refuser ou désactiver les notifications à tout moment dans les réglages de votre appareil. OneSignal peut traiter ces données aux États-Unis, dans le cadre de garanties contractuelles types reconnues par la Commission européenne.",
       },
       minors: {
         title: 'Mineurs',

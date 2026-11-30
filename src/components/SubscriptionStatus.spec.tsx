@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SubscriptionMenuCard } from './SubscriptionStatus';
 import type { SubscriptionStatus } from '../services/subscription';
 
@@ -50,5 +50,28 @@ describe('SubscriptionMenuCard', () => {
     renderCard();
     expect(screen.getByText(/Expire dans 3 jours/)).toBeInTheDocument();
     expect(screen.getByText('Prolonger')).toBeInTheDocument();
+  });
+
+  describe('in the mobile app, where purchases are not offered', () => {
+    beforeEach(() => {
+      vi.stubEnv('MODE', 'mobile');
+    });
+
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it('does not invite a non-subscriber to subscribe', () => {
+      mocks.status = { active: false, expires_at: null };
+      const { container } = renderCard();
+      expect(container).toBeEmptyDOMElement();
+    });
+
+    it('does not offer to extend an expiring subscription', () => {
+      mocks.status = { active: true, expires_at: inDays(3) };
+      renderCard();
+      expect(screen.getByText('Calc Rush+')).toBeInTheDocument();
+      expect(screen.queryByText('Prolonger')).not.toBeInTheDocument();
+    });
   });
 });

@@ -681,6 +681,7 @@ export const en = {
     title: 'Subscription',
     loginRequired: 'Log in to manage your subscription.',
     plansUnavailable: "Couldn't load the plans right now.",
+    membersOnly: 'Calc Rush+ benefits are available to signed-in subscribers.',
     perks: {
       private: {
         title: 'Private games',
@@ -833,6 +834,10 @@ export const en = {
       payment: {
         title: 'Payment (Stripe)',
         body: 'When you buy a subscription, the data needed for the payment (your email, the amount and the currency) is sent to Stripe, our processor in charge of handling the payment. Calc Rush never stores or sees your bank card details. Stripe may process this data outside the European Union (United States), under standard contractual safeguards recognized by the European Commission.',
+      },
+      notifications: {
+        title: 'Notifications (OneSignal)',
+        body: 'In the mobile app, OneSignal (OneSignal, Inc., United States), our processor for sending reminders (for example when your streak is at risk), assigns a technical notification identifier to your device. If you are signed in, this identifier is linked to your account, solely to send you these reminders. You can decline or turn off notifications at any time in your device settings. OneSignal may process this data in the United States, under standard contractual clauses approved by the European Commission.',
       },
       minors: {
         title: 'Minors',

@@ -46,12 +46,16 @@ export const SupporterCrown: React.FC<{ size?: number; className?: string }> = (
 export const SubscriptionMenuCard: React.FC<{ onNavigate: () => void }> = ({ onNavigate }) => {
   const { t } = useTranslation();
   const { data } = useSubscriptionStatus();
+  const canPurchase = import.meta.env.MODE !== 'mobile';
 
   if (!data) {
     return null;
   }
 
   if (!data.active || !data.expires_at) {
+    if (!canPurchase) {
+      return null;
+    }
     return (
       <Link
         to="/subscription"
@@ -68,7 +72,7 @@ export const SubscriptionMenuCard: React.FC<{ onNavigate: () => void }> = ({ onN
   }
 
   const daysLeft = daysUntil(data.expires_at);
-  const expiresSoon = daysLeft <= EXPIRY_WARNING_DAYS;
+  const expiresSoon = canPurchase && daysLeft <= EXPIRY_WARNING_DAYS;
 
   return (
     <Link

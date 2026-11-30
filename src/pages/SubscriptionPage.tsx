@@ -38,6 +38,10 @@ export const SubscriptionPage: React.FC = () => {
   const startCheckout = useStartCheckout();
   const [planAwaitingAdult, setPlanAwaitingAdult] = useState<SubscriptionPlanKey | null>(null);
 
+  if (import.meta.env.MODE === 'mobile') {
+    return <SubscriptionNotice message={t('subscription.membersOnly')} />;
+  }
+
   if (authLoading || (isAuthenticated && statusQuery.isLoading) || plansQuery.isLoading) {
     return <LoadingScreen />;
   }
