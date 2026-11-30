@@ -1,4 +1,5 @@
 import React from 'react';
+import { UiIcon } from '../UiIcon';
 import { cn } from '../../lib/utils';
 import { TitleLabel } from '../PlayerTitle';
 import { resolveQuestLabel } from '../../lib/labels';
@@ -105,8 +106,9 @@ export const QuestProgressCard: React.FC<QuestProgressCardProps> = ({
               {unlocked ? (
                 <TierAction mode={mode} equipped={equipped} titleId={tier.title.id} />
               ) : (
-                <span className="shrink-0 text-xs font-bold text-slate-400">
-                  🎯 {tier.threshold}
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-slate-400">
+                  <UiIcon name="target" />
+                  {tier.threshold}
                 </span>
               )}
             </div>

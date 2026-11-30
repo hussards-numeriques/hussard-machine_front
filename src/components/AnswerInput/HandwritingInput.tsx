@@ -157,7 +157,7 @@ export const HandwritingInput: React.FC<AnswerInputProps> = ({ onSubmit, disable
     <div className="space-y-4">
       <p
         data-testid="current-answer"
-        className="text-center text-3xl font-bold tracking-widest text-slate-800 min-h-[2.5rem]"
+        className="flex min-h-[3.5rem] flex-1 items-center justify-end rounded-2xl border-2 border-primary-light bg-indigo-50 px-5 text-3xl font-black tabular-nums tracking-wider text-primary-dark after:ml-1 after:h-7 after:w-0.5 after:rounded-full after:bg-secondary after:content-[''] motion-safe:after:animate-pulse"
       >
         {display}
       </p>
@@ -172,7 +172,7 @@ export const HandwritingInput: React.FC<AnswerInputProps> = ({ onSubmit, disable
           ref={canvasRef}
           width={400}
           height={200}
-          className="w-full rounded-xl border-2 border-slate-200 bg-white touch-none"
+          className="w-full rounded-2xl border-2 border-dashed border-slate-300 bg-white touch-none"
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}

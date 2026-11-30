@@ -49,7 +49,7 @@ calc-rush_front/
 ├── src/
 │   ├── main.tsx                      # React entry point (ReactDOM.createRoot)
 │   ├── App.tsx                       # Root router (BrowserRouter + Routes)
-│   ├── App.css / index.css           # Global styles
+│   ├── index.css                     # Global styles (page background, grade metals)
 │   ├── types.ts                      # All shared types/interfaces
 │   ├── test-setup.ts                 # Vitest configuration (jest-dom)
 │   │

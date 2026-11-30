@@ -56,7 +56,7 @@ metals**: metal is reserved for the player's grade (avatar ring), so rarity uses
 vocabulary kids already know — Commun (slate), Rare (sky), Épique (fuchsia), Légendaire
 (amber→orange gradient text). A title is always rendered as a **`TitleLabel`**
 (`src/components/PlayerTitle.tsx`): italic extra-bold text colored by rarity, an epithet under
-the name rather than a badge. `locked` greys it out with a `🔒`. Falls back to a default style for any rarity not in `RARITIES` — the
+the name rather than a badge. `locked` greys it out with a lock `UiIcon`. Falls back to a default style for any rarity not in `RARITIES` — the
 backend contract treats the rarity list as open.
 
 ## Display in game (lobby + podium)
@@ -88,7 +88,7 @@ union rendered by `TitlesLevelBanner`:
 
 For each quest in the catalog, `QuestProgressCard` shows a progress bar toward the next
 locked tier (« 7 / 10 pour le prochain titre », or « ✓ Quête terminée ») and every tier as a
-`TitleLabel` (locked tiers show `🎯 threshold` on the right). Its `mode` prop is a
+`TitleLabel` (locked tiers show a target `UiIcon` + threshold on the right). Its `mode` prop is a
 union: `editable` (active level) shows an inline **Équiper**/**✓ Équipé** button on
 unlocked tiers (clicking the equipped tier unequips it, the PUT always sends the viewed
 level); `readonly` (inactive level) shows no button, only a **✓ Était équipé** badge on the

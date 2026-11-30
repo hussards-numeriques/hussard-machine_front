@@ -55,15 +55,15 @@ export const LobbyView: React.FC<LobbyViewProps> = ({ client, game, currentPlaye
   const canStart = game.players.length >= 1 && game.players.every((p) => p.is_ready);
 
   return (
-    <div className="flex flex-col items-center min-h-screen p-4 space-y-8 max-w-2xl mx-auto w-full">
+    <div className="flex flex-col items-center min-h-screen p-4 pb-36 space-y-6 max-w-2xl mx-auto w-full">
       <SoundToggle className="fixed top-4 right-4 z-40 h-11 w-11 bg-white/90 backdrop-blur shadow border border-slate-200" />
       <div className="text-center space-y-2 mt-8">
         {game.is_quick_game ? (
-          <h2 className="text-2xl font-bold text-slate-500">{t('home.rankedGame')}</h2>
+          <h2 className="text-3xl font-black text-primary-dark">{t('home.rankedGame')}</h2>
         ) : (
           <>
-            <h2 className="text-2xl font-bold text-slate-500">{t('home.inviteCode')}</h2>
-            <div className="text-6xl font-black text-primary tracking-widest font-mono bg-white px-8 py-4 rounded-2xl shadow-sm border-2 border-slate-200">
+            <h2 className="text-lg font-extrabold text-slate-500">{t('home.inviteCode')}</h2>
+            <div className="text-6xl font-black text-primary tracking-widest font-mono bg-white pl-10 pr-8 py-4 rounded-3xl shadow-lg border-2 border-dashed border-primary-light">
               {game.id}
             </div>
           </>
@@ -144,7 +144,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({ client, game, currentPlaye
                   type="button"
                   aria-label={t('lobby.kick', { name: player.name })}
                   onClick={() => client.removePlayer(player.id)}
-                  className="text-rose-400 hover:text-rose-600 text-xl font-bold px-2"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-lg font-bold text-rose-400 hover:bg-rose-50 hover:text-rose-600"
                 >
                   ✕
                 </button>
@@ -157,9 +157,9 @@ export const LobbyView: React.FC<LobbyViewProps> = ({ client, game, currentPlaye
       {isLaunching ? (
         <LaunchCountdownOverlay seconds={launchSeconds} players={game.players} />
       ) : (
-        <div className="fixed bottom-8 left-0 right-0 z-50 px-4 flex justify-center gap-4">
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center gap-3 bg-gradient-to-t from-canvas via-canvas/95 to-transparent px-4 pb-6 pt-12 [&>*]:pointer-events-auto">
           {!isReady && (
-            <Button size="lg" variant="secondary" onClick={onLeave} className="shadow-xl">
+            <Button size="lg" variant="secondary" onClick={onLeave} className="px-5 shadow-lg">
               {t('lobby.leave')}
             </Button>
           )}
@@ -168,7 +168,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({ client, game, currentPlaye
             size="lg"
             variant={isReady ? 'secondary' : 'primary'}
             onClick={handleReady}
-            className="w-full max-w-xs shadow-xl"
+            className="w-full max-w-xs shadow-lg"
           >
             {isReady ? t('lobby.notReady') : t('lobby.ready')}
           </Button>
@@ -178,7 +178,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({ client, game, currentPlaye
               size="lg"
               variant="success"
               onClick={handleStart}
-              className="w-full max-w-xs shadow-xl animate-bounce-short"
+              className="w-full max-w-xs shadow-lg"
             >
               {t('lobby.start')}
             </Button>

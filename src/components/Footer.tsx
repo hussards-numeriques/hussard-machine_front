@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocalePreference } from '../hooks/useLocalePreference';
 import { LOCALES, LOCALE_NAMES, isLocalePreference } from '../i18n/locale';
 import { getPortfolioContactUrl } from '../lib/portfolioContact';
+import { UiIcon } from './UiIcon';
 
 export const Footer: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -40,7 +41,7 @@ export const Footer: React.FC = () => {
         </Link>
       </div>
       <label className="mt-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 hover:border-primary transition-colors">
-        <span aria-hidden="true">🌐</span>
+        <UiIcon name="globe" className="text-sm" />
         <span>{t('settings.language.title')}</span>
         <select
           aria-label={t('settings.language.title')}

@@ -15,7 +15,7 @@ export const de = {
     guest: {
       progress: 'Melde dich an, um deinen Fortschritt zu behalten: XP, Rang und Spielverlauf.',
       customize: 'Mit einem Konto gestaltest du deinen Weg: Symbol, Klassenstufe und Titel.',
-      streak: 'Angemeldet baust du eine tägliche Serie 🔥 auf, wenn du jeden Tag spielst.',
+      streak: 'Angemeldet baust du eine tägliche Serie auf, wenn du jeden Tag spielst.',
       rankedLevel: 'In Ranglistenspielen spielst du nur gegen Spieler deiner Klassenstufe.',
     },
     member: {
@@ -314,6 +314,7 @@ export const de = {
     until: 'Bis {{date}}',
   },
   home: {
+    tagline: 'Kopfrechnen wird zum Wettrennen.',
     namePlaceholder: 'SuperMathe...',
     loggedInAs: 'Angemeldet als <name>{{username}}</name>',
     yourName: 'Dein Nutzername',
@@ -322,13 +323,10 @@ export const de = {
       'Tritt gegen Spieler auf deinem Level an. Deine Punkte zählen für deinen Fortschritt.',
     friendsOrClass: 'Mit Freunden oder in der Klasse',
     joinWithCode: 'Mit Code beitreten',
-    joinDetails:
-      'Gib den Code ein, den ein Freund oder deine Lehrkraft dir gegeben hat, um dem Spiel beizutreten.',
+    joinDetails: 'Mit dem Code von einem Freund oder deiner Lehrkraft.',
     createPrivate: 'Privates Spiel erstellen',
-    createDetails:
-      'Wähle das Level, lade Freunde oder deine Klasse mit einem Code ein und füge Bots hinzu. Zählt nicht für die Rangliste.',
+    createDetails: 'Wähle das Level, lade Freunde oder deine Klasse ein. Ohne Rangliste.',
     includedIn: 'Enthalten in <plus>Calc Rush+</plus>',
-    moreInfo: 'Mehr erfahren: {{label}}',
     inviteCode: 'Einladungscode',
     letsGo: "Los geht's!",
     privateGame: 'Privates Spiel',
@@ -336,8 +334,7 @@ export const de = {
     seats: 'Plätze',
     createGame: 'Spiel erstellen',
     practice: 'Trainieren',
-    practiceDetails:
-      'Wähle ein Thema oder deine Einmaleins-Reihen und beantworte Fragen in deinem Tempo, mit oder ohne Zeitlimit.',
+    practiceDetails: 'Übe ein Thema oder das Einmaleins in deinem Tempo.',
     errors: {
       nameRequired: 'Gib zuerst deinen Nutzernamen ein!',
       seatsRange: 'Die Anzahl der Plätze muss zwischen 2 und 30 liegen.',
@@ -404,8 +401,8 @@ export const de = {
     sent: 'Antwort gesendet...',
     unreadable: 'Nicht lesbar, versuch es nochmal',
     recognitionError: 'Erkennungsfehler, versuch es nochmal',
-    betaBadge: '🧪 Experimentell',
-    betaBadgeAccount: '🧪 Experimentell · änderbar in den Einstellungen',
+    betaBadge: 'Experimentell',
+    betaBadgeAccount: 'Experimentell · änderbar in den Einstellungen',
   },
   answerDots: {
     label: 'Antworten pro Frage',

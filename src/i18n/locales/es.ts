@@ -15,7 +15,7 @@ export const es = {
     guest: {
       progress: 'Inicia sesión para conservar tu progreso: XP, rango e historial de partidas.',
       customize: 'Con una cuenta personalizas tu recorrido: icono, nivel escolar y títulos.',
-      streak: 'Con sesión iniciada, mantienes una racha diaria 🔥 jugando cada día.',
+      streak: 'Con sesión iniciada, mantienes una racha diaria jugando cada día.',
       rankedLevel: 'En las partidas clasificatorias, solo juegas contra jugadores de tu nivel.',
     },
     member: {
@@ -311,6 +311,7 @@ export const es = {
     until: 'Hasta el {{date}}',
   },
   home: {
+    tagline: 'El cálculo mental se convierte en una carrera.',
     namePlaceholder: 'SuperMates...',
     loggedInAs: 'Conectado como <name>{{username}}</name>',
     yourName: 'Tu apodo',
@@ -318,12 +319,10 @@ export const es = {
     rankedDetails: 'Compite contra jugadores de tu nivel. Tus puntos cuentan para tu progreso.',
     friendsOrClass: 'Entre amigos o en clase',
     joinWithCode: 'Unirse con un código',
-    joinDetails: 'Escribe el código que te dio un amigo o tu profesor para unirte a su partida.',
+    joinDetails: 'Con el código de un amigo o de tu profesor.',
     createPrivate: 'Crear una partida privada',
-    createDetails:
-      'Elige el nivel, invita a tus amigos o a tu clase con un código y añade robots. No cuenta para la clasificación.',
+    createDetails: 'Elige el nivel e invita a tus amigos o a tu clase. No clasifica.',
     includedIn: 'Incluido en <plus>Calc Rush+</plus>',
-    moreInfo: 'Más información: {{label}}',
     inviteCode: 'Código de invitación',
     letsGo: '¡Vamos!',
     privateGame: 'Partida privada',
@@ -331,8 +330,7 @@ export const es = {
     seats: 'Plazas',
     createGame: 'Crear la partida',
     practice: 'Entrenar',
-    practiceDetails:
-      'Elige un tema o tus tablas y encadena preguntas a tu ritmo, con o sin cronómetro.',
+    practiceDetails: 'Repasa un tema o tus tablas, a tu ritmo.',
     errors: {
       nameRequired: '¡Escribe primero tu apodo!',
       seatsRange: 'El número de plazas debe estar entre 2 y 30.',
@@ -399,8 +397,8 @@ export const es = {
     sent: 'Respuesta enviada...',
     unreadable: 'No se puede leer, inténtalo otra vez',
     recognitionError: 'Error de reconocimiento, inténtalo otra vez',
-    betaBadge: '🧪 Experimental',
-    betaBadgeAccount: '🧪 Experimental · modificable en Ajustes',
+    betaBadge: 'Experimental',
+    betaBadgeAccount: 'Experimental · modificable en Ajustes',
   },
   answerDots: {
     label: 'Respuestas por pregunta',

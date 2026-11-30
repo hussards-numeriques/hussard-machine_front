@@ -139,7 +139,7 @@ export const Header: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowAuthModal(true)}
-              className="pointer-events-auto text-sm font-black text-white bg-primary px-4 py-2 rounded-full shadow hover:bg-primary-dark transition-colors"
+              className="pointer-events-auto h-11 rounded-full border border-slate-200 bg-white/90 px-4 text-sm font-black text-primary shadow backdrop-blur transition-colors hover:bg-white"
             >
               {t('header.login')}
             </button>

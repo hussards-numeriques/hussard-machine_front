@@ -36,7 +36,7 @@ describe('QuestProgressCard', () => {
 
     expect(screen.getByText('Équiper')).toBeInTheDocument();
     expect(screen.getByText('Top Player')).toBeInTheDocument();
-    expect(screen.getByText('🎯 10')).toBeInTheDocument();
+    expect(screen.getByText('10')).toBeInTheDocument();
     expect(screen.getAllByRole('button')).toHaveLength(1);
   });
 

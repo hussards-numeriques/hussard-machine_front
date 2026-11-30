@@ -1,5 +1,23 @@
 # Calc Rush Front
 
+## [Unreleased]
+
+### Changed
+
+- Visual refresh across the app. Home page: brand hero (Rushy running, « Calc Rush » wordmark, tagline) and a clearer menu — one main button, then rows with an icon and a short always-visible description instead of the ⓘ toggles. Page background: light indigo squared paper instead of flat grey, with indigo-tinted card shadows. Buttons: one loud colour per screen (indigo), secondary actions and keypad keys are white keys; visible keyboard focus.
+- In game: the remaining time is now a pill plus a draining time bar (amber, red in the last 3 seconds), the typed answer shows in a dedicated field with a cursor, the scoreboard sits in its own card, and the launch countdown is a full-screen indigo moment.
+- Lobby: the bottom action bar no longer hides the last players. Podium: medal-coloured steps, tabular scores. Profile: « Redescendre » is a quiet text action instead of the main button.
+- Emojis are replaced by drawn icons in the mascot's style (lock, target, tip bulb, trophy, rank medals, globe, install perks), so the app looks the same on iPhone, Android and desktop. The podium winner now gets a trophy; the crown is reserved for Calc Rush+ subscribers.
+- Bronze is now copper-coloured in grade chips and XP bars (it was almost the same yellow as Gold).
+- Animations and transitions are reduced for users who ask their device for reduced motion.
+- Browser / installed-app theme colour is now the brand indigo (`index.html`, `manifest.json`).
+
+### Fixed
+
+- The launch countdown overlay left a strip of the lobby visible at the top of the screen.
+- Italic player titles lost their last letter when truncated.
+- Nunito weights 600 and 800 were used but not loaded (the browser faked them).
+
 ## [0.40.0] - 2026-11-29
 
 ### Added

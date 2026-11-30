@@ -40,10 +40,10 @@ export const KeypadInput: React.FC<AnswerInputProps> = ({ onSubmit, disabled }) 
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-center gap-3">
+      <div className="flex items-stretch gap-2">
         <p
           data-testid="current-answer"
-          className="text-center text-3xl font-bold tracking-widest text-slate-800 min-h-[2.5rem]"
+          className="flex min-h-[3.5rem] flex-1 items-center justify-end rounded-2xl border-2 border-primary-light bg-indigo-50 px-5 text-3xl font-black tabular-nums tracking-wider text-primary-dark after:ml-1 after:h-7 after:w-0.5 after:rounded-full after:bg-secondary after:content-[''] motion-safe:after:animate-pulse"
         >
           {display}
         </p>
@@ -51,7 +51,7 @@ export const KeypadInput: React.FC<AnswerInputProps> = ({ onSubmit, disabled }) 
           variant="secondary"
           size="md"
           aria-label={t('answerInput.clear')}
-          className="px-4"
+          className="px-5 text-xl"
           onClick={handleBackspace}
           disabled={disabled || digits.length === 0}
         >

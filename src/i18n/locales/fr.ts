@@ -14,7 +14,7 @@ export const fr = {
       progress: 'Connecte-toi pour garder ta progression : XP, rang et historique de tes parties.',
       customize:
         'Avec un compte, tu personnalises ton parcours : icône, niveau scolaire et titres.',
-      streak: 'Connecté, tu entretiens une série quotidienne 🔥 en jouant chaque jour.',
+      streak: 'Connecté, tu entretiens une série quotidienne en jouant chaque jour.',
       rankedLevel: 'En classé, tu joues uniquement contre les joueurs de ton niveau.',
     },
     member: {
@@ -310,19 +310,18 @@ export const fr = {
     until: "Jusqu'au {{date}}",
   },
   home: {
+    tagline: 'Le calcul mental devient une course.',
     namePlaceholder: 'SuperMaths...',
     loggedInAs: 'Connecté en tant que <name>{{username}}</name>',
-    yourName: 'Ton Pseudo',
+    yourName: 'Ton pseudo',
     rankedGame: 'Partie classée',
     rankedDetails: 'Affronte des joueurs de ton niveau. Tes points comptent pour ta progression.',
     friendsOrClass: 'Entre amis ou en classe',
     joinWithCode: 'Rejoindre avec un code',
-    joinDetails: "Entre le code qu'un ami ou ton professeur t'a donné pour rejoindre sa partie.",
+    joinDetails: "Avec le code d'un ami ou de ton professeur.",
     createPrivate: 'Créer une partie privée',
-    createDetails:
-      'Choisis le niveau, invite tes amis ou ta classe avec un code, ajoute des robots. Ne compte pas pour le classement.',
+    createDetails: 'Choisis le niveau, invite tes amis ou ta classe. Hors classement.',
     includedIn: 'Inclus dans <plus>Calc Rush+</plus>',
-    moreInfo: 'En savoir plus : {{label}}',
     inviteCode: "Code d'invitation",
     letsGo: "C'est parti !",
     privateGame: 'Partie privée',
@@ -330,8 +329,7 @@ export const fr = {
     seats: 'Places',
     createGame: 'Créer la partie',
     practice: "S'entraîner",
-    practiceDetails:
-      'Choisis une notion ou tes tables et enchaîne les questions à ton rythme, avec ou sans chrono.',
+    practiceDetails: 'Révise une notion ou tes tables, à ton rythme.',
     errors: {
       nameRequired: "Entre ton pseudo d'abord !",
       seatsRange: 'Le nombre de places doit être entre 2 et 30.',
@@ -388,7 +386,7 @@ export const fr = {
     podium: 'Podium dans {{seconds}}…',
   },
   podium: {
-    title: 'Résultats Finaux',
+    title: 'Résultats finaux',
     replay: 'Rejouer',
     fullRanking: 'Classement complet',
   },
@@ -398,8 +396,8 @@ export const fr = {
     sent: 'Réponse envoyée...',
     unreadable: 'Impossible de lire, réessaie',
     recognitionError: 'Erreur de reconnaissance, réessaie',
-    betaBadge: '🧪 Expérimental',
-    betaBadgeAccount: '🧪 Expérimental · modifiable dans Réglages',
+    betaBadge: 'Expérimental',
+    betaBadgeAccount: 'Expérimental · modifiable dans Réglages',
   },
   answerDots: {
     label: 'Réponses par question',

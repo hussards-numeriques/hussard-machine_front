@@ -2,9 +2,10 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import confetti from 'canvas-confetti';
 import { useNavigate } from 'react-router-dom';
-import type { Game } from '../types';
+import type { Game, Player } from '../types';
 import { Button } from '../components/Button';
 import { PlayerAvatar } from '../components/PlayerAvatar';
+import { UiIcon } from '../components/UiIcon';
 import { PlayerStreak } from '../components/PlayerStreak';
 import { PlayerTitle } from '../components/PlayerTitle';
 import { AnswerDots } from '../components/AnswerDots';
@@ -25,6 +26,48 @@ interface PodiumViewProps {
   newTitles?: MyTitle[];
   xpProgress?: XpProgress | null;
 }
+
+const PODIUM_STEP_STYLES = {
+  1: {
+    block: 'h-40 from-amber-300 to-amber-400 border-amber-200 text-amber-900 text-5xl',
+    name: 'text-amber-600 text-lg',
+    score: 'text-amber-600',
+  },
+  2: {
+    block: 'h-28 from-slate-200 to-slate-300 border-slate-100 text-slate-600 text-3xl',
+    name: 'text-slate-600',
+    score: 'text-slate-500',
+  },
+  3: {
+    block: 'h-20 from-orange-300 to-orange-400 border-orange-200 text-orange-900 text-3xl',
+    name: 'text-slate-600',
+    score: 'text-slate-500',
+  },
+} as const;
+
+const PodiumStep: React.FC<{ player: Player; rank: 1 | 2 | 3 }> = ({ player, rank }) => {
+  const { t } = useTranslation();
+  const styles = PODIUM_STEP_STYLES[rank];
+  return (
+    <div className="flex flex-col items-center gap-2 w-1/3 min-w-0">
+      <span className={cn('w-full truncate text-center font-extrabold', styles.name)}>
+        {rank === 1 && <UiIcon name="trophy" className="mr-1" />}
+        {player.name}
+      </span>
+      <div
+        className={cn(
+          'w-full rounded-t-2xl border-t-4 bg-gradient-to-b pt-2 text-center font-black shadow-lg',
+          styles.block
+        )}
+      >
+        {rank}
+      </div>
+      <div className={cn('font-black tabular-nums', styles.score)}>
+        {t('game.points', { score: player.score })}
+      </div>
+    </div>
+  );
+};
 
 export const PodiumView: React.FC<PodiumViewProps> = ({
   game,
@@ -61,52 +104,14 @@ export const PodiumView: React.FC<PodiumViewProps> = ({
   }, [play, isOnPodium]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4 space-y-8 bg-slate-50 text-slate-900">
+    <div className="flex flex-col items-center justify-center min-h-screen p-4 py-8 space-y-8 text-slate-900">
       <TitleUnlockToast titles={newTitles} />
-      <h1 className="text-4xl font-black text-center text-primary">{t('podium.title')}</h1>
+      <h1 className="text-4xl font-black text-center text-primary-dark">{t('podium.title')}</h1>
 
-      <div className="flex items-end justify-center gap-4 h-64 w-full max-w-md">
-        {sortedPlayers[1] && (
-          <div className="flex flex-col items-center gap-2 w-1/3">
-            <div className="flex items-center justify-center gap-1 w-full">
-              <span className="font-bold text-slate-600 truncate">{sortedPlayers[1].name}</span>
-            </div>
-            <div className="w-full bg-slate-200 h-32 rounded-t-xl flex items-end justify-center pb-2 font-bold text-2xl text-slate-600 border-t-4 border-slate-300">
-              2
-            </div>
-            <div className="font-mono text-slate-500">
-              {t('game.points', { score: sortedPlayers[1].score })}
-            </div>
-          </div>
-        )}
-
-        {winner && (
-          <div className="flex flex-col items-center gap-2 w-1/3">
-            <div className="flex items-center justify-center gap-1 w-full">
-              <span className="font-bold text-amber-500 text-xl truncate">👑 {winner.name}</span>
-            </div>
-            <div className="w-full bg-secondary h-48 rounded-t-xl flex items-end justify-center pb-2 font-bold text-4xl text-yellow-900 border-t-4 border-yellow-300 shadow-[0_0_30px_rgba(251,191,36,0.4)]">
-              1
-            </div>
-            <div className="font-mono text-amber-600 font-bold">
-              {t('game.points', { score: winner.score })}
-            </div>
-          </div>
-        )}
-
-        {sortedPlayers[2] && (
-          <div className="flex flex-col items-center gap-2 w-1/3">
-            <div className="flex items-center justify-center gap-1 w-full">
-              <span className="font-bold text-slate-600 truncate">{sortedPlayers[2].name}</span>
-            </div>
-            <div className="w-full bg-orange-300 h-24 rounded-t-xl flex items-end justify-center pb-2 font-bold text-2xl text-orange-900 border-t-4 border-orange-400">
-              3
-            </div>
-            <div className="font-mono text-slate-500">
-              {t('game.points', { score: sortedPlayers[2].score })}
-            </div>
-          </div>
-        )}
+      <div className="flex items-end justify-center gap-3 w-full max-w-md">
+        {sortedPlayers[1] && <PodiumStep player={sortedPlayers[1]} rank={2} />}
+        {winner && <PodiumStep player={winner} rank={1} />}
+        {sortedPlayers[2] && <PodiumStep player={sortedPlayers[2]} rank={3} />}
       </div>
 
       {xpProgress && config && (
@@ -128,12 +133,12 @@ export const PodiumView: React.FC<PodiumViewProps> = ({
             <div
               key={p.id}
               className={cn(
-                'flex items-center justify-between py-3 px-4 rounded-lg mb-2',
+                'flex items-center justify-between py-3 px-4 rounded-2xl mb-2',
                 p.id === currentPlayerId ? 'bg-primary/10 text-primary font-bold' : 'bg-slate-50'
               )}
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="font-mono w-6 shrink-0">{i + 1}.</span>
+                <span className="w-6 shrink-0 font-black tabular-nums">{i + 1}.</span>
                 <PlayerAvatar
                   name={p.name}
                   grade={p.grade}
@@ -149,7 +154,7 @@ export const PodiumView: React.FC<PodiumViewProps> = ({
                   <PlayerTitle title={p.title} />
                 </div>
               </div>
-              <div className="flex flex-col items-end shrink-0 gap-1 font-mono">
+              <div className="flex flex-col items-end shrink-0 gap-1 font-bold tabular-nums">
                 <span>{scoreLabel}</span>
                 <AnswerDots
                   results={getPlayerAnswerResults(game, p.id)}

@@ -16,7 +16,7 @@ Displays the player list and action buttons.
 - **Start**: visible only if `canStart && !game.is_quick_game`
   - `canStart` = `game.players.length >= 1 && game.players.every(p => p.is_ready)`
   - Quick games start automatically server-side
-- **Launch countdown**: when `game.state === 'COUNTDOWN'`, `LaunchCountdownOverlay` (`src/components/LaunchCountdownOverlay.tsx`) covers the lobby with a calm, light screen (`bg-slate-50`): a static Rushy (`determine`, then `champion` on GO), a small « La partie commence » label, the number from the backend `COUNTDOWN` WS message (`Prêts ?` before the first tick, `5…1`, then `GO !`) in `text-primary` with a single short fade/scale-in (`animate-countdown-pop`, restarted via `key`, `motion-safe:` only), and the players' avatars with their names. The seconds come from `client.setLaunchCountdownCallback` (registered in an effect with cleanup) — no local timer.
+- **Launch countdown**: when `game.state === 'COUNTDOWN'`, `LaunchCountdownOverlay` (`src/components/LaunchCountdownOverlay.tsx`) covers the lobby with a full-screen brand gradient (`from-primary to-indigo-500`): a static bare Rushy (`determine`, then `champion` on GO), a small « La partie commence » label, the number from the backend `COUNTDOWN` WS message (`Prêts ?` before the first tick, `5…1`, then `GO !`) in white with a single short fade/scale-in (`animate-countdown-pop`, restarted via `key`, `motion-safe:` only), and the players' avatars with their names. The seconds come from `client.setLaunchCountdownCallback` (registered in an effect with cleanup) — no local timer.
 - **No buttons during launch**: during `COUNTDOWN` the whole bottom action bar (ready toggle, `Quitter`, `Lancer la partie !`) is not rendered, so no `READY` can be sent.
 - **Quitter**: shown only while `!isReady`; calls `onLeave` (wired to `GamePage.handleBackHome`) to return to the home screen. A ready player must first click "Je ne suis plus prêt" to reveal it.
 
@@ -62,7 +62,7 @@ The server may increment `current_question_index` by 1 (normal progression) or s
 
 ### Timer (`useCountdown` and `CountdownBadge`)
 
-`hooks/useCountdown.ts` calculates remaining seconds from `question.time_limit_seconds` and `game.start_time_current_question` (Unix timestamp). Refreshes every 250ms. `components/CountdownBadge.tsx` displays them (red at 3 s or less) and plays the `tick` sound while `ticking` is true. Both are shared with practice mode (`PracticeRun`).
+`hooks/useCountdown.ts` calculates remaining seconds from `question.time_limit_seconds` and `game.start_time_current_question` (Unix timestamp). Refreshes every 250ms. `components/CountdownBadge.tsx` displays them as a pill (red at 3 s or less) and plays the `tick` sound while `ticking` is true. Both are shared with practice mode (`PracticeRun`). In `GameView`, `QuestionCard` also draws a draining time bar under the category row (amber, red at 3 s or less), derived from the same remaining seconds.
 
 When `questionCountdown !== null` (inter-question countdown active), the countdown is disabled (`null` duration) and the badge is not rendered.
 
@@ -149,7 +149,7 @@ Each `Player` snapshot carries `level`, `grade`, `daily_streak` and `title` (set
 - `PlayerStreak` (`src/components/PlayerStreak.tsx`): the streak flame + count, or `null` when `daily_streak <= 0` (see `doc/streak.md`).
 - `PlayerTitle` (`src/components/PlayerTitle.tsx`): the equipped title label colored by rarity, or `null` when `title === null` (see `doc/quests-titles.md`).
 
-Wired into `LobbyView` (player cards) and `PodiumView` (full ranking). The podium's top-3 columns show only the player's name — no avatar, grade ring, streak, or title — to keep those columns uncluttered. **Not** shown in the in-game `GameView` scoreboard by design.
+Wired into `LobbyView` (player cards) and `PodiumView` (full ranking). The podium's top-3 columns show only the player's name (the winner's is preceded by a trophy `UiIcon`) — no avatar, grade ring, streak, or title — to keep those columns uncluttered. **Not** shown in the in-game `GameView` scoreboard by design.
 
 Layout rule for a player row: **left = rank** (avatar: grade ring + level tab), **right = identity** (name + streak on the first line, title on the second). `level` lives on the avatar tab (lobby, podium ranking, launch countdown, profile), which keeps the text column for the name and the title — titles are the app's flagship feature. `PlayerLevel` (slate pill) is only used in `EndGameXpProgress` (see above).
 

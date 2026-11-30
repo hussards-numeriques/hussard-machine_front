@@ -28,7 +28,7 @@ describe('resolveGradeMetal', () => {
 
 describe('resolveGradeBarLightColor', () => {
   it.each([
-    ['BRONZE', 'bg-amber-200'],
+    ['BRONZE', 'bg-orange-300'],
     ['SILVER', 'bg-slate-200'],
     ['GOLD', 'bg-yellow-200'],
     ['PLATINE', 'bg-violet-200'],

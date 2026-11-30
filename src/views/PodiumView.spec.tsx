@@ -109,7 +109,7 @@ describe('PodiumView - player levels', () => {
 
   it('does not show a standalone level badge under the title', () => {
     renderTwoPlayerPodium();
-    const title = screen.getByText('Résultats Finaux');
+    const title = screen.getByText('Résultats finaux');
     expect(title.nextElementSibling).not.toHaveTextContent('CM2');
   });
 

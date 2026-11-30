@@ -34,7 +34,7 @@ export const AppLayout: React.FC = () => {
       )}
       <StreakProvider>
         <GameProvider>
-          <div className="min-h-screen flex flex-col bg-slate-50">
+          <div className="min-h-screen flex flex-col">
             <Header />
             <main className="flex-1 flex flex-col">
               <Outlet />

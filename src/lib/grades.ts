@@ -17,7 +17,7 @@ export const LEVELS = [
 export type Level = (typeof LEVELS)[number];
 
 const GRADE_STYLES: Record<Grade, string> = {
-  BRONZE: 'bg-amber-100 text-amber-800 border-amber-300',
+  BRONZE: 'bg-orange-100 text-orange-900 border-orange-300',
   SILVER: 'bg-slate-100 text-slate-600 border-slate-300',
   GOLD: 'bg-yellow-100 text-yellow-700 border-yellow-300',
   PLATINE: 'bg-violet-100 text-violet-700 border-violet-300',
@@ -25,7 +25,7 @@ const GRADE_STYLES: Record<Grade, string> = {
 };
 
 const GRADE_BAR_COLORS: Record<Grade, string> = {
-  BRONZE: 'bg-amber-400',
+  BRONZE: 'bg-amber-700',
   SILVER: 'bg-slate-400',
   GOLD: 'bg-yellow-400',
   PLATINE: 'bg-violet-400',
@@ -33,7 +33,7 @@ const GRADE_BAR_COLORS: Record<Grade, string> = {
 };
 
 const GRADE_BAR_LIGHT_COLORS: Record<Grade, string> = {
-  BRONZE: 'bg-amber-200',
+  BRONZE: 'bg-orange-300',
   SILVER: 'bg-slate-200',
   GOLD: 'bg-yellow-200',
   PLATINE: 'bg-violet-200',

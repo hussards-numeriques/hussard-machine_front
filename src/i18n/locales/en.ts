@@ -15,7 +15,7 @@ export const en = {
     guest: {
       progress: 'Log in to keep your progress: XP, rank and game history.',
       customize: 'With an account you shape your journey: icon, school level and titles.',
-      streak: 'Logged in, you build a daily streak 🔥 by playing every day.',
+      streak: 'Logged in, you build a daily streak by playing every day.',
       rankedLevel: 'In ranked games, you only face players from your own level.',
     },
     member: {
@@ -305,6 +305,7 @@ export const en = {
     until: 'Until {{date}}',
   },
   home: {
+    tagline: 'Mental math becomes a race.',
     namePlaceholder: 'SuperMath...',
     loggedInAs: 'Logged in as <name>{{username}}</name>',
     yourName: 'Your username',
@@ -312,12 +313,10 @@ export const en = {
     rankedDetails: 'Face players at your level. Your points count toward your progress.',
     friendsOrClass: 'With friends or in class',
     joinWithCode: 'Join with a code',
-    joinDetails: 'Enter the code a friend or your teacher gave you to join their game.',
+    joinDetails: 'With the code from a friend or your teacher.',
     createPrivate: 'Create a private game',
-    createDetails:
-      "Pick the level, invite your friends or class with a code, add bots. Doesn't count toward the ranking.",
+    createDetails: 'Pick the level, invite your friends or class. Unranked.',
     includedIn: 'Included in <plus>Calc Rush+</plus>',
-    moreInfo: 'Learn more: {{label}}',
     inviteCode: 'Invite code',
     letsGo: "Let's go!",
     privateGame: 'Private game',
@@ -325,8 +324,7 @@ export const en = {
     seats: 'Seats',
     createGame: 'Create the game',
     practice: 'Practice',
-    practiceDetails:
-      'Pick a topic or your times tables and answer questions at your own pace, with or without a timer.',
+    practiceDetails: 'Review a topic or your times tables, at your own pace.',
     errors: {
       nameRequired: 'Enter your username first!',
       seatsRange: 'The number of seats must be between 2 and 30.',
@@ -393,8 +391,8 @@ export const en = {
     sent: 'Answer sent...',
     unreadable: "Can't read that, try again",
     recognitionError: 'Recognition error, try again',
-    betaBadge: '🧪 Experimental',
-    betaBadgeAccount: '🧪 Experimental · changeable in Settings',
+    betaBadge: 'Experimental',
+    betaBadgeAccount: 'Experimental · changeable in Settings',
   },
   answerDots: {
     label: 'Answers by question',

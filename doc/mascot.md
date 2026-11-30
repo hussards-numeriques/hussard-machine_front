@@ -12,7 +12,9 @@ import { Mascot } from '../components/Mascot';
 <Mascot pose="joyeux" size={96} title="Rushy" />;
 ```
 
-Props : `pose?` (défaut `joyeux`), `size?` (px, défaut 256), `className?`, `title?`.
+Props : `pose?` (défaut `joyeux`), `size?` (px, défaut 256), `className?`, `title?`,
+`bare?` (masque la tuile indigo, à réserver aux fonds `primary` / indigo : les membres
+sont indigo foncé et disparaissent sur fond sombre ou blanc).
 
 ## Poses
 

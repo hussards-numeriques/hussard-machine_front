@@ -15,7 +15,7 @@ export const ptBR = {
     guest: {
       progress: 'Entre na sua conta para guardar seu progresso: XP, rank e histórico de partidas.',
       customize: 'Com uma conta você personaliza sua jornada: ícone, nível escolar e títulos.',
-      streak: 'Conectado, você mantém uma sequência diária 🔥 jogando todo dia.',
+      streak: 'Conectado, você mantém uma sequência diária jogando todo dia.',
       rankedLevel: 'Nas partidas ranqueadas, você só joga contra jogadores do seu nível.',
     },
     member: {
@@ -312,6 +312,7 @@ export const ptBR = {
     until: 'Até {{date}}',
   },
   home: {
+    tagline: 'O cálculo mental vira uma corrida.',
     namePlaceholder: 'SuperMat...',
     loggedInAs: 'Conectado como <name>{{username}}</name>',
     yourName: 'Seu apelido',
@@ -319,13 +320,10 @@ export const ptBR = {
     rankedDetails: 'Enfrente jogadores do seu nível. Seus pontos contam para o seu progresso.',
     friendsOrClass: 'Entre amigos ou em sala de aula',
     joinWithCode: 'Entrar com um código',
-    joinDetails:
-      'Digite o código que um amigo ou seu professor passou para você entrar na partida.',
+    joinDetails: 'Com o código de um amigo ou do seu professor.',
     createPrivate: 'Criar uma partida privada',
-    createDetails:
-      'Escolha o nível, convide seus amigos ou sua turma com um código e adicione robôs. Não conta para o ranking.',
+    createDetails: 'Escolha o nível e convide seus amigos ou sua turma. Fora do ranking.',
     includedIn: 'Incluído no <plus>Calc Rush+</plus>',
-    moreInfo: 'Saiba mais: {{label}}',
     inviteCode: 'Código de convite',
     letsGo: 'Vamos lá!',
     privateGame: 'Partida privada',
@@ -333,8 +331,7 @@ export const ptBR = {
     seats: 'Vagas',
     createGame: 'Criar a partida',
     practice: 'Treinar',
-    practiceDetails:
-      'Escolha um tema ou suas tabuadas e responda às perguntas no seu ritmo, com ou sem cronômetro.',
+    practiceDetails: 'Revise um tema ou suas tabuadas, no seu ritmo.',
     errors: {
       nameRequired: 'Digite seu apelido primeiro!',
       seatsRange: 'O número de vagas deve ficar entre 2 e 30.',
@@ -401,8 +398,8 @@ export const ptBR = {
     sent: 'Resposta enviada...',
     unreadable: 'Não consegui ler, tente de novo',
     recognitionError: 'Erro de reconhecimento, tente de novo',
-    betaBadge: '🧪 Experimental',
-    betaBadgeAccount: '🧪 Experimental · alterável em Configurações',
+    betaBadge: 'Experimental',
+    betaBadgeAccount: 'Experimental · alterável em Configurações',
   },
   answerDots: {
     label: 'Respostas por pergunta',

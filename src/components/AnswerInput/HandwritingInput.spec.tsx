@@ -81,14 +81,14 @@ describe('HandwritingInput', () => {
   it('shows the experimental badge without the settings hint for an anonymous player', () => {
     authMocks.isAuthenticated = false;
     renderInput();
-    expect(screen.getByTestId('handwriting-beta-badge')).toHaveTextContent(/^🧪 Expérimental$/);
+    expect(screen.getByTestId('handwriting-beta-badge')).toHaveTextContent(/^Expérimental$/);
   });
 
   it('mentions that the mode can be changed in settings for an authenticated player', () => {
     authMocks.isAuthenticated = true;
     renderInput();
     expect(screen.getByTestId('handwriting-beta-badge')).toHaveTextContent(
-      '🧪 Expérimental · modifiable dans Réglages'
+      'Expérimental · modifiable dans Réglages'
     );
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });

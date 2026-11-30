@@ -11,6 +11,7 @@ import { isInstalledApp } from '../lib/installPlatform';
 import { DownloadIcon } from '../components/install/InstallIcons';
 import { resolveApiErrorMessage } from '../lib/labels';
 import { LEVELS, resolveLevelLabel } from '../lib/grades';
+import { cn } from '../lib/utils';
 import { Trans, useTranslation } from 'react-i18next';
 
 const DEFAULT_MAX_PLAYERS = 6;
@@ -28,34 +29,70 @@ const InstallAppLink: React.FC = () => {
   );
 };
 
-interface MenuChoiceProps extends React.ComponentProps<typeof Button> {
+const MENU_ICON_PATHS = {
+  practice: 'M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11',
+  join: 'M4 9h16M4 15h16M10 3 8 21M16 3l-2 18',
+  create: 'M12 5v14M5 12h14',
+  chevron: 'm9 6 6 6-6 6',
+} as const;
+
+const MenuIcon: React.FC<{ name: keyof typeof MENU_ICON_PATHS; className?: string }> = ({
+  name,
+  className,
+}) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.5}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    className={className}
+  >
+    <path d={MENU_ICON_PATHS[name]} />
+  </svg>
+);
+
+interface MenuRowProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  icon: 'practice' | 'join' | 'create';
   label: string;
   details: React.ReactNode;
+  iconClassName?: string;
 }
 
-const MenuChoice: React.FC<MenuChoiceProps> = ({ label, details, ...props }) => {
-  const { t } = useTranslation();
-  const [showDetails, setShowDetails] = React.useState(false);
-  return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-2">
-        <Button size="lg" className="flex-1" {...props}>
-          {label}
-        </Button>
-        <button
-          type="button"
-          aria-label={t('home.moreInfo', { label })}
-          aria-expanded={showDetails}
-          onClick={() => setShowDetails((open) => !open)}
-          className="h-8 w-8 shrink-0 rounded-full border-2 border-slate-300 font-serif text-sm font-bold italic text-slate-400 hover:border-slate-400 hover:text-slate-600"
-        >
-          i
-        </button>
-      </div>
-      {showDetails && <div className="px-2 text-sm font-semibold text-slate-500">{details}</div>}
-    </div>
-  );
-};
+const MenuRow: React.FC<MenuRowProps> = ({
+  icon,
+  label,
+  details,
+  iconClassName = 'bg-indigo-50 text-primary',
+  ...props
+}) => (
+  <button
+    type="button"
+    className="group flex w-full items-center gap-3 rounded-2xl border-2 border-slate-200 bg-white p-3 text-left transition-colors hover:border-primary hover:bg-indigo-50/40 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-primary-light"
+    {...props}
+  >
+    <span
+      className={cn(
+        'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl',
+        iconClassName
+      )}
+    >
+      <MenuIcon name={icon} className="h-5 w-5" />
+    </span>
+    <span className="min-w-0 flex-1">
+      <span className="block font-extrabold text-slate-800">{label}</span>
+      <span className="block text-sm leading-snug text-slate-500">{details}</span>
+    </span>
+    <MenuIcon
+      name="chevron"
+      className="h-5 w-5 shrink-0 text-slate-300 transition-colors group-hover:text-primary"
+    />
+  </button>
+);
+
+const FIELD_LABEL_CLASS = 'ml-1 text-sm font-extrabold text-slate-600';
 
 export const HomePage: React.FC = () => {
   const { t } = useTranslation();
@@ -128,148 +165,186 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center p-4 space-y-8 max-w-md mx-auto w-full">
-      <h1 className="sr-only">Calc Rush</h1>
-      <Mascot pose="joyeux" shiny={isShiny} title="Rushy" className="w-28 h-28 sm:w-36 sm:h-36" />
+    <div className="flex w-full flex-1 flex-col items-center">
+      <section className="w-full rounded-b-[2.5rem] bg-gradient-to-b from-primary to-indigo-500 px-4 pb-16 pt-16 text-center text-white sm:pt-12">
+        <Mascot
+          pose="joyeux"
+          shiny={isShiny}
+          bare={!isShiny}
+          title="Rushy"
+          className="mx-auto h-36 w-36 sm:h-44 sm:w-44"
+        />
+        <h1 className="-mt-3 text-4xl font-black tracking-tight sm:text-5xl">Calc Rush</h1>
+        <p className="mt-2 font-bold text-indigo-100">{t('home.tagline')}</p>
+      </section>
 
-      <div className="w-full space-y-4 bg-white p-8 rounded-3xl shadow-xl border-2 border-slate-100">
-        {isAuthenticated && user ? (
-          <div className="text-center text-slate-600 font-bold">
-            <Trans
-              i18nKey="home.loggedInAs"
-              values={{ username: user.username }}
-              components={{ name: <span className="text-primary-dark" /> }}
-            />
-          </div>
-        ) : (
-          <div className="space-y-2">
-            <label className="font-bold text-slate-600 ml-2">{t('home.yourName')}</label>
-            <Input
-              placeholder={t('home.namePlaceholder')}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </div>
-        )}
-
-        {mode === 'MENU' && (
-          <div className="flex flex-col gap-4 pt-4">
-            <MenuChoice
-              label={t('home.rankedGame')}
-              details={t('home.rankedDetails')}
-              onClick={handleQuickGame}
-            />
-            {canCreateLobby && (
-              <MenuChoice
-                variant="success"
-                label={t('home.practice')}
-                details={t('home.practiceDetails')}
-                onClick={() => navigate('/practice')}
+      <div className="-mt-10 w-full max-w-md space-y-6 px-4 pb-8">
+        <div className="w-full space-y-4 rounded-3xl border-2 border-slate-100 bg-white p-5 shadow-xl sm:p-6">
+          {isAuthenticated && user ? (
+            <div className="text-center font-bold text-slate-600">
+              <Trans
+                i18nKey="home.loggedInAs"
+                values={{ username: user.username }}
+                components={{ name: <span className="text-primary-dark" /> }}
               />
-            )}
-            <div className="flex items-center gap-3 pt-2 text-sm font-bold text-slate-400">
-              <span className="h-px flex-1 bg-slate-200" />
-              {t('home.friendsOrClass')}
-              <span className="h-px flex-1 bg-slate-200" />
             </div>
-            <MenuChoice
-              variant="secondary"
-              label={t('home.joinWithCode')}
-              details={t('home.joinDetails')}
-              onClick={() => setMode('JOIN')}
-            />
-            <MenuChoice
-              variant="secondary"
-              label={t('home.createPrivate')}
-              details={
-                <>
-                  <p>{t('home.createDetails')}</p>
-                  <p className="pt-1">
-                    <Trans
-                      i18nKey="home.includedIn"
-                      components={{
-                        plus: (
-                          <span className="bg-gradient-to-r from-primary to-violet-500 bg-clip-text font-black text-transparent" />
-                        ),
-                      }}
-                    />
-                  </p>
-                </>
-              }
-              disabled={isSubscriptionStatusLoading}
-              onClick={() =>
-                isCreateLockedBehindSubscription ? navigate('/subscription') : setMode('CREATE')
-              }
-            />
-          </div>
-        )}
-
-        {mode === 'JOIN' && (
-          <div className="space-y-4 pt-4">
-            <div className="space-y-2">
-              <label className="font-bold text-slate-600 ml-2">{t('home.inviteCode')}</label>
+          ) : (
+            <div className="space-y-1.5">
+              <label htmlFor="home-name" className={FIELD_LABEL_CLASS}>
+                {t('home.yourName')}
+              </label>
               <Input
-                placeholder="ABCD"
-                value={code}
-                onChange={(e) => setCode(e.target.value.toUpperCase())}
-                maxLength={4}
+                id="home-name"
+                placeholder={t('home.namePlaceholder')}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
               />
             </div>
-            <Button size="lg" className="w-full" onClick={handleJoin}>
-              {t('home.letsGo')}
-            </Button>
-            <Button variant="secondary" className="w-full" onClick={() => setMode('MENU')}>
-              {t('common.back')}
-            </Button>
-          </div>
-        )}
+          )}
 
-        {mode === 'CREATE' && (
-          <div className="space-y-4 pt-4">
-            <h2 className="text-center text-xl font-black text-slate-700">
-              {t('home.privateGame')}
-            </h2>
-            <div className="space-y-2">
-              <label className="font-bold text-slate-600 ml-2">{t('home.questionLevel')}</label>
-              <select
-                className="w-full text-center text-2xl p-4 rounded-xl border-2 border-slate-300 outline-none"
-                value={createLevel}
-                onChange={(e) => setCreateLevel(e.target.value as (typeof LEVELS)[number])}
-              >
-                {LEVELS.map((level) => (
-                  <option key={level} value={level}>
-                    {resolveLevelLabel(level, t, 'long')}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="space-y-2">
-              <label className="font-bold text-slate-600 ml-2">{t('home.seats')}</label>
-              <Input
-                type="number"
-                min={2}
-                max={30}
-                value={createMaxPlayers}
-                onChange={(e) => setCreateMaxPlayers(Number(e.target.value))}
+          {mode === 'MENU' && (
+            <div className="flex flex-col gap-3">
+              <div className="space-y-2">
+                <Button size="lg" className="w-full" onClick={handleQuickGame}>
+                  {t('home.rankedGame')}
+                </Button>
+                <p className="px-2 text-center text-sm leading-snug text-slate-500">
+                  {t('home.rankedDetails')}
+                </p>
+              </div>
+              {canCreateLobby && (
+                <MenuRow
+                  icon="practice"
+                  iconClassName="bg-emerald-50 text-emerald-600"
+                  label={t('home.practice')}
+                  details={t('home.practiceDetails')}
+                  onClick={() => navigate('/practice')}
+                />
+              )}
+              <div className="flex items-center gap-3 pt-1 text-sm font-bold text-slate-400">
+                <span className="h-px flex-1 bg-slate-200" />
+                {t('home.friendsOrClass')}
+                <span className="h-px flex-1 bg-slate-200" />
+              </div>
+              <MenuRow
+                icon="join"
+                label={t('home.joinWithCode')}
+                details={t('home.joinDetails')}
+                onClick={() => setMode('JOIN')}
+              />
+              <MenuRow
+                icon="create"
+                iconClassName="bg-amber-50 text-amber-600"
+                label={t('home.createPrivate')}
+                details={
+                  <>
+                    {t('home.createDetails')}
+                    {isCreateLockedBehindSubscription && (
+                      <span className="block pt-1 font-bold">
+                        <Trans
+                          i18nKey="home.includedIn"
+                          components={{
+                            plus: (
+                              <span className="bg-gradient-to-r from-primary to-violet-500 bg-clip-text font-black text-transparent" />
+                            ),
+                          }}
+                        />
+                      </span>
+                    )}
+                  </>
+                }
+                disabled={isSubscriptionStatusLoading}
+                onClick={() =>
+                  isCreateLockedBehindSubscription ? navigate('/subscription') : setMode('CREATE')
+                }
               />
             </div>
-            <Button size="lg" className="w-full" onClick={handleCreate}>
-              {t('home.createGame')}
-            </Button>
-            <Button variant="secondary" className="w-full" onClick={() => setMode('MENU')}>
-              {t('common.back')}
-            </Button>
-          </div>
-        )}
+          )}
 
-        {error && (
-          <div className="p-3 bg-rose-100 text-rose-700 rounded-xl text-center font-bold animate-bounce-short">
-            {error}
+          {mode === 'JOIN' && (
+            <div className="space-y-4">
+              <div className="space-y-1.5">
+                <label htmlFor="home-code" className={FIELD_LABEL_CLASS}>
+                  {t('home.inviteCode')}
+                </label>
+                <Input
+                  id="home-code"
+                  placeholder="ABCD"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value.toUpperCase())}
+                  maxLength={4}
+                  className="font-mono font-bold tracking-[0.4em]"
+                />
+              </div>
+              <Button size="lg" className="w-full" onClick={handleJoin}>
+                {t('home.letsGo')}
+              </Button>
+              <Button variant="secondary" className="w-full" onClick={() => setMode('MENU')}>
+                {t('common.back')}
+              </Button>
+            </div>
+          )}
+
+          {mode === 'CREATE' && (
+            <div className="space-y-4">
+              <h2 className="text-center text-xl font-black text-slate-700">
+                {t('home.privateGame')}
+              </h2>
+              <div className="space-y-1.5">
+                <label htmlFor="home-level" className={FIELD_LABEL_CLASS}>
+                  {t('home.questionLevel')}
+                </label>
+                <select
+                  id="home-level"
+                  className="w-full rounded-xl border-2 border-slate-300 bg-white p-4 text-center text-xl font-bold outline-none transition-all focus:border-primary focus:ring-4 focus:ring-primary-light"
+                  value={createLevel}
+                  onChange={(e) => setCreateLevel(e.target.value as (typeof LEVELS)[number])}
+                >
+                  {LEVELS.map((level) => (
+                    <option key={level} value={level}>
+                      {resolveLevelLabel(level, t, 'long')}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="home-seats" className={FIELD_LABEL_CLASS}>
+                  {t('home.seats')}
+                </label>
+                <Input
+                  id="home-seats"
+                  type="number"
+                  min={2}
+                  max={30}
+                  value={createMaxPlayers}
+                  onChange={(e) => setCreateMaxPlayers(Number(e.target.value))}
+                />
+              </div>
+              <Button size="lg" className="w-full" onClick={handleCreate}>
+                {t('home.createGame')}
+              </Button>
+              <Button variant="secondary" className="w-full" onClick={() => setMode('MENU')}>
+                {t('common.back')}
+              </Button>
+            </div>
+          )}
+
+          {error && (
+            <div
+              role="alert"
+              className="animate-shake rounded-xl bg-rose-100 p-3 text-center font-bold text-rose-700"
+            >
+              {error}
+            </div>
+          )}
+        </div>
+
+        {!isInstalledApp() && (
+          <div className="text-center">
+            <InstallAppLink />
           </div>
         )}
       </div>
-
-      {!isInstalledApp() && <InstallAppLink />}
     </div>
   );
 };

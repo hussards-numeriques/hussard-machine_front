@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { UiIcon } from '../components/UiIcon';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Mascot } from '../components/Mascot';
@@ -14,9 +15,9 @@ import {
 } from '../lib/installPlatform';
 
 const PERKS = [
-  { icon: '📱', key: 'install.perks.fullscreen' },
-  { icon: '⚡', key: 'install.perks.oneTap' },
-  { icon: '🎁', key: 'install.perks.free' },
+  { icon: 'phone', key: 'install.perks.fullscreen' },
+  { icon: 'bolt', key: 'install.perks.oneTap' },
+  { icon: 'gift', key: 'install.perks.free' },
 ] as const;
 
 const Perks: React.FC = () => {
@@ -28,9 +29,7 @@ const Perks: React.FC = () => {
           key={key}
           className="flex items-center gap-2 rounded-2xl border-2 border-slate-100 bg-white px-3 py-2.5 text-sm font-bold text-slate-600"
         >
-          <span aria-hidden="true" className="text-lg">
-            {icon}
-          </span>
+          <UiIcon name={icon} className="text-xl" />
           {t(key)}
         </li>
       ))}

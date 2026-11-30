@@ -46,13 +46,18 @@ Use whenever there are multiple implementations or the implementation may change
 
 ## Styles (Tailwind CSS)
 
-- Utility classes only, no custom CSS except `App.css` and `index.css`
+- Utility classes only, no custom CSS except `index.css`
 - `cn()` utility (clsx + tailwind-merge) for conditional classes:
   ```typescript
   import { cn } from '../lib/utils';
   cn('base-class', condition && 'conditional-class', className);
   ```
-- Project colors defined in `tailwind.config.js`: `primary`, `primary-dark`, `primary-light`, `secondary`
+- Project colors defined in `tailwind.config.js`: `primary`, `primary-dark`, `primary-light`, `secondary`, `canvas`
+- Page background lives on `body` (`index.css`): `canvas` tint plus a faint squared-paper grid. Layouts and views stay transparent; use `from-canvas` when a fixed bar must fade into the page
+- `shadow-lg` / `shadow-xl` are overridden in `tailwind.config.js` with an indigo-tinted shadow: use them as usual
+- One loud colour per screen: `Button` `primary` (indigo) for the main action, `secondary` (white key with a slate lip) for everything else. Amber (`secondary` colour) is an accent (time bar, streak, podium gold), never a button fill
+- No emoji in the UI (they render differently on iOS, Android and Windows): use `UiIcon` / `RankMedal` from `src/components/UiIcon.tsx` (flat 24×24 SVG in the mascot palette, sized with `text-*`), and add a new entry to its `ICONS` map when one is missing. The crown (`SupporterCrown`) means « subscriber » only; a winner gets the trophy
+- Immersive brand moments (home hero, launch countdown) use `bg-gradient-to-b from-primary to-indigo-500` with white text and `<Mascot bare />`; working surfaces (question, forms, lists) stay white cards on the page background
 - No Tailwind UI components or third-party CSS library, no shared `Card`/page-layout component — each page repeats the utility classes below
 
 ### Page card patterns

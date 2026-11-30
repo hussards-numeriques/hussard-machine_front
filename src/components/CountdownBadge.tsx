@@ -15,7 +15,9 @@ export const CountdownBadge: FC<{ remainingSeconds: number; ticking: boolean }> 
   }, [shouldTick, remainingSeconds, play]);
 
   return (
-    <span className={`tabular-nums font-bold ${isLow ? 'text-red-500' : 'text-slate-400'}`}>
+    <span
+      className={`rounded-full px-3 py-1 text-base font-black tabular-nums ${isLow ? 'bg-red-50 text-red-500 motion-safe:animate-pulse' : 'bg-slate-100 text-slate-600'}`}
+    >
       {remainingSeconds}s
     </span>
   );

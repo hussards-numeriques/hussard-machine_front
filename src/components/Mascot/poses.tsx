@@ -18,7 +18,7 @@ const IconBackground: React.FC = () => (
         <stop offset="1" stopColor="#312e81" />
       </linearGradient>
     </defs>
-    <rect width="256" height="256" rx="60" fill="url(#rushyGrad)" />
+    <rect data-mascot-tile width="256" height="256" rx="60" fill="url(#rushyGrad)" />
   </>
 );
 
@@ -313,7 +313,7 @@ const ShinyIconBackground: React.FC = () => (
         <stop offset="1" stopColor="#065f46" />
       </linearGradient>
     </defs>
-    <rect width="256" height="256" rx="60" fill="url(#rushyGrad)" />
+    <rect data-mascot-tile width="256" height="256" rx="60" fill="url(#rushyGrad)" />
   </>
 );
 

@@ -33,11 +33,11 @@ export const LaunchCountdownOverlay: React.FC<LaunchCountdownOverlayProps> = ({
   }, [seconds, play]);
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-8 px-4 bg-slate-50">
-      <Mascot pose={seconds === 0 ? 'champion' : 'determine'} size={96} />
+    <div className="fixed inset-0 z-40 !mt-0 flex flex-col items-center justify-center gap-8 px-4 bg-gradient-to-b from-primary to-indigo-500">
+      <Mascot pose={seconds === 0 ? 'champion' : 'determine'} size={128} bare />
 
       <div className="flex flex-col items-center gap-2">
-        <p className="text-sm font-bold uppercase tracking-widest text-slate-400">
+        <p className="text-sm font-bold uppercase tracking-widest text-indigo-200">
           {t('launch.title')}
         </p>
         <span
@@ -45,7 +45,7 @@ export const LaunchCountdownOverlay: React.FC<LaunchCountdownOverlayProps> = ({
           role="status"
           aria-live="assertive"
           className={cn(
-            'font-black text-primary tabular-nums leading-none motion-safe:animate-countdown-pop',
+            'font-black text-white tabular-nums leading-none motion-safe:animate-countdown-pop',
             isNumber ? 'text-9xl' : 'text-6xl'
           )}
         >
@@ -63,7 +63,7 @@ export const LaunchCountdownOverlay: React.FC<LaunchCountdownOverlayProps> = ({
               isBot={player.is_bot}
               size="sm"
             />
-            <span className="text-xs font-bold text-slate-600 truncate w-full text-center">
+            <span className="text-xs font-bold text-indigo-100 truncate w-full text-center">
               {player.name}
             </span>
           </li>

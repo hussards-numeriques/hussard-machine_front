@@ -23,11 +23,10 @@ import { PlayerAvatar } from '../components/PlayerAvatar';
 import { resolveGradeLabel, resolveGradeStyle, resolveLevelLabel } from '../lib/grades';
 import { SegmentedXpBar } from '../components/grade/SegmentedXpBar';
 import { DeleteAccountModal } from '../components/DeleteAccountModal';
+import { RankMedal, UiIcon } from '../components/UiIcon';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import i18n from '../i18n';
-
-const RANK_MEDALS = ['🥇', '🥈', '🥉'];
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString(i18n.language, {
@@ -60,7 +59,6 @@ const HistoryRow: React.FC<{
   onToggle: () => void;
 }> = ({ entry, isExpanded, onToggle }) => {
   const { t } = useTranslation();
-  const medal = RANK_MEDALS[entry.my_rank - 1] ?? `#${entry.my_rank}`;
   const sortedParticipants = [...entry.participants].sort((a, b) => a.final_rank - b.final_rank);
 
   return (
@@ -70,7 +68,9 @@ const HistoryRow: React.FC<{
         onClick={onToggle}
         className="w-full flex items-center gap-4 p-4 hover:bg-white transition-colors text-left"
       >
-        <div className="text-2xl w-8 text-center">{medal}</div>
+        <div className="w-8 text-center text-3xl">
+          <RankMedal rank={entry.my_rank} className="text-slate-500" />
+        </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-sm font-bold text-slate-700">{formatDate(entry.played_at)}</span>
@@ -98,7 +98,8 @@ const HistoryRow: React.FC<{
           </div>
           {entry.winner_display_name && (
             <div className="text-xs text-slate-400 truncate max-w-24">
-              🏆 {entry.winner_display_name}
+              <UiIcon name="trophy" className="mr-1" />
+              {entry.winner_display_name}
             </div>
           )}
         </div>
@@ -124,7 +125,7 @@ const HistoryRow: React.FC<{
                   className="border-b border-slate-50 last:border-0"
                 >
                   <td className="py-1.5 font-bold text-slate-600">
-                    {RANK_MEDALS[p.final_rank - 1] ?? `#${p.final_rank}`}
+                    <RankMedal rank={p.final_rank} className="text-lg" />
                   </td>
                   <td className="py-1.5">
                     <span
@@ -365,7 +366,7 @@ export const ProfilePage: React.FC = () => {
               type="button"
               onClick={() => setPendingLevelChange('demote')}
               disabled={promoting || demoting}
-              className="w-full py-3 rounded-2xl bg-slate-400 hover:bg-slate-500 disabled:opacity-60 text-white font-black text-base transition-colors shadow"
+              className="w-full py-2 rounded-xl text-sm font-bold text-slate-400 hover:bg-slate-100 hover:text-slate-600 disabled:opacity-60 transition-colors"
             >
               {demoting
                 ? t('profile.demoting')

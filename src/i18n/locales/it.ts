@@ -15,7 +15,7 @@ export const it = {
     guest: {
       progress: 'Accedi per conservare i tuoi progressi: XP, rango e cronologia delle partite.',
       customize: 'Con un account personalizzi il tuo percorso: icona, livello scolastico e titoli.',
-      streak: "Con l'accesso effettuato, mantieni una serie giornaliera 🔥 giocando ogni giorno.",
+      streak: "Con l'accesso effettuato, mantieni una serie giornaliera giocando ogni giorno.",
       rankedLevel: 'Nelle partite classificate affronti solo giocatori del tuo livello.',
     },
     member: {
@@ -310,6 +310,7 @@ export const it = {
     until: 'Fino al {{date}}',
   },
   home: {
+    tagline: 'Il calcolo mentale diventa una gara.',
     namePlaceholder: 'SuperMate...',
     loggedInAs: 'Connesso come <name>{{username}}</name>',
     yourName: 'Il tuo nickname',
@@ -317,13 +318,10 @@ export const it = {
     rankedDetails: 'Sfida giocatori del tuo livello. I tuoi punti contano per i tuoi progressi.',
     friendsOrClass: 'Tra amici o in classe',
     joinWithCode: 'Entra con un codice',
-    joinDetails:
-      'Inserisci il codice che ti ha dato un amico o il tuo insegnante per entrare nella sua partita.',
+    joinDetails: 'Con il codice di un amico o del tuo insegnante.',
     createPrivate: 'Crea una partita privata',
-    createDetails:
-      'Scegli il livello, invita amici o classe con un codice, aggiungi dei robot. Non conta per la classifica.',
+    createDetails: 'Scegli il livello e invita amici o classe. Fuori classifica.',
     includedIn: 'Incluso in <plus>Calc Rush+</plus>',
-    moreInfo: 'Scopri di più: {{label}}',
     inviteCode: "Codice d'invito",
     letsGo: 'Si parte!',
     privateGame: 'Partita privata',
@@ -331,8 +329,7 @@ export const it = {
     seats: 'Posti',
     createGame: 'Crea la partita',
     practice: 'Allenati',
-    practiceDetails:
-      'Scegli un argomento o le tue tabelline e rispondi alle domande al tuo ritmo, con o senza cronometro.',
+    practiceDetails: 'Ripassa un argomento o le tabelline, al tuo ritmo.',
     errors: {
       nameRequired: 'Inserisci prima il tuo nickname!',
       seatsRange: 'Il numero di posti deve essere tra 2 e 30.',
@@ -399,8 +396,8 @@ export const it = {
     sent: 'Risposta inviata...',
     unreadable: 'Non riesco a leggere, riprova',
     recognitionError: 'Errore di riconoscimento, riprova',
-    betaBadge: '🧪 Sperimentale',
-    betaBadgeAccount: '🧪 Sperimentale · modificabile nelle Impostazioni',
+    betaBadge: 'Sperimentale',
+    betaBadgeAccount: 'Sperimentale · modificabile nelle Impostazioni',
   },
   answerDots: {
     label: 'Risposte per domanda',

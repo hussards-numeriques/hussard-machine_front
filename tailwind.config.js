@@ -16,6 +16,11 @@ export default {
         secondary: {
           DEFAULT: '#fbbf24', // amber-400
         },
+        canvas: '#f4f5fe',
+      },
+      boxShadow: {
+        lg: '0 8px 24px -10px rgb(49 46 129 / 0.18), 0 2px 6px -2px rgb(49 46 129 / 0.08)',
+        xl: '0 18px 40px -16px rgb(49 46 129 / 0.25), 0 4px 10px -4px rgb(49 46 129 / 0.08)',
       },
       animation: {
         'bounce-short': 'bounce 0.5s infinite',

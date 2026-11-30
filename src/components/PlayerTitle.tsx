@@ -1,5 +1,6 @@
 import React from 'react';
 import { cn } from '../lib/utils';
+import { UiIcon } from './UiIcon';
 import { resolveRarityLabel, resolveRarityTextStyle } from '../lib/rarity';
 import { resolveTitleLabel } from '../lib/labels';
 import type { PlayerTitle as PlayerTitleData } from '../types';
@@ -19,12 +20,12 @@ export const TitleLabel: React.FC<TitleLabelProps> = ({ title, locked = false, c
     <span
       title={t('titles.tooltip', { rarity: resolveRarityLabel(title.rarity, t) })}
       className={cn(
-        'inline-block max-w-full truncate align-top text-xs font-extrabold italic',
+        'inline-block max-w-full truncate pr-1 align-top text-xs font-extrabold italic',
         locked ? 'text-slate-400' : resolveRarityTextStyle(title.rarity),
         className
       )}
     >
-      {locked && <span aria-hidden>🔒 </span>}
+      {locked && <UiIcon name="lock" className="mr-1" />}
       {resolveTitleLabel(title.id, t)}
     </span>
   );

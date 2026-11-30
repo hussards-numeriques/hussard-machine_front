@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '../../lib/utils';
 import { POSE_CONTENT, SHINY_POSE_CONTENT, type MascotPose } from './poses';
 
 interface MascotProps {
@@ -7,6 +8,7 @@ interface MascotProps {
   className?: string;
   title?: string;
   shiny?: boolean;
+  bare?: boolean;
 }
 
 export const Mascot: React.FC<MascotProps> = ({
@@ -15,13 +17,14 @@ export const Mascot: React.FC<MascotProps> = ({
   className,
   title,
   shiny = false,
+  bare = false,
 }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 256 256"
     width={size}
     height={size}
-    className={className}
+    className={cn(bare && '[&_[data-mascot-tile]]:hidden', className)}
     data-pose={pose}
     role="img"
     aria-label={title ?? 'Rushy'}

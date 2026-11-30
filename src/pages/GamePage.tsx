@@ -6,6 +6,8 @@ import { LobbyView } from '../views/LobbyView';
 import { GameView } from '../views/GameView';
 import { PodiumView } from '../views/PodiumView';
 import { useTranslation } from 'react-i18next';
+import { Button } from '../components/Button';
+import { Mascot } from '../components/Mascot';
 import { useTitleUnlocks } from '../hooks/useTitleUnlocks';
 import { useXpProgress } from '../hooks/useXpProgress';
 
@@ -48,16 +50,11 @@ export const GamePage: React.FC = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
-        <div className="text-center p-8 bg-white rounded-xl shadow-xl border-2 border-rose-200">
-          <h1 className="text-2xl font-bold text-rose-600 mb-4">{t('gamePage.oops')}</h1>
-          <p className="text-slate-600 mb-6">{error}</p>
-          <button
-            onClick={handleBackHome}
-            className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark transition-colors"
-          >
-            {t('common.backHome')}
-          </button>
+      <div className="min-h-screen flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border-2 border-slate-100 p-8 text-center space-y-4">
+          <h1 className="text-3xl font-black text-rose-600">{t('gamePage.oops')}</h1>
+          <p className="text-slate-600">{error}</p>
+          <Button onClick={handleBackHome}>{t('common.backHome')}</Button>
         </div>
       </div>
     );
@@ -65,7 +62,8 @@ export const GamePage: React.FC = () => {
 
   if (!game) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 p-4">
+        <Mascot pose="determine" size={96} className="motion-safe:animate-pulse" />
         <p className="text-slate-600 font-bold">{t('gamePage.connecting')}</p>
       </div>
     );

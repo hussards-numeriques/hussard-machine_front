@@ -20,7 +20,8 @@ describe('PlayerTitle', () => {
     render(<TitleLabel title={{ id: 'win-streak-silver', rarity: 'DIAMOND' }} locked />);
 
     const label = screen.getByTitle('Titre Légendaire');
-    expect(label).toHaveTextContent('🔒 Top Player');
+    expect(label).toHaveTextContent('Top Player');
+    expect(label.querySelector('[data-icon="lock"]')).not.toBeNull();
     expect(label.className).toContain('text-slate-400');
   });
 });

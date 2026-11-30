@@ -164,9 +164,11 @@ authenticated or not.
 
 UI vocabulary: "Partie classée" (quick game, matchmaking by level, XP), "Partie privée" (lobby
 created by a host, no XP), "Code d'invitation" (the lobby id). The word "salon" is not shown to
-players. Each `MENU` choice is a `MenuChoice`: a short label plus an ⓘ toggle revealing one sentence
-of details (a `ReactNode`: the private-game one ends with « Inclus dans Calc Rush+ », the brand name
-in indigo → violet gradient text).
+players. The `MENU` shows one primary button (« Partie classée », with its one-sentence description
+below) and one `MenuRow` per other choice: icon tile, label, a short always-visible description and
+a chevron (the private-game row ends with « Inclus dans Calc Rush+ » for non-subscribers, the brand
+name in indigo → violet gradient text). The page opens on a brand hero (bare Rushy, « Calc Rush »
+wordmark, `home.tagline`) that the menu card overlaps.
 
 `CREATE` mode shows two inputs, then calls `client.createLobby()`:
 

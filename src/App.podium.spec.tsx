@@ -105,7 +105,7 @@ describe('PodiumView - Display final scores when game is finished', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText('Résultats Finaux')).toBeInTheDocument();
+    expect(screen.getByText('Résultats finaux')).toBeInTheDocument();
     expect(screen.getAllByText('Player 1').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Player 2').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Player 3').length).toBeGreaterThan(0);
@@ -133,14 +133,15 @@ describe('PodiumView - Display final scores when game is finished', () => {
     expect(rankingPlayerNames[2]).toHaveTextContent('Player 3');
   });
 
-  it('should display winner with crown emoji', () => {
+  it('should display winner with a trophy', () => {
     render(
       <MemoryRouter>
         <PodiumView game={finishedGame} currentPlayerId="player1" playerName="Player 1" />
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/👑 Player 1/)).toBeInTheDocument();
+    const trophy = document.querySelector('[data-icon="trophy"]');
+    expect(trophy?.parentElement).toHaveTextContent('Player 1');
   });
 
   it('should display all player scores correctly', () => {
