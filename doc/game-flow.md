@@ -73,7 +73,7 @@ are typed by the `ClientMessage` union in `GameClient.ts`.
 | `GAME_UPDATE`        | `Game`                | Calls `onGameUpdate(game)`                                                                                                                                                                                                                           |
 | `COUNTDOWN`          | `{ seconds }`         | Calls `onLaunchCountdown(seconds)` if defined (set by `LobbyView` via `setLaunchCountdownCallback()`). Backend sends 5→1 then 0 (GO) before the game starts.                                                                                         |
 | `QUESTION_COUNTDOWN` | `{ seconds }`         | Calls `onQuestionCountdown(seconds)` if defined                                                                                                                                                                                                      |
-| `ERROR`              | `WsErrorCode`         | Calls `onError(WS_ERROR_MESSAGES[code])` (`JOIN_FAILED` / `ADD_BOT_FAILED` / `REMOVE_PLAYER_FAILED` / `RATE_LIMITED`, French messages in `src/lib/labels.ts`)                                                                                        |
+| `ERROR`              | `WsErrorCode`         | Calls `onError(resolveWsErrorMessage(code, t))` (`JOIN_FAILED` / `ADD_BOT_FAILED` / `REMOVE_PLAYER_FAILED` / `RATE_LIMITED`, translated by `src/lib/labels.ts`)                                                                                      |
 | `KICKED`             | `{}`                  | Calls `onError('Tu as été exclu de la partie.')` — routed through the same `onError` flow as `ERROR`, no dedicated UI surface. Sent to a player the host removes via `removePlayer()`; `GamePage` renders it in its generic error card (see below).  |
 | `LOBBY_CLOSED`       | `{}`                  | Calls `onError("L'hôte a quitté la partie, elle a été fermée.")` — same `onError` flow, no dedicated UI surface. Sent to every other human still in a private lobby when its host disconnects before the game starts (the backend deletes the game). |
 
@@ -201,7 +201,7 @@ the affected controls for non-hosts and at capacity.
 
 There is no dedicated "you were kicked" or "the lobby closed" screen. Both `KICKED` and
 `LOBBY_CLOSED` are routed through the existing `onError` flow (see the incoming-messages table
-above): `GameClient` turns each into its own French error string via `onError`, which lands in
+above): `GameClient` turns each into its own translated error string via `onError`, which lands in
 `GameContextValue.error` the same way any other `ERROR` message would. `GamePage` renders its
 generic error card ("Oups !" + the message + a "Retour à l'accueil" button that calls `resetGame()`
 and navigates to `/`) — the same fallback used for any other game error, not a dedicated UI.

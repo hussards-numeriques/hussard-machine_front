@@ -1,12 +1,12 @@
 # Conventions — Code patterns and rules
 
+The rules (TypeScript, state, components, services, comments, UI copy) and the commands are in `CLAUDE.md`. This file adds the patterns behind them.
+
 ## TypeScript
 
-- Strict mode enabled — no `any`, anywhere
 - Interfaces preferred over `type` for data objects
 - Shared types in `src/types.ts`, service-local types in the service file
 - Component props are declared as a local `interface` in the component file
-- Domain enums (grades, levels, WS message types) are string-literal unions; lookups use `Record<Union, string>` so the compiler flags missing entries (see `src/lib/grades.ts`)
 
 ## Internationalization
 
@@ -15,16 +15,11 @@
 
 ## Server state & data fetching
 
-- REST data goes through TanStack Query (`useQuery`/`useMutation`); query hooks live in `src/hooks/` (e.g. `useGameConfig`, `usePlayerProfile`). The `QueryClient` is created in `App.tsx` (HTTP errors are not retried)
-- The real-time game flow stays on `GameClient` + `GameContext` (WebSocket push, not request/response)
-- API/WS base URLs are resolved only by `src/services/apiConfig.ts`; every endpoint is defined in a `src/services/` module — components never call `fetch` or build URLs
-- Every payload entering the app (HTTP responses, WS messages) is validated with a zod schema in the service layer; components consume already-validated types
+- Query hooks live in `src/hooks/` (e.g. `useGameConfig`, `usePlayerProfile`). The `QueryClient` is created in `App.tsx` (HTTP errors are not retried)
 - Component tests that render query hooks use `renderWithQueryClient` from `src/test-utils.tsx`
 
 ## React components
 
-- Functional only, with hooks
-- Named exports (no `export default` for components)
 - Custom hooks (`useGame`, `useAuth`, etc.) throw an error if used outside their Provider
 
 ## Port / adapter pattern
@@ -40,7 +35,7 @@ feature/
 └── ImplB.tsx
 ```
 
-Existing examples: `AnswerInput/`, `services/digit-recognition/`
+Existing examples: `AnswerInput/`, `services/digit-recognition/`, `services/quests/`, `services/icons/`, `services/subscription/`, `services/streak/`, `services/sound/`
 
 Use whenever there are multiple implementations or the implementation may change (device, feature flag, test).
 
@@ -79,12 +74,6 @@ Shared typography across both patterns:
 - Body text: `text-slate-600 text-sm leading-relaxed`
 - Back link: `text-sm font-bold text-slate-400 hover:text-primary transition-colors`
 
-## Comments
-
-No comments in code. If logic needs explanation, extract it into a well-named function or component.
-
-Tolerated exception: linter directives (`// eslint-disable-next-line`).
-
 ## Tests
 
 Framework: Vitest + @testing-library/react
@@ -94,36 +83,14 @@ Framework: Vitest + @testing-library/react
 - `src/test.spec.ts`: global smoke test
 - Component tests with media queries use `vi.stubGlobal` to mock `matchMedia`
 
-## Pre-commit validation
-
-```bash
-npm run lint         # ESLint
-npx prettier --check .
-npx tsc --noEmit     # type checking
-npm run test         # Vitest
-```
-
-Or in one command: `./scripts/validate.sh`
-
-The Husky pre-commit hook runs this validation automatically.
-
 ## Environment variables
 
 All env variables must be prefixed with `VITE_` to be accessible in code via `import.meta.env.VITE_XXX`.
 
-## Dev commands
-
-```bash
-npm install          # install dependencies
-npm run dev          # development server (Vite)
-npm run build        # production build
-npm run test         # tests in run mode (non-interactive)
-```
-
 ## Backend ids and texts
 
-The back sends no user-facing text, only ids, enum keys and error codes. Every French label
-lives in `src/lib/labels.ts` as a `Record<Id, string>` (no i18n library). REST errors are
-built with `apiErrorFrom(response, context)` (`src/services/http.ts`), which exposes the
-`{"detail": CODE}` code as `ApiError.code`; `resolveApiErrorMessage` turns it into French.
-Numbers are formatted with `Intl.NumberFormat('fr-FR')` (`src/lib/mathFormat.ts`, `src/lib/money.ts`).
+The back sends no user-facing text, only ids, enum keys and error codes. The `resolve*` functions
+in `src/lib/labels.ts` turn an id into a translated label; they take `t` as a parameter to stay
+pure. REST errors are built with `apiErrorFrom(response, context)` (`src/services/http.ts`), which
+exposes the `{"detail": CODE}` code as `ApiError.code`; `resolveApiErrorMessage` translates it.
+Numbers are formatted with `Intl.NumberFormat(i18n.language)` (`src/lib/mathFormat.ts`, `src/lib/money.ts`).

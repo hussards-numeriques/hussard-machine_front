@@ -29,8 +29,8 @@ générique, pour permettre un futur affichage différencié par code statut),
 `index.ts` (exporte le singleton `subscriptionRepository`). Les erreurs passent par
 `apiErrorFrom`, qui lit le code `{"detail": CODE}` dans `ApiError.code` (ex.
 `INVALID_REDEEM_CODE` sur `/vip`). Le libellé d'une formule vient de
-`SUBSCRIPTION_PLAN_LABELS[plan.key]` (`src/lib/labels.ts`), le prix de `formatEuros`
-(`Intl.NumberFormat('fr-FR')`).
+`resolvePlanLabel(plan.key, t)` (`src/lib/labels.ts`), le prix de `formatEuros`
+(`Intl.NumberFormat(i18n.language)`).
 
 ## Hooks (`src/hooks/useSubscription.ts`)
 
@@ -73,11 +73,7 @@ dédoublonne déjà sur la clé `['subscription-status']`.
   `MAX_POLL_ATTEMPTS`) si pas encore actif, puis message d'attente prolongée.
 - `/subscription/cancel` (`SubscriptionCancelPage.tsx`) : retour simple, aucun
   appel réseau.
-- `Header` : lien "Abonnement" dans le menu utilisateur + icône "plus"
-  (`SubscriptionBadge.tsx`) à côté du `StreakBadge` — pas de date visible sans
-  clic ; le clic ouvre un popover avec la date complète
-  (`lib/date.ts#formatLongDate`) et un lien "Prolonger →" vers
-  `/subscription`.
+- `Header` : couronne et carte du menu joueur, voir § Affichage dans le header.
 - `/profile` (`ProfilePage.tsx`) : si l'abonnement est actif, une ligne de
   texte dans la carte identité donne la date complète de fin
   (`formatLongDate`) — pas de badge, pas d'incitation à l'achat si inactif.

@@ -10,7 +10,7 @@ per-device from the `/settings` page; the choice is persisted in `localStorage`.
 ```
 src/components/AnswerInput/
 ├── port.ts               ← common interface AnswerInputProps
-├── mode.ts                ← AnswerInputMode union, labels/descriptions, resolveAnswerInputMode
+├── mode.ts                ← AnswerInputMode union, ANSWER_INPUT_MODES, resolveAnswerInputMode
 ├── adapter.ts             ← ANSWER_INPUT_COMPONENTS map (resolved mode → component)
 ├── index.ts               ← AnswerInput: reads the stored mode, resolves it, renders from the map
 ├── KeyboardInput.tsx
@@ -51,8 +51,7 @@ const resolveAnswerInputMode = (
 ```
 
 `mode.ts` also exports `DEFAULT_ANSWER_INPUT_MODE` (`'auto'`), `ANSWER_INPUT_MODES` (the
-ordered list of the four modes, used to render the settings page), `ANSWER_INPUT_MODE_LABELS`
-and `ANSWER_INPUT_MODE_DESCRIPTIONS` (French copy shown to the player, keyed by mode), and
+ordered list of the four modes, used to render the settings page) and
 the type guard `isAnswerInputMode` used when reading back an untrusted `localStorage` value.
 `resolveAnswerInputMode` is a pure function: it never touches `matchMedia` or storage itself.
 
@@ -127,7 +126,7 @@ Auth-gated page routed at `/settings`, linked from the Header user menu ("Régla
 a loading state while auth resolves, and a "sign in" notice for anonymous visitors. Once
 authenticated, it renders one selectable card per entry of `ANSWER_INPUT_MODES`
 (Automatique / Clavier / Écriture manuscrite / Pavé numérique), using
-`ANSWER_INPUT_MODE_LABELS`/`ANSWER_INPUT_MODE_DESCRIPTIONS` for copy, and calls `setMode`
+i18n keys for the copy (see `SettingsPage.tsx`), and calls `setMode`
 on click. The choice is per-device (stored in `localStorage`, not synced to the backend).
 
 ---
@@ -285,8 +284,8 @@ served from the app itself.
 2. Add it to the `ANSWER_INPUT_COMPONENTS` map in `adapter.ts`
 3. If it should be a brand-new user-selectable mode (not just an alternate resolution of an
    existing one): add it to the `AnswerInputMode`/`ResolvedAnswerInputMode` unions and
-   `ANSWER_INPUT_MODES` in `mode.ts`, give it an entry in `ANSWER_INPUT_MODE_LABELS` and
-   `ANSWER_INPUT_MODE_DESCRIPTIONS`, and decide how `resolveAnswerInputMode` should treat it
+   `ANSWER_INPUT_MODES` in `mode.ts`, add its label and description
+   keys to the 6 locales, and decide how `resolveAnswerInputMode` should treat it
    (e.g. whether `auto` can resolve to it)
 4. No other changes needed — `GameView` uses `AnswerInput` opaquely, and the settings page
    picks up new entries of `ANSWER_INPUT_MODES` automatically

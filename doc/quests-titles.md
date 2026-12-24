@@ -45,7 +45,7 @@ and by the unlock-detection hook below.
 
 The back sends no text (contract `back/docs/i18n-api-contract.md`): quests and titles only
 carry their `id` (WS `Player.title` is `{ id, rarity }`). `resolveQuestLabel` /
-`resolveTitleLabel` map ids to French labels (`Record<Id, string>`), falling back to the raw
+`resolveTitleLabel` map ids to translated labels (they take `t`), falling back to the raw
 id for an unknown one.
 
 ## Rarity styling (`src/lib/rarity.ts`)

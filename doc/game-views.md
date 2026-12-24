@@ -45,7 +45,7 @@ The back sends `question.prompt`, a discriminated union on `type` (28 types, one
 pedagogical notion, contract `back/docs/i18n-api-contract.md` §1), validated in
 `gameSchemas.ts`. `QuestionPrompt` switches exhaustively on `prompt.type` (the compiler
 flags a missing case) and renders one dedicated component from `prompts.tsx` per type.
-Text formatting is pure and unit-tested in `src/lib/mathFormat.ts`: French thousands
+Text formatting is pure and unit-tested in `src/lib/mathFormat.ts`: locale-aware thousands
 separators, true minus sign `−`, negative operands in parentheses unless leading, minimal
 parentheses for expression trees, affine `ax + b` rules. Layout helpers: `Blank` (the
 dashed `?` box), stacked `Fraction`, `<sup>` exponents, overlined `√`, French-style posed
