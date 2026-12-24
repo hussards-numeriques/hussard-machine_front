@@ -12,11 +12,9 @@ React 19, TypeScript, Vite, Tailwind CSS. The same code ships to the web (Vercel
 - Install dependencies: `npm install`
 - Run dev server: `npm run dev`
 - Build: `npm run build`
-- Lint: `npm run lint`
-- Format: `npx prettier --write <files>` (check: `npx prettier --check .`)
-- Type check: `npx tsc -b`
-- Test: `npm run test` (one file: `npx vitest run src/lib/practice.spec.ts`)
-- All checks: `./scripts/validate.sh`
+- Fix formatting (the script only reports it): `npx prettier --write <files>`
+- One test file: `npx vitest run src/lib/practice.spec.ts`
+- Validate (lint, format, types, tests): `./scripts/validate.sh`
 
 ## Code Style Rules
 

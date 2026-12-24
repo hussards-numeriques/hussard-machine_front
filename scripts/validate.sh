@@ -2,28 +2,22 @@
 
 set -e
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-cd "$PROJECT_ROOT"
+run() {
+  local label="$1"
+  shift
+  local output
+  if output=$("$@" 2>&1); then
+    echo "ok   $label"
+  else
+    echo "FAIL $label"
+    echo "$output"
+    exit 1
+  fi
+}
 
-echo "Running all validation checks..."
-echo ""
-
-echo "ESLint (linting)..."
-npm run lint
-
-echo ""
-echo "Prettier (formatting check)..."
-npx prettier --check .
-
-echo ""
-echo "TypeScript (type checking)..."
-npx tsc -b
-
-echo ""
-echo "Vitest (tests)..."
-npm run test
-
-echo ""
-echo "All validation checks passed!"
+run "eslint" npm run lint
+run "prettier" npx prettier --check .
+run "tsc" npx tsc -b
+run "vitest" npm run test -- --reporter=dot
