@@ -40,7 +40,6 @@ const TablesStep: React.FC<{
 };
 
 interface NotionDrillProps extends LessonContentProps {
-  isTimed: boolean;
   children: ReactNode;
 }
 
@@ -49,14 +48,13 @@ export const NotionDrill: React.FC<NotionDrillProps> = ({
   levels,
   level,
   onLevelChange,
-  isTimed,
   children,
 }) => {
   const { t } = useTranslation();
   const [tables, setTables] = useState<number[]>([]);
   const [length, setLength] = useState<SeriesLength>(DEFAULT_SERIES_LENGTH);
   const [timeLimit, setTimeLimit] = useState<TimeLimitSetting>({
-    enabled: isTimed,
+    enabled: true,
     seconds: DEFAULT_TIME_LIMIT_SECONDS,
   });
   const [isRunning, setIsRunning] = useState(false);

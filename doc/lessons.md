@@ -11,13 +11,15 @@ locales (`resolveNotionLabel`). A notion the front does not know is dropped from
 
 ## Registry (`src/lessons/registry.ts`)
 
-`LESSONS: Record<Notion, Lesson>`, so `tsc` flags a notion without an entry. Three kinds:
+`lessonOf(notion)` gives the lesson of any notion. Two kinds:
 
-| Kind         | For                                      | Page                                                        |
-| ------------ | ---------------------------------------- | ----------------------------------------------------------- |
-| `recall`     | Facts learnt by heart (tables, doubles…) | Short text, then the drill, 12 s per question by default    |
-| `available`  | A calculation trick                      | Explanation, video, exercise (below)                        |
-| `comingSoon` | Lesson not written yet                   | Placeholder with Rushy, then the drill, no clock by default |
+| Kind        | For                                      | Page                                                     |
+| ----------- | ---------------------------------------- | -------------------------------------------------------- |
+| `recall`    | Facts learnt by heart (tables, doubles…) | Short text, then the drill, 12 s per question by default |
+| `available` | A calculation trick                      | Explanation, video, exercise (below)                     |
+
+`RECALL_NOTIONS` lists the first kind. Every other notion is a `MethodNotion`, except
+`addition_near_round`, which has its own page (`AdditionNearRoundLesson`).
 
 ## Pages
 
@@ -38,7 +40,7 @@ Both are lazy and sit behind `PracticeCatalogGate` (subscription check, then cat
    scenes keep advancing.
 3. **Exercise** (`LessonTraining`, below): 10 correct answers, each within the `time_limit_seconds`
    sent by the back, the same as in the real game. No extra typing time here. The correction details
-   the trick with the numbers of the question (`TrickSteps`).
+   the trick with the numbers of the question (`TrickSteps`): a sentence, then the calculation.
 
 The difficulty is the school level. The choice only shows when several levels teach the notion.
 
@@ -53,7 +55,7 @@ displayed, waits for the child, then another question comes. Only a success move
 
 ## Drill (`NotionDrill`)
 
-Shown on `recall` and `comingSoon` pages: level (if several teach the notion) or times tables, time per
+Shown on `recall` pages: level (if several teach the notion) or times tables, time per
 question (none, or 2 to 99 s), number of successes to reach (5, 10 or 20), then `LessonTraining`. Once the
 child begins to answer, 5 more seconds are granted, once per question. Practice itself only
 simulates ranked games: revising one notion or the tables happens here.
@@ -74,16 +76,27 @@ Code: `src/services/lessons.ts`, `src/hooks/useLessons.ts`.
 `LESSON_PAGE_CLASS` (`src/lessons/layout.ts`) sets `text-balance`, so a paragraph never ends with a
 single word on its last line. `BackControl` is the visible back button (link or button).
 
+## Written lessons (`WrittenLesson`)
+
+One component for all method notions; only data changes.
+
+- `methods.ts`: `METHODS[notion] = { examples, explain }`. `explain(prompt)` is pure and returns the
+  `TrickStep`s of a question: `{ say, math, picture? }`. The same steps feed the explanation (one
+  worked example per way of doing it), the video (`lessonScenes`: the question, then one 5 s scene
+  per step) and the correction in the exercise.
+- `texts/<locale>.ts`: `why[notion]` opens the lesson, `say[key]` are the step sentences, shared
+  between lessons. They sit outside `src/i18n` so they load with the lesson pages only.
+- `picture` (`LessonPicture`): jumps on a number line, a rectangle split in two, a bar split in
+  parts. Without a picture, `StepBoard` writes the calculations one below the other.
+
 ## Adding a lesson
 
-1. Write the texts in the six locales, under `lessons.<myLesson>`.
-2. Add the pure function that turns a question into trick steps in `src/lessons/trick.ts`, with
-   its tests. Check the numbers the back can draw (`back/src/adapters/driven/questions/`).
-3. Create `src/lessons/<MyLesson>.tsx`: render `MethodLesson` with `explanation`, `scenes` and
-   `explainTrick`. `AdditionNearRoundLesson.tsx` is the model.
-4. In the registry, replace `comingSoon` with `{ kind: 'available', Content: lazy(…) }`.
-
-The page, the video player, the exercise and the medal need no change.
+1. Add the notion to `NOTIONS`. `tsc` then asks for its entry in `METHODS` and its `why` in the six
+   locales (or add it to `RECALL_NOTIONS`).
+2. Write `explain`, reusing the `say` sentences when they fit. Check the numbers the back can draw
+   (`back/src/adapters/driven/questions/`).
+3. Add real questions of the back to `methods.samples.json`. `methods.spec.tsx` checks that every
+   step is a true equality and that the last one shows the answer.
 
 ## Limits
 

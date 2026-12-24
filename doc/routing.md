@@ -82,7 +82,6 @@ triggers a fresh connect — without it, React sees no changed dependency and sk
 - `Header` → user menu → "Quêtes & Titres" → `navigate('/quests')` (authenticated users only, see `doc/quests-titles.md`)
 - `HomePage` → « S'entraîner » / `Header` → user menu → « Entraînement » → `navigate('/practice')` (active subscribers only, see `doc/practice.md`)
 - `HomePage` → « Cours » → `navigate('/lessons')` (active subscribers only, see `doc/lessons.md`)
-- `LessonPage` (by heart / coming soon) → `navigate('/practice', { state: { level, notion } })`: the practice setup opens on that notion
 - `HomePage` (below the card, hidden in an installed app) / `Footer` → « L'appli » → `/app` (see `doc/install.md`)
 - `Header` → user menu → Supporter card → `navigate('/subscription')` (authenticated users only, see `doc/subscription.md`)
 

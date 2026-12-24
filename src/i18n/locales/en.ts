@@ -737,15 +737,10 @@ export const en = {
     status: {
       available: 'Lesson',
       recall: 'By heart',
-      comingSoon: 'Soon',
     },
     recall: {
       title: 'Learn it by heart',
       text: 'No trick here: repeat until you answer without thinking. You have 12 seconds per calculation, and nothing is penalised.',
-    },
-    comingSoon: {
-      title: 'Coming soon',
-      text: 'Rushy is preparing this lesson. Meanwhile, you can already practice.',
     },
     additionNearRound: {
       why: 'Adding 9 is hard. Adding 10 is easy! And 9 is almost 10: just\u00a01 is missing.',

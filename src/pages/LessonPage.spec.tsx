@@ -126,10 +126,8 @@ describe('LessonsPage', () => {
     expect(await screen.findByRole('link', { name: /Ajouter 8, 9, 18, 19…/ })).toHaveTextContent(
       'Cours'
     );
-    expect(screen.getByRole('link', { name: /Compléter une centaine/ })).toHaveTextContent(
-      'Bientôt'
-    );
-    expect(screen.getByText('Médailles : 0 sur 1')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Compléter une centaine/ })).toHaveTextContent('Cours');
+    expect(screen.getByText('Médailles : 0 sur 2')).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText('Niveau'), { target: { value: 'CP' } });
     expect(screen.getByRole('link', { name: /Les doubles/ })).toHaveTextContent('Par cœur');
@@ -139,7 +137,7 @@ describe('LessonsPage', () => {
   it('shows the medal at the completed level only', async () => {
     mocks.fetchCompleted.mockResolvedValue([{ level: 'CE2', notion: 'addition_near_round' }]);
     renderAt('/lessons');
-    await screen.findByText('Médailles : 0 sur 1');
+    await screen.findByText('Médailles : 0 sur 2');
     expect(screen.queryByRole('img', MEDAL)).not.toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText('Niveau'), { target: { value: 'CE2' } });

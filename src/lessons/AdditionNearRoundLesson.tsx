@@ -3,11 +3,11 @@ import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { formatBinary, formatInteger, OPERATOR_SYMBOLS } from '../lib/mathFormat';
 import { cn } from '../lib/utils';
+import { LessonPicture } from './LessonPicture';
 import type { VideoScene } from './LessonVideo';
 import { MethodLesson } from './MethodLesson';
-import { NearRoundLine } from './NearRoundLine';
 import type { LessonContentProps } from './registry';
-import { explainAdditionNearRound, nearRoundAdditionSteps, type TrickStep } from './trick';
+import { explainAdditionNearRound, roundAbove, written } from './trick';
 
 const EXAMPLES = [
   [47, 9],
@@ -19,12 +19,15 @@ const SCENE_SECONDS = 5;
 
 const FAMILY = [9, 19, 99, 8, 18, 38] as const;
 
-const written = ({ operator, left, right, result }: TrickStep): string =>
-  `${formatBinary(operator, left, right)} = ${formatInteger(result)}`;
+const nearRoundJumps = (left: number, right: number) => {
+  const round = roundAbove(right);
+  return { round, extra: round - right, landing: left + round };
+};
 
 const exampleScenes = (left: number, right: number, t: TFunction): VideoScene[] => {
   const calculation = formatBinary('add', left, right);
-  const [jump, fix] = nearRoundAdditionSteps(left, right);
+  const { round, extra, landing } = nearRoundJumps(left, right);
+  const jump = { from: left, to: landing };
   return [
     {
       caption: t('lessons.additionNearRound.think', { calculation }),
@@ -35,19 +38,23 @@ const exampleScenes = (left: number, right: number, t: TFunction): VideoScene[] 
     },
     {
       caption: t('lessons.additionNearRound.jump', {
-        round: formatInteger(jump.right),
-        calculation: written(jump),
+        round: formatInteger(round),
+        calculation: written('add', left, round),
       }),
       seconds: SCENE_SECONDS,
-      picture: <NearRoundLine jump={jump} />,
+      picture: <LessonPicture picture={{ kind: 'line', jumps: [jump] }} />,
     },
     {
       caption: t('lessons.additionNearRound.stepBack', {
-        extra: formatInteger(fix.right),
-        calculation: written(fix),
+        extra: formatInteger(extra),
+        calculation: written('subtract', landing, extra),
       }),
       seconds: SCENE_SECONDS,
-      picture: <NearRoundLine jump={jump} fix={fix} />,
+      picture: (
+        <LessonPicture
+          picture={{ kind: 'line', jumps: [jump, { from: landing, to: left + right }] }}
+        />
+      ),
     },
   ];
 };
@@ -77,7 +84,7 @@ const TenDots: React.FC = () => (
 const Family: React.FC = () => (
   <ul className="space-y-1 text-xl font-black tabular-nums">
     {FAMILY.map((added) => {
-      const [round, fix] = nearRoundAdditionSteps(0, added);
+      const { round, extra } = nearRoundJumps(0, added);
       return (
         <li key={added} className="grid grid-cols-[4rem_1rem_1fr] items-center gap-2">
           <span className="text-slate-800">
@@ -85,9 +92,9 @@ const Family: React.FC = () => (
           </span>
           <span className="text-slate-400">=</span>
           <span className="text-primary">
-            {OPERATOR_SYMBOLS.add} {formatInteger(round.right)}{' '}
+            {OPERATOR_SYMBOLS.add} {formatInteger(round)}{' '}
             <span className="text-rose-500">
-              {OPERATOR_SYMBOLS[fix.operator]} {formatInteger(fix.right)}
+              {OPERATOR_SYMBOLS.subtract} {formatInteger(extra)}
             </span>
           </span>
         </li>

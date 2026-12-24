@@ -744,15 +744,10 @@ export const fr = {
     status: {
       available: 'Cours',
       recall: 'Par cœur',
-      comingSoon: 'Bientôt',
     },
     recall: {
       title: 'À connaître par cœur',
       text: "Ici, pas d'astuce : on répète jusqu'à répondre sans réfléchir. Tu as 12 secondes par calcul, et rien n'est pénalisé.",
-    },
-    comingSoon: {
-      title: 'Bientôt disponible',
-      text: "Rushy prépare ce cours. En attendant, tu peux déjà t'entraîner.",
     },
     additionNearRound: {
       why: "Ajouter 9, c'est pénible. Ajouter 10, c'est facile ! Et 9, c'est presque 10 : il manque juste\u00a01.",

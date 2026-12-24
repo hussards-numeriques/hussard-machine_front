@@ -751,15 +751,10 @@ export const de = {
     status: {
       available: 'Lektion',
       recall: 'Auswendig',
-      comingSoon: 'Bald',
     },
     recall: {
       title: 'Zum Auswendiglernen',
       text: 'Hier gibt es keinen Trick: Wiederhole, bis du ohne Nachdenken antwortest. Du hast 12 Sekunden pro Aufgabe, und nichts wird bestraft.',
-    },
-    comingSoon: {
-      title: 'Bald verfügbar',
-      text: 'Rushy bereitet diese Lektion vor. Bis dahin kannst du schon trainieren.',
     },
     additionNearRound: {
       why: 'Plus 9 ist knifflig. Plus 10 ist leicht! Und 9 ist fast 10: Es fehlt nur\u00a01.',

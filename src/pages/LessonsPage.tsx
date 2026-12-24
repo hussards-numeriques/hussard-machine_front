@@ -7,7 +7,7 @@ import { LevelSelect } from '../components/practice/LevelSelect';
 import { usePlayerProfile } from '../hooks/usePlayerProfile';
 import { useIsLessonCompleted } from '../hooks/useLessons';
 import { LessonMedal } from '../lessons/LessonMedal';
-import { LESSONS, type Lesson } from '../lessons/registry';
+import { lessonOf, type Lesson } from '../lessons/registry';
 import { LEVELS, type Level } from '../lib/grades';
 import { resolveNotionLabel, resolveQuestionCategoryLabel } from '../lib/labels';
 import { cn } from '../lib/utils';
@@ -16,7 +16,6 @@ import type { PracticeCatalog } from '../services/practice';
 const BADGE_CLASSES: Record<Lesson['kind'], string> = {
   available: 'bg-emerald-100 text-emerald-700',
   recall: 'bg-primary/10 text-primary-dark',
-  comingSoon: 'bg-slate-100 text-slate-500',
 };
 
 const LessonList: React.FC<{ catalog: PracticeCatalog }> = ({ catalog }) => {
@@ -28,7 +27,7 @@ const LessonList: React.FC<{ catalog: PracticeCatalog }> = ({ catalog }) => {
   const isCompleted = useIsLessonCompleted();
   const medalNotions = Object.values(catalog[level] ?? {})
     .flat()
-    .filter((notion) => LESSONS[notion].kind === 'available');
+    .filter((notion) => lessonOf(notion).kind === 'available');
   const earned = medalNotions.filter((notion) => isCompleted(level, notion)).length;
 
   return (
@@ -72,10 +71,10 @@ const LessonList: React.FC<{ catalog: PracticeCatalog }> = ({ catalog }) => {
                   <span
                     className={cn(
                       'shrink-0 rounded-full px-3 py-1 text-xs font-black',
-                      BADGE_CLASSES[LESSONS[notion].kind]
+                      BADGE_CLASSES[lessonOf(notion).kind]
                     )}
                   >
-                    {t(`lessons.status.${LESSONS[notion].kind}`)}
+                    {t(`lessons.status.${lessonOf(notion).kind}`)}
                   </span>
                 </Link>
               </li>

@@ -10,19 +10,11 @@ import { usePreloadHandwriting } from '../hooks/usePreloadHandwriting';
 import { LessonMedal } from '../lessons/LessonMedal';
 import { NotionDrill } from '../lessons/NotionDrill';
 import { LESSON_PAGE_CLASS } from '../lessons/layout';
-import { LESSONS } from '../lessons/registry';
+import { lessonOf } from '../lessons/registry';
 import { LEVELS, type Level } from '../lib/grades';
 import { resolveNotionLabel } from '../lib/labels';
 import { isNotion, type Notion } from '../lib/notions';
 import { closestLevel, teachingLevels } from '../lib/practice';
-
-const LessonNotice: React.FC<{ title: string; text: string }> = ({ title, text }) => (
-  <section className="bg-white rounded-3xl shadow-xl border-2 border-slate-100 p-8 text-center space-y-4">
-    <Mascot pose="determine" title="Rushy" className="w-24 h-24 mx-auto drop-shadow" />
-    <h2 className="text-xl font-black text-slate-700">{title}</h2>
-    <p className="text-slate-600">{text}</p>
-  </section>
-);
 
 const LessonView: React.FC<{ notion: Notion; levels: Level[] }> = ({ notion, levels }) => {
   const { t } = useTranslation();
@@ -32,7 +24,7 @@ const LessonView: React.FC<{ notion: Notion; levels: Level[] }> = ({ notion, lev
   const [chosenLevel, setChosenLevel] = useState<Level | null>(null);
   const preferredLevel = LEVELS.find((level) => level === (requestedLevel ?? profileLevel));
   const level = chosenLevel ?? closestLevel(levels, preferredLevel ?? levels[0]);
-  const lesson = LESSONS[notion];
+  const lesson = lessonOf(notion);
   const contentProps = { notion, levels, level, onLevelChange: setChosenLevel };
   usePreloadHandwriting();
 
@@ -56,12 +48,13 @@ const LessonView: React.FC<{ notion: Notion; levels: Level[] }> = ({ notion, lev
   }
 
   return (
-    <NotionDrill {...contentProps} isTimed={lesson.kind === 'recall'}>
+    <NotionDrill {...contentProps}>
       {header}
-      <LessonNotice
-        title={t(`lessons.${lesson.kind}.title`)}
-        text={t(`lessons.${lesson.kind}.text`)}
-      />
+      <section className="bg-white rounded-3xl shadow-xl border-2 border-slate-100 p-8 text-center space-y-4">
+        <Mascot pose="determine" title="Rushy" className="w-24 h-24 mx-auto drop-shadow" />
+        <h2 className="text-xl font-black text-slate-700">{t('lessons.recall.title')}</h2>
+        <p className="text-slate-600">{t('lessons.recall.text')}</p>
+      </section>
     </NotionDrill>
   );
 };

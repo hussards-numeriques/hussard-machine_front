@@ -47,7 +47,6 @@ const catalog: PracticeCatalog = {
   CM1: {
     division: ['division_tables'],
     double: ['doubles'],
-    addition: ['addition_place_value'],
   },
 };
 
@@ -105,14 +104,6 @@ describe('NotionDrill', () => {
       level: 'CM1',
       notion: 'doubles',
     });
-  });
-
-  it('has no clock by default while the lesson is not written', async () => {
-    renderPage('addition_place_value');
-    expect(await screen.findByText('Bientôt disponible')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: "C'est parti !" }));
-    expect(await screen.findByText('0 réussis sur 10')).toBeInTheDocument();
-    expect(screen.queryByText(/^\d+s$/)).not.toBeInTheDocument();
   });
 
   it('lets the child pick the level when several teach the notion', async () => {

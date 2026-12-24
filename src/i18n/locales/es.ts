@@ -745,15 +745,10 @@ export const es = {
     status: {
       available: 'Lección',
       recall: 'De memoria',
-      comingSoon: 'Pronto',
     },
     recall: {
       title: 'Para saber de memoria',
       text: 'Aquí no hay truco: se repite hasta responder sin pensar. Tienes 12 segundos por cálculo y nada se penaliza.',
-    },
-    comingSoon: {
-      title: 'Próximamente',
-      text: 'Rushy está preparando esta lección. Mientras tanto, ya puedes entrenar.',
     },
     additionNearRound: {
       why: 'Sumar 9 cuesta. ¡Sumar 10 es fácil! Y 9 es casi 10: solo falta\u00a01.',

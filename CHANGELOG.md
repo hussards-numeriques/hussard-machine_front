@@ -1,5 +1,16 @@
 # Calc Rush Front
 
+## [0.46.0] - 2026-12-24
+
+### Added
+
+- All the remaining method lessons (51 notions, from CP to 3e): why the trick works, worked examples, an animated video and the exercise. Number lines, split rectangles and bars illustrate the steps. In all six languages.
+- Lesson corrections now say each step in words above its calculation.
+
+### Removed
+
+- The "coming soon" lesson page: every notion has its lesson.
+
 ## [0.45.0] - 2026-12-24
 
 ### Changed

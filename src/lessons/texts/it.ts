@@ -1,0 +1,193 @@
+import type { LessonTexts } from './fr';
+
+export const it: LessonTexts = {
+  say: {
+    think: 'Prima prova a mente…',
+    toTen: 'Completa il numero più grande fino a 10.',
+    addRest: 'Aggiungi quello che manca.',
+    addUnits: 'Somma le unità.',
+    addTens: 'Somma le decine.',
+    putTenBack: 'Rimetti la decina.',
+    putUnitsBack: 'Rimetti le unità.',
+    fromLargest: 'Parti dal numero più grande e vai avanti.',
+    nextTen: 'Vai fino alla decina successiva.',
+    addRoundAbove: 'Aggiungi il numero tondo appena sopra.',
+    takeExtra: 'Togli quello che hai messo in più.',
+    addRoundBelow: 'Aggiungi il numero tondo appena sotto.',
+    addOne: 'Aggiungi ancora 1.',
+    addParts: 'Somma i pezzi.',
+    keepHundreds: 'Lascia le centinaia e scrivi il resto a destra.',
+    zeroForTens: 'Non ci sono decine? Metti uno 0 al loro posto.',
+    downToTen: 'Scendi fino alla decina.',
+    takeRest: 'Togli quello che resta da togliere.',
+    countUp: 'Cerca quanto aggiungere al piccolo per arrivare al grande.',
+    takeUnits: 'Togli solo le unità.',
+    breakTen: 'Rompi una decina e togli da 10.',
+    takeTens: 'Togli le decine.',
+    addTensBack: 'Aggiungi le decine che restano.',
+    takeRoundAbove: 'Togli il numero tondo appena sopra.',
+    giveBack: 'Hai tolto troppo: restituisci la differenza.',
+    takeRoundBelow: 'Togli il numero tondo appena sotto.',
+    takeOne: 'Togli ancora 1.',
+    splitHundreds: 'Separa le centinaia dal resto.',
+    removeRest: 'Togli il resto: rimangono solo le centinaia.',
+    timesTens: 'Moltiplica le decine.',
+    timesUnits: 'Moltiplica le unità.',
+    double: 'Fai il doppio.',
+    doubleAgain: 'Ancora il doppio.',
+    forgetZero: 'Dimentica lo 0 per un attimo.',
+    putZeroBack: 'Rimetti lo 0.',
+    times10: 'Moltiplica per 10.',
+    times100: 'Moltiplica per 100.',
+    half: 'Fai la metà.',
+    halfAgain: 'Ancora la metà.',
+    halfIsTimes5: 'Fai la metà: è per 5.',
+    timesRound: 'Moltiplica per il numero tondo lì accanto.',
+    onceTooMany: "L'hai contato una volta di troppo: toglilo.",
+    onceMissing: 'Manca una volta: aggiungilo.',
+    middle: 'Trova il numero in mezzo e la distanza.',
+    squareMiddle: 'Calcola il quadrato del numero in mezzo.',
+    takeGapSquare: 'Togli il quadrato della distanza.',
+    easyMultiple: 'Prendi un pezzo grande e facile da dividere.',
+    divideRest: 'Dividi quello che resta.',
+    divide10: 'Dividi per 10.',
+    divide100: 'Dividi per 100.',
+    lookUnits: 'Guarda le unità: completa fino a 10.',
+    sameJump: 'È lo stesso salto per il numero intero.',
+    jumpToTen: 'Vai prima fino a 10.',
+    tenMore: 'Aggiungi 10 per arrivare a 20.',
+    addJumps: 'Somma i tuoi salti.',
+    countInTens: 'Conta in decine, senza gli 0.',
+    nextHundred: 'Vai fino al centinaio successivo.',
+    lastJump: 'Un ultimo salto fino alla meta.',
+    toNine: 'Completa questa cifra fino a 9.',
+    lastToTen: "Completa l'ultima cifra fino a 10.",
+    readDigits: 'Leggi le cifre trovate, in ordine.',
+    halfHundreds: 'Fai la metà delle centinaia.',
+    halfTens: 'Fai la metà delle decine.',
+    halfUnits: 'Fai la metà delle unità.',
+    writeZero: 'Scrivi uno 0 alla fine.',
+    writeTwoZeros: 'Scrivi due 0 alla fine.',
+    productFirst: 'Comincia dalla moltiplicazione.',
+    parenthesesFirst: 'Comincia dalle parentesi.',
+    finish: 'Finisci il calcolo.',
+    minusNegative: 'Togliere un negativo vuol dire aggiungere.',
+    sameSigns: 'Stesso segno: somma senza guardare i segni.',
+    keepSign: 'Lascia il segno comune.',
+    oppositeSigns: 'Segni contrari: togli il piccolo dal grande, senza i segni.',
+    strongerSign: 'Metti il segno del numero più lontano da 0.',
+    addZero: 'Aggiungere 0 non cambia niente.',
+    cancel: 'Due numeri opposti si annullano.',
+    addOpposite: "Sottrarre vuol dire aggiungere l'opposto.",
+    withoutSigns: 'Calcola senza i segni.',
+    positive: 'Stesso segno: il risultato è positivo.',
+    negative: 'Segni contrari: il risultato è negativo.',
+    inverseDivide: "Fai l'inverso: dividi.",
+    checkProduct: 'Controlla con la moltiplicazione.',
+    undoConstant: "Sposta il numero da solo dall'altra parte, con l'operazione inversa.",
+    undoCoefficient: 'Dividi per il numero davanti a x.',
+    gatherX: 'Raccogli le x dalla parte dove ce ne sono di più.',
+    replaceX: 'Sostituisci x con il suo valore e moltiplica.',
+    writeEquation: "Scrivi l'equazione.",
+    divideByBottom: 'Dividi per il numero in basso.',
+    timesTop: 'Moltiplica per il numero in alto.',
+    tenPercent: '10% vuol dire dividere per 10.',
+    fiftyPercent: '50% è la metà.',
+    twentyFivePercent: '25% è la metà della metà.',
+    fivePercent: '5% è la metà di 10%.',
+    twentyPercent: '20% è il doppio di 10%.',
+    seventyFivePercent: '75% è 50% e 25%.',
+    firstFactors: 'Comincia con due fattori.',
+    sameFactorAgain: 'Moltiplica ancora per lo stesso numero.',
+    landmark: 'Parti da questo risultato, da sapere a memoria.',
+    closestMultiple: 'Cerca il multiplo più grande che non supera il numero.',
+    gapIsRemainder: 'La differenza è il resto.',
+    euclid: 'Dividi il grande per il piccolo e tieni il resto.',
+    euclidAgain: 'Ricomincia con il piccolo e il resto.',
+    euclidEnd: "Niente resto: il MCD è l'ultimo divisore.",
+  },
+  why: {
+    addition_within_20:
+      'Il 10 è il tuo migliore amico: aggiungere a 10 è facile. Allora passa sempre da lì.',
+    addition_round_tens:
+      'Quando aggiungi 20, 30 o 50, cambiano solo le decine. Le unità non si muovono.',
+    addition_bridging_ten:
+      'Fermati prima alla decina, come su un gradino. Poi il calcolo è facile.',
+    addition_above_round: '11, 21 o 31 è un numero tondo e ancora 1. Fallo in due piccoli salti.',
+    addition_two_digits:
+      'Dividi i numeri a pezzi: decine con decine, unità con unità. Poi rimetti tutto insieme.',
+    addition_place_value:
+      "Qui non c'è niente da calcolare! Ogni cifra ha il suo posto: centinaia, decine, unità.",
+    subtraction_within_20:
+      'Guarda i numeri prima di calcolare. Passa da 10, o conta la distanza se sono vicini.',
+    subtraction_round_tens:
+      'Quando togli 20, 30 o 50, cambiano solo le decine. Le unità non si muovono.',
+    subtraction_bridging_ten:
+      'Le unità non bastano? Scendi prima alla decina, poi togli quello che resta.',
+    subtraction_near_round:
+      "Togliere 9 è difficile. Togliere 10 è facile! Ma è un po' troppo: restituisci 1, o 2 se togli 8.",
+    subtraction_above_round:
+      '11, 21 o 31 è un numero tondo e ancora 1. Togli il numero tondo, poi 1.',
+    subtraction_place_value: 'Quello che togli è già scritto nel numero. Basta cancellarlo!',
+    multiplication_decomposition: '23 è 20 e 3. Moltiplica ogni pezzo, poi mettili insieme.',
+    multiplication_by_4_or_8: 'Per 4 è il doppio del doppio. Per 8 è il doppio ancora una volta.',
+    multiplication_by_round_tens: '40 è 4 per 10. Usa la tabellina, poi rimetti lo 0.',
+    multiplication_by_5: '5 è la metà di 10. E per 10 è facilissimo!',
+    multiplication_by_15: '15 è 10 e 5. E 5 è la metà di 10.',
+    multiplication_by_25: '25 è un quarto di 100. Fai per 100, poi due volte la metà.',
+    multiplication_by_50: '50 è la metà di 100. Fai per 100, poi la metà.',
+    multiplication_near_round:
+      "Per 9 è quasi per 10. Per 19 è quasi per 20. C'è solo una volta di troppo.",
+    multiplication_above_round: 'Per 11 è per 10, e ancora una volta. Lo stesso per 21, 31 o 101.',
+    difference_of_squares:
+      '19 e 21 sono alla stessa distanza da 20. Il loro prodotto è vicinissimo a 20 × 20.',
+    division_decomposition:
+      'Dividi il numero in due pezzi facili da dividere, poi metti insieme i risultati.',
+    division_by_4_or_8:
+      'Dividere per 4 vuol dire fare la metà della metà. Per 8, ancora una volta la metà.',
+    division_by_5: 'Dividere per 10 è più facile che per 5. Fai il doppio, poi dividi per 10.',
+    division_by_25_or_50:
+      "Trasforma il divisore in 100: 50 × 2 o 25 × 4. Fai lo stesso con l'altro numero.",
+    complement_to_20: 'Conosci gli amici del 10: 3 e 7, 6 e 4… Ti aiutano anche ad arrivare a 20.',
+    complement_to_next_ten:
+      'Per arrivare alla decina contano solo le unità. Pensa agli amici del 10.',
+    complement_round_tens:
+      '30 + 50 è come 3 + 5, ma in decine. Se la meta è lontana, passa dal centinaio.',
+    complement_to_next_hundred: 'Vai avanti in due salti: prima la decina, poi il centinaio.',
+    complement_to_next_thousand:
+      "Leggi il numero da sinistra a destra. Completa ogni cifra fino a 9, e l'ultima fino a 10. Gli 0 alla fine restano 0.",
+    halves_by_splitting:
+      'Dividi il numero in centinaia, decine e unità. Fai la metà di ogni pezzo.',
+    multiplication_by_power_of_10:
+      'Per 10, ogni cifra vale 10 volte di più e avanza di un posto. Per 100, avanza di due.',
+    operation_priority:
+      'Non si calcola sempre da sinistra a destra. Prima le parentesi, poi la moltiplicazione, infine il resto.',
+    relative_addition: 'Immagina un ascensore. Un numero positivo sale, un numero negativo scende.',
+    relative_subtraction: "Non serve una nuova regola: trasforma la sottrazione in un'addizione.",
+    relative_operation_priority:
+      'La moltiplicazione viene sempre per prima. Poi, attenzione ai segni.',
+    relative_multiplication:
+      'Ci sono due domande semplici: quanto, e quale segno? Rispondi a una alla volta.',
+    relative_division: 'Per i segni, la divisione segue la stessa regola della moltiplicazione.',
+    missing_factor:
+      '5 × ? = 35 vuol dire: quante volte il 5 sta nel 35? La divisione dà la risposta.',
+    equation_one_step:
+      "Un'equazione è una bilancia. Per trovare x, disfa il calcolo da tutte e due le parti.",
+    equation_two_steps:
+      "Disfa i calcoli nell'ordine inverso: prima il numero da solo, poi quello davanti a x.",
+    equation_both_sides:
+      "Raccogli prima tutte le x dalla stessa parte. Dopo è un'equazione che sai risolvere.",
+    quarter_of_quantity: 'Un quarto è la metà della metà.',
+    fraction_of_quantity:
+      'Il numero in basso dice in quante parti tagliamo. Quello in alto dice quante parti prendiamo.',
+    percentage_of_quantity: 'Ricorda due riferimenti: 10% e 50%. Da lì trovi tutti gli altri.',
+    powers:
+      'Il numerino in alto dice quante volte si scrive il fattore. 3⁴ è 3 × 3 × 3 × 3, e non 3 × 4!',
+    euclidean_remainder:
+      'Il resto è quello che avanza dopo il multiplo più grande. È sempre più piccolo del divisore.',
+    gcd: 'Il MCD è il numero più grande che divide tutti e due. Divide anche il resto: così possiamo usare numeri più piccoli.',
+    function_image:
+      'Una funzione è una macchina: tu dai x, lei fa il calcolo. Sostituisci x con il numero.',
+    function_antecedent: "Qui conosci il risultato e cerchi x. È un'equazione!",
+  },
+};

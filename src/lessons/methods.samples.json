@@ -1,0 +1,2010 @@
+[
+  {
+    "notion": "addition_within_20",
+    "prompt": { "type": "operation", "operator": "add", "left": 8, "right": 5 },
+    "answer": 13
+  },
+  {
+    "notion": "addition_within_20",
+    "prompt": { "type": "operation", "operator": "add", "left": 5, "right": 7 },
+    "answer": 12
+  },
+  {
+    "notion": "addition_within_20",
+    "prompt": { "type": "operation", "operator": "add", "left": 6, "right": 6 },
+    "answer": 12
+  },
+  {
+    "notion": "addition_within_20",
+    "prompt": { "type": "operation", "operator": "add", "left": 9, "right": 9 },
+    "answer": 18
+  },
+  {
+    "notion": "addition_within_20",
+    "prompt": { "type": "operation", "operator": "add", "left": 8, "right": 9 },
+    "answer": 17
+  },
+  {
+    "notion": "addition_within_20",
+    "prompt": { "type": "operation", "operator": "add", "left": 5, "right": 8 },
+    "answer": 13
+  },
+  {
+    "notion": "addition_within_20",
+    "prompt": { "type": "operation", "operator": "add", "left": 2, "right": 13 },
+    "answer": 15
+  },
+  {
+    "notion": "addition_within_20",
+    "prompt": { "type": "operation", "operator": "add", "left": 15, "right": 5 },
+    "answer": 20
+  },
+  {
+    "notion": "addition_within_20",
+    "prompt": { "type": "operation", "operator": "add", "left": 2, "right": 15 },
+    "answer": 17
+  },
+  {
+    "notion": "addition_within_20",
+    "prompt": { "type": "operation", "operator": "add", "left": 10, "right": 4 },
+    "answer": 14
+  },
+  {
+    "notion": "addition_round_tens",
+    "prompt": { "type": "operation", "operator": "add", "left": 85, "right": 10 },
+    "answer": 95
+  },
+  {
+    "notion": "addition_round_tens",
+    "prompt": { "type": "operation", "operator": "add", "left": 50, "right": 10 },
+    "answer": 60
+  },
+  {
+    "notion": "addition_round_tens",
+    "prompt": { "type": "operation", "operator": "add", "left": 12, "right": 10 },
+    "answer": 22
+  },
+  {
+    "notion": "addition_round_tens",
+    "prompt": { "type": "operation", "operator": "add", "left": 79, "right": 10 },
+    "answer": 89
+  },
+  {
+    "notion": "addition_round_tens",
+    "prompt": { "type": "operation", "operator": "add", "left": 58, "right": 20 },
+    "answer": 78
+  },
+  {
+    "notion": "addition_bridging_ten",
+    "prompt": { "type": "operation", "operator": "add", "left": 18, "right": 7 },
+    "answer": 25
+  },
+  {
+    "notion": "addition_bridging_ten",
+    "prompt": { "type": "operation", "operator": "add", "left": 85, "right": 9 },
+    "answer": 94
+  },
+  {
+    "notion": "addition_bridging_ten",
+    "prompt": { "type": "operation", "operator": "add", "left": 65, "right": 7 },
+    "answer": 72
+  },
+  {
+    "notion": "addition_bridging_ten",
+    "prompt": { "type": "operation", "operator": "add", "left": 85, "right": 8 },
+    "answer": 93
+  },
+  {
+    "notion": "addition_bridging_ten",
+    "prompt": { "type": "operation", "operator": "add", "left": 72, "right": 9 },
+    "answer": 81
+  },
+  {
+    "notion": "addition_above_round",
+    "prompt": { "type": "operation", "operator": "add", "left": 34, "right": 31 },
+    "answer": 65
+  },
+  {
+    "notion": "addition_above_round",
+    "prompt": { "type": "operation", "operator": "add", "left": 26, "right": 31 },
+    "answer": 57
+  },
+  {
+    "notion": "addition_above_round",
+    "prompt": { "type": "operation", "operator": "add", "left": 75, "right": 41 },
+    "answer": 116
+  },
+  {
+    "notion": "addition_above_round",
+    "prompt": { "type": "operation", "operator": "add", "left": 75, "right": 21 },
+    "answer": 96
+  },
+  {
+    "notion": "addition_above_round",
+    "prompt": { "type": "operation", "operator": "add", "left": 49, "right": 31 },
+    "answer": 80
+  },
+  {
+    "notion": "addition_above_round",
+    "prompt": { "type": "operation", "operator": "add", "left": 611, "right": 101 },
+    "answer": 712
+  },
+  {
+    "notion": "addition_above_round",
+    "prompt": { "type": "operation", "operator": "add", "left": 502, "right": 201 },
+    "answer": 703
+  },
+  {
+    "notion": "addition_above_round",
+    "prompt": { "type": "operation", "operator": "add", "left": 135, "right": 91 },
+    "answer": 226
+  },
+  {
+    "notion": "addition_above_round",
+    "prompt": { "type": "operation", "operator": "add", "left": 348, "right": 81 },
+    "answer": 429
+  },
+  {
+    "notion": "addition_above_round",
+    "prompt": { "type": "operation", "operator": "add", "left": 524, "right": 301 },
+    "answer": 825
+  },
+  {
+    "notion": "addition_two_digits",
+    "prompt": { "type": "operation", "operator": "add", "left": 33, "right": 57 },
+    "answer": 90
+  },
+  {
+    "notion": "addition_two_digits",
+    "prompt": { "type": "operation", "operator": "add", "left": 81, "right": 58 },
+    "answer": 139
+  },
+  {
+    "notion": "addition_two_digits",
+    "prompt": { "type": "operation", "operator": "add", "left": 22, "right": 67 },
+    "answer": 89
+  },
+  {
+    "notion": "addition_two_digits",
+    "prompt": { "type": "operation", "operator": "add", "left": 76, "right": 24 },
+    "answer": 100
+  },
+  {
+    "notion": "addition_two_digits",
+    "prompt": { "type": "operation", "operator": "add", "left": 31, "right": 77 },
+    "answer": 108
+  },
+  {
+    "notion": "addition_place_value",
+    "prompt": { "type": "operation", "operator": "add", "left": 700, "right": 60 },
+    "answer": 760
+  },
+  {
+    "notion": "addition_place_value",
+    "prompt": { "type": "operation", "operator": "add", "left": 800, "right": 10 },
+    "answer": 810
+  },
+  {
+    "notion": "addition_place_value",
+    "prompt": { "type": "operation", "operator": "add", "left": 500, "right": 70 },
+    "answer": 570
+  },
+  {
+    "notion": "addition_place_value",
+    "prompt": { "type": "operation", "operator": "add", "left": 300, "right": 30 },
+    "answer": 330
+  },
+  {
+    "notion": "addition_place_value",
+    "prompt": { "type": "operation", "operator": "add", "left": 900, "right": 30 },
+    "answer": 930
+  },
+  {
+    "notion": "addition_place_value",
+    "prompt": { "type": "operation", "operator": "add", "left": 100, "right": 99 },
+    "answer": 199
+  },
+  {
+    "notion": "addition_place_value",
+    "prompt": { "type": "operation", "operator": "add", "left": 400, "right": 70 },
+    "answer": 470
+  },
+  {
+    "notion": "addition_place_value",
+    "prompt": { "type": "operation", "operator": "add", "left": 700, "right": 66 },
+    "answer": 766
+  },
+  {
+    "notion": "subtraction_within_20",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 13, "right": 10 },
+    "answer": 3
+  },
+  {
+    "notion": "subtraction_within_20",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 13, "right": 8 },
+    "answer": 5
+  },
+  {
+    "notion": "subtraction_within_20",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 10, "right": 9 },
+    "answer": 1
+  },
+  {
+    "notion": "subtraction_within_20",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 2, "right": 2 },
+    "answer": 0
+  },
+  {
+    "notion": "subtraction_within_20",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 18, "right": 5 },
+    "answer": 13
+  },
+  {
+    "notion": "subtraction_round_tens",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 86, "right": 40 },
+    "answer": 46
+  },
+  {
+    "notion": "subtraction_round_tens",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 74, "right": 10 },
+    "answer": 64
+  },
+  {
+    "notion": "subtraction_round_tens",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 81, "right": 60 },
+    "answer": 21
+  },
+  {
+    "notion": "subtraction_round_tens",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 92, "right": 90 },
+    "answer": 2
+  },
+  {
+    "notion": "subtraction_round_tens",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 45, "right": 40 },
+    "answer": 5
+  },
+  {
+    "notion": "subtraction_bridging_ten",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 77, "right": 9 },
+    "answer": 68
+  },
+  {
+    "notion": "subtraction_bridging_ten",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 25, "right": 8 },
+    "answer": 17
+  },
+  {
+    "notion": "subtraction_bridging_ten",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 27, "right": 8 },
+    "answer": 19
+  },
+  {
+    "notion": "subtraction_bridging_ten",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 42, "right": 9 },
+    "answer": 33
+  },
+  {
+    "notion": "subtraction_bridging_ten",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 61, "right": 2 },
+    "answer": 59
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 30, "right": 9 },
+    "answer": 21
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 77, "right": 8 },
+    "answer": 69
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 55, "right": 8 },
+    "answer": 47
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 64, "right": 19 },
+    "answer": 45
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 99, "right": 9 },
+    "answer": 90
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 452, "right": 28 },
+    "answer": 424
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 171, "right": 38 },
+    "answer": 133
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 263, "right": 28 },
+    "answer": 235
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 640, "right": 38 },
+    "answer": 602
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 772, "right": 28 },
+    "answer": 744
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 763, "right": 88 },
+    "answer": 675
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 565, "right": 89 },
+    "answer": 476
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 617, "right": 98 },
+    "answer": 519
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 426, "right": 299 },
+    "answer": 127
+  },
+  {
+    "notion": "subtraction_near_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 419, "right": 48 },
+    "answer": 371
+  },
+  {
+    "notion": "subtraction_above_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 73, "right": 41 },
+    "answer": 32
+  },
+  {
+    "notion": "subtraction_above_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 64, "right": 41 },
+    "answer": 23
+  },
+  {
+    "notion": "subtraction_above_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 48, "right": 31 },
+    "answer": 17
+  },
+  {
+    "notion": "subtraction_above_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 99, "right": 31 },
+    "answer": 68
+  },
+  {
+    "notion": "subtraction_above_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 87, "right": 21 },
+    "answer": 66
+  },
+  {
+    "notion": "subtraction_above_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 330, "right": 21 },
+    "answer": 309
+  },
+  {
+    "notion": "subtraction_above_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 506, "right": 21 },
+    "answer": 485
+  },
+  {
+    "notion": "subtraction_above_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 136, "right": 41 },
+    "answer": 95
+  },
+  {
+    "notion": "subtraction_above_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 556, "right": 41 },
+    "answer": 515
+  },
+  {
+    "notion": "subtraction_above_round",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 806, "right": 101 },
+    "answer": 705
+  },
+  {
+    "notion": "subtraction_place_value",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 970, "right": 70 },
+    "answer": 900
+  },
+  {
+    "notion": "subtraction_place_value",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 940, "right": 40 },
+    "answer": 900
+  },
+  {
+    "notion": "subtraction_place_value",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 480, "right": 80 },
+    "answer": 400
+  },
+  {
+    "notion": "subtraction_place_value",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 190, "right": 90 },
+    "answer": 100
+  },
+  {
+    "notion": "subtraction_place_value",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 670, "right": 70 },
+    "answer": 600
+  },
+  {
+    "notion": "subtraction_place_value",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 785, "right": 85 },
+    "answer": 700
+  },
+  {
+    "notion": "subtraction_place_value",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 508, "right": 8 },
+    "answer": 500
+  },
+  {
+    "notion": "subtraction_place_value",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 417, "right": 17 },
+    "answer": 400
+  },
+  {
+    "notion": "subtraction_place_value",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 507, "right": 7 },
+    "answer": 500
+  },
+  {
+    "notion": "subtraction_place_value",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 210, "right": 10 },
+    "answer": 200
+  },
+  {
+    "notion": "multiplication_decomposition",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 26, "right": 8 },
+    "answer": 208
+  },
+  {
+    "notion": "multiplication_decomposition",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 18, "right": 7 },
+    "answer": 126
+  },
+  {
+    "notion": "multiplication_decomposition",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 24, "right": 3 },
+    "answer": 72
+  },
+  {
+    "notion": "multiplication_decomposition",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 15, "right": 7 },
+    "answer": 105
+  },
+  {
+    "notion": "multiplication_decomposition",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 24, "right": 9 },
+    "answer": 216
+  },
+  {
+    "notion": "multiplication_decomposition",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 28, "right": 4 },
+    "answer": 112
+  },
+  {
+    "notion": "multiplication_decomposition",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 73, "right": 4 },
+    "answer": 292
+  },
+  {
+    "notion": "multiplication_decomposition",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 85, "right": 6 },
+    "answer": 510
+  },
+  {
+    "notion": "multiplication_decomposition",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 38, "right": 5 },
+    "answer": 190
+  },
+  {
+    "notion": "multiplication_decomposition",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 92, "right": 5 },
+    "answer": 460
+  },
+  {
+    "notion": "multiplication_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 21, "right": 8 },
+    "answer": 168
+  },
+  {
+    "notion": "multiplication_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 22, "right": 4 },
+    "answer": 88
+  },
+  {
+    "notion": "multiplication_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 32, "right": 4 },
+    "answer": 128
+  },
+  {
+    "notion": "multiplication_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 33, "right": 4 },
+    "answer": 132
+  },
+  {
+    "notion": "multiplication_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 18, "right": 8 },
+    "answer": 144
+  },
+  {
+    "notion": "multiplication_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 33, "right": 8 },
+    "answer": 264
+  },
+  {
+    "notion": "multiplication_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 91, "right": 8 },
+    "answer": 728
+  },
+  {
+    "notion": "multiplication_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 89, "right": 8 },
+    "answer": 712
+  },
+  {
+    "notion": "multiplication_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 37, "right": 4 },
+    "answer": 148
+  },
+  {
+    "notion": "multiplication_by_round_tens",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 2, "right": 30 },
+    "answer": 60
+  },
+  {
+    "notion": "multiplication_by_round_tens",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 4, "right": 40 },
+    "answer": 160
+  },
+  {
+    "notion": "multiplication_by_round_tens",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 4, "right": 50 },
+    "answer": 200
+  },
+  {
+    "notion": "multiplication_by_round_tens",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 6, "right": 70 },
+    "answer": 420
+  },
+  {
+    "notion": "multiplication_by_round_tens",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 17, "right": 40 },
+    "answer": 680
+  },
+  {
+    "notion": "multiplication_by_round_tens",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 30, "right": 20 },
+    "answer": 600
+  },
+  {
+    "notion": "multiplication_by_round_tens",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 31, "right": 30 },
+    "answer": 930
+  },
+  {
+    "notion": "multiplication_by_round_tens",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 14, "right": 50 },
+    "answer": 700
+  },
+  {
+    "notion": "multiplication_by_round_tens",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 16, "right": 60 },
+    "answer": 960
+  },
+  {
+    "notion": "multiplication_by_5",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 25, "right": 5 },
+    "answer": 125
+  },
+  {
+    "notion": "multiplication_by_5",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 53, "right": 5 },
+    "answer": 265
+  },
+  {
+    "notion": "multiplication_by_5",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 17, "right": 5 },
+    "answer": 85
+  },
+  {
+    "notion": "multiplication_by_5",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 64, "right": 5 },
+    "answer": 320
+  },
+  {
+    "notion": "multiplication_by_5",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 21, "right": 5 },
+    "answer": 105
+  },
+  {
+    "notion": "multiplication_by_5",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 109, "right": 5 },
+    "answer": 545
+  },
+  {
+    "notion": "multiplication_by_5",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 49, "right": 5 },
+    "answer": 245
+  },
+  {
+    "notion": "multiplication_by_5",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 44, "right": 5 },
+    "answer": 220
+  },
+  {
+    "notion": "multiplication_by_5",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 99, "right": 5 },
+    "answer": 495
+  },
+  {
+    "notion": "multiplication_by_5",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 41, "right": 5 },
+    "answer": 205
+  },
+  {
+    "notion": "multiplication_by_25",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 27, "right": 25 },
+    "answer": 675
+  },
+  {
+    "notion": "multiplication_by_25",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 7, "right": 25 },
+    "answer": 175
+  },
+  {
+    "notion": "multiplication_by_25",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 39, "right": 25 },
+    "answer": 975
+  },
+  {
+    "notion": "multiplication_by_25",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 38, "right": 25 },
+    "answer": 950
+  },
+  {
+    "notion": "multiplication_by_25",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 17, "right": 25 },
+    "answer": 425
+  },
+  {
+    "notion": "multiplication_by_50",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 5, "right": 50 },
+    "answer": 250
+  },
+  {
+    "notion": "multiplication_by_50",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 11, "right": 50 },
+    "answer": 550
+  },
+  {
+    "notion": "multiplication_by_50",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 14, "right": 50 },
+    "answer": 700
+  },
+  {
+    "notion": "multiplication_by_50",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 12, "right": 50 },
+    "answer": 600
+  },
+  {
+    "notion": "multiplication_by_50",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 6, "right": 50 },
+    "answer": 300
+  },
+  {
+    "notion": "multiplication_by_15",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 40, "right": 15 },
+    "answer": 600
+  },
+  {
+    "notion": "multiplication_by_15",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 28, "right": 15 },
+    "answer": 420
+  },
+  {
+    "notion": "multiplication_by_15",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 18, "right": 15 },
+    "answer": 270
+  },
+  {
+    "notion": "multiplication_by_15",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 62, "right": 15 },
+    "answer": 930
+  },
+  {
+    "notion": "multiplication_by_15",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 14, "right": 15 },
+    "answer": 210
+  },
+  {
+    "notion": "multiplication_near_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 12, "right": 19 },
+    "answer": 228
+  },
+  {
+    "notion": "multiplication_near_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 2, "right": 99 },
+    "answer": 198
+  },
+  {
+    "notion": "multiplication_near_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 64, "right": 9 },
+    "answer": 576
+  },
+  {
+    "notion": "multiplication_near_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 17, "right": 9 },
+    "answer": 153
+  },
+  {
+    "notion": "multiplication_near_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 42, "right": 9 },
+    "answer": 378
+  },
+  {
+    "notion": "multiplication_near_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 8, "right": 99 },
+    "answer": 792
+  },
+  {
+    "notion": "multiplication_near_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 15, "right": 29 },
+    "answer": 435
+  },
+  {
+    "notion": "multiplication_near_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 14, "right": 49 },
+    "answer": 686
+  },
+  {
+    "notion": "multiplication_near_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 17, "right": 29 },
+    "answer": 493
+  },
+  {
+    "notion": "multiplication_near_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 39, "right": 19 },
+    "answer": 741
+  },
+  {
+    "notion": "multiplication_above_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 46, "right": 21 },
+    "answer": 966
+  },
+  {
+    "notion": "multiplication_above_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 47, "right": 21 },
+    "answer": 987
+  },
+  {
+    "notion": "multiplication_above_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 42, "right": 21 },
+    "answer": 882
+  },
+  {
+    "notion": "multiplication_above_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 18, "right": 21 },
+    "answer": 378
+  },
+  {
+    "notion": "multiplication_above_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 52, "right": 11 },
+    "answer": 572
+  },
+  {
+    "notion": "multiplication_above_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 13, "right": 21 },
+    "answer": 273
+  },
+  {
+    "notion": "multiplication_above_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 30, "right": 21 },
+    "answer": 630
+  },
+  {
+    "notion": "multiplication_above_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 7, "right": 101 },
+    "answer": 707
+  },
+  {
+    "notion": "multiplication_above_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 18, "right": 51 },
+    "answer": 918
+  },
+  {
+    "notion": "multiplication_above_round",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 18, "right": 41 },
+    "answer": 738
+  },
+  {
+    "notion": "difference_of_squares",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 14, "right": 12 },
+    "answer": 168
+  },
+  {
+    "notion": "difference_of_squares",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 17, "right": 13 },
+    "answer": 221
+  },
+  {
+    "notion": "difference_of_squares",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 15, "right": 11 },
+    "answer": 165
+  },
+  {
+    "notion": "difference_of_squares",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 16, "right": 12 },
+    "answer": 192
+  },
+  {
+    "notion": "difference_of_squares",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 27, "right": 23 },
+    "answer": 621
+  },
+  {
+    "notion": "multiplication_by_power_of_10",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 35, "right": 10 },
+    "answer": 350
+  },
+  {
+    "notion": "multiplication_by_power_of_10",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 25, "right": 10 },
+    "answer": 250
+  },
+  {
+    "notion": "multiplication_by_power_of_10",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 71, "right": 10 },
+    "answer": 710
+  },
+  {
+    "notion": "multiplication_by_power_of_10",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 28, "right": 10 },
+    "answer": 280
+  },
+  {
+    "notion": "multiplication_by_power_of_10",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 41, "right": 10 },
+    "answer": 410
+  },
+  {
+    "notion": "multiplication_by_power_of_10",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 33, "right": 10 },
+    "answer": 330
+  },
+  {
+    "notion": "multiplication_by_power_of_10",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 3, "right": 100 },
+    "answer": 300
+  },
+  {
+    "notion": "multiplication_by_power_of_10",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 5, "right": 100 },
+    "answer": 500
+  },
+  {
+    "notion": "division_decomposition",
+    "prompt": { "type": "operation", "operator": "divide", "left": 120, "right": 8 },
+    "answer": 15
+  },
+  {
+    "notion": "division_decomposition",
+    "prompt": { "type": "operation", "operator": "divide", "left": 104, "right": 2 },
+    "answer": 52
+  },
+  {
+    "notion": "division_decomposition",
+    "prompt": { "type": "operation", "operator": "divide", "left": 124, "right": 4 },
+    "answer": 31
+  },
+  {
+    "notion": "division_decomposition",
+    "prompt": { "type": "operation", "operator": "divide", "left": 108, "right": 6 },
+    "answer": 18
+  },
+  {
+    "notion": "division_decomposition",
+    "prompt": { "type": "operation", "operator": "divide", "left": 98, "right": 7 },
+    "answer": 14
+  },
+  {
+    "notion": "division_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "divide", "left": 104, "right": 4 },
+    "answer": 26
+  },
+  {
+    "notion": "division_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "divide", "left": 48, "right": 4 },
+    "answer": 12
+  },
+  {
+    "notion": "division_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "divide", "left": 144, "right": 4 },
+    "answer": 36
+  },
+  {
+    "notion": "division_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "divide", "left": 112, "right": 4 },
+    "answer": 28
+  },
+  {
+    "notion": "division_by_4_or_8",
+    "prompt": { "type": "operation", "operator": "divide", "left": 228, "right": 4 },
+    "answer": 57
+  },
+  {
+    "notion": "division_by_5",
+    "prompt": { "type": "operation", "operator": "divide", "left": 155, "right": 5 },
+    "answer": 31
+  },
+  {
+    "notion": "division_by_5",
+    "prompt": { "type": "operation", "operator": "divide", "left": 85, "right": 5 },
+    "answer": 17
+  },
+  {
+    "notion": "division_by_5",
+    "prompt": { "type": "operation", "operator": "divide", "left": 870, "right": 5 },
+    "answer": 174
+  },
+  {
+    "notion": "division_by_5",
+    "prompt": { "type": "operation", "operator": "divide", "left": 70, "right": 5 },
+    "answer": 14
+  },
+  {
+    "notion": "division_by_5",
+    "prompt": { "type": "operation", "operator": "divide", "left": 430, "right": 5 },
+    "answer": 86
+  },
+  {
+    "notion": "division_by_25_or_50",
+    "prompt": { "type": "operation", "operator": "divide", "left": 850, "right": 50 },
+    "answer": 17
+  },
+  {
+    "notion": "division_by_25_or_50",
+    "prompt": { "type": "operation", "operator": "divide", "left": 300, "right": 50 },
+    "answer": 6
+  },
+  {
+    "notion": "division_by_25_or_50",
+    "prompt": { "type": "operation", "operator": "divide", "left": 850, "right": 25 },
+    "answer": 34
+  },
+  {
+    "notion": "division_by_25_or_50",
+    "prompt": { "type": "operation", "operator": "divide", "left": 200, "right": 50 },
+    "answer": 4
+  },
+  {
+    "notion": "division_by_25_or_50",
+    "prompt": { "type": "operation", "operator": "divide", "left": 325, "right": 25 },
+    "answer": 13
+  },
+  {
+    "notion": "euclidean_remainder",
+    "prompt": { "type": "euclidean_division", "dividend": 57, "divisor": 9, "asked": "remainder" },
+    "answer": 3
+  },
+  {
+    "notion": "euclidean_remainder",
+    "prompt": { "type": "euclidean_division", "dividend": 105, "divisor": 9, "asked": "remainder" },
+    "answer": 6
+  },
+  {
+    "notion": "euclidean_remainder",
+    "prompt": { "type": "euclidean_division", "dividend": 20, "divisor": 3, "asked": "remainder" },
+    "answer": 2
+  },
+  {
+    "notion": "euclidean_remainder",
+    "prompt": { "type": "euclidean_division", "dividend": 77, "divisor": 4, "asked": "remainder" },
+    "answer": 1
+  },
+  {
+    "notion": "euclidean_remainder",
+    "prompt": { "type": "euclidean_division", "dividend": 97, "divisor": 8, "asked": "remainder" },
+    "answer": 1
+  },
+  { "notion": "gcd", "prompt": { "type": "gcd", "left": 57, "right": 152 }, "answer": 19 },
+  { "notion": "gcd", "prompt": { "type": "gcd", "left": 32, "right": 40 }, "answer": 8 },
+  { "notion": "gcd", "prompt": { "type": "gcd", "left": 33, "right": 77 }, "answer": 11 },
+  { "notion": "gcd", "prompt": { "type": "gcd", "left": 76, "right": 95 }, "answer": 19 },
+  { "notion": "gcd", "prompt": { "type": "gcd", "left": 9, "right": 24 }, "answer": 3 },
+  {
+    "notion": "complement_to_20",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 8, "result": 20 },
+    "answer": 12
+  },
+  {
+    "notion": "complement_to_20",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 9, "result": 20 },
+    "answer": 11
+  },
+  {
+    "notion": "complement_to_20",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 3, "result": 20 },
+    "answer": 17
+  },
+  {
+    "notion": "complement_to_20",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 15, "result": 20 },
+    "answer": 5
+  },
+  {
+    "notion": "complement_to_20",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 14, "result": 20 },
+    "answer": 6
+  },
+  {
+    "notion": "complement_to_next_ten",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 69, "result": 70 },
+    "answer": 1
+  },
+  {
+    "notion": "complement_to_next_ten",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 99, "result": 100 },
+    "answer": 1
+  },
+  {
+    "notion": "complement_to_next_ten",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 91, "result": 100 },
+    "answer": 9
+  },
+  {
+    "notion": "complement_to_next_ten",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 86, "result": 90 },
+    "answer": 4
+  },
+  {
+    "notion": "complement_to_next_ten",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 45, "result": 50 },
+    "answer": 5
+  },
+  {
+    "notion": "complement_round_tens",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 10, "result": 100 },
+    "answer": 90
+  },
+  {
+    "notion": "complement_round_tens",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 10, "result": 90 },
+    "answer": 80
+  },
+  {
+    "notion": "complement_round_tens",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 20, "result": 30 },
+    "answer": 10
+  },
+  {
+    "notion": "complement_round_tens",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 20, "result": 50 },
+    "answer": 30
+  },
+  {
+    "notion": "complement_round_tens",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 30, "result": 50 },
+    "answer": 20
+  },
+  {
+    "notion": "complement_round_tens",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 260, "result": 600 },
+    "answer": 340
+  },
+  {
+    "notion": "complement_round_tens",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 230, "result": 800 },
+    "answer": 570
+  },
+  {
+    "notion": "complement_round_tens",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 80, "result": 300 },
+    "answer": 220
+  },
+  {
+    "notion": "complement_round_tens",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 10, "result": 900 },
+    "answer": 890
+  },
+  {
+    "notion": "complement_round_tens",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 340, "result": 400 },
+    "answer": 60
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 41, "result": 100 },
+    "answer": 59
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 65, "result": 100 },
+    "answer": 35
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 84, "result": 100 },
+    "answer": 16
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 57, "result": 100 },
+    "answer": 43
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 88, "result": 100 },
+    "answer": 12
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 431, "result": 500 },
+    "answer": 69
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 664, "result": 700 },
+    "answer": 36
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 829, "result": 900 },
+    "answer": 71
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 744, "result": 800 },
+    "answer": 56
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 979, "result": 1000 },
+    "answer": 21
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 9336, "result": 9400 },
+    "answer": 64
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 9229, "result": 9300 },
+    "answer": 71
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 1610, "result": 1700 },
+    "answer": 90
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 7583, "result": 7600 },
+    "answer": 17
+  },
+  {
+    "notion": "complement_to_next_hundred",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 5721, "result": 5800 },
+    "answer": 79
+  },
+  {
+    "notion": "complement_to_next_thousand",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 624, "result": 1000 },
+    "answer": 376
+  },
+  {
+    "notion": "complement_to_next_thousand",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 885, "result": 1000 },
+    "answer": 115
+  },
+  {
+    "notion": "complement_to_next_thousand",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 912, "result": 1000 },
+    "answer": 88
+  },
+  {
+    "notion": "complement_to_next_thousand",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 309, "result": 1000 },
+    "answer": 691
+  },
+  {
+    "notion": "complement_to_next_thousand",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 420, "result": 1000 },
+    "answer": 580
+  },
+  {
+    "notion": "complement_to_next_thousand",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 5890, "result": 6000 },
+    "answer": 110
+  },
+  {
+    "notion": "complement_to_next_thousand",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 5710, "result": 6000 },
+    "answer": 290
+  },
+  {
+    "notion": "complement_to_next_thousand",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 6220, "result": 7000 },
+    "answer": 780
+  },
+  {
+    "notion": "complement_to_next_thousand",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 8770, "result": 9000 },
+    "answer": 230
+  },
+  {
+    "notion": "complement_to_next_thousand",
+    "prompt": { "type": "missing_operand", "operator": "add", "left": 2160, "result": 3000 },
+    "answer": 840
+  },
+  { "notion": "halves_by_splitting", "prompt": { "type": "half", "value": 98 }, "answer": 49 },
+  { "notion": "halves_by_splitting", "prompt": { "type": "half", "value": 80 }, "answer": 40 },
+  { "notion": "halves_by_splitting", "prompt": { "type": "half", "value": 74 }, "answer": 37 },
+  { "notion": "halves_by_splitting", "prompt": { "type": "half", "value": 78 }, "answer": 39 },
+  { "notion": "halves_by_splitting", "prompt": { "type": "half", "value": 66 }, "answer": 33 },
+  { "notion": "halves_by_splitting", "prompt": { "type": "half", "value": 282 }, "answer": 141 },
+  { "notion": "halves_by_splitting", "prompt": { "type": "half", "value": 260 }, "answer": 130 },
+  { "notion": "halves_by_splitting", "prompt": { "type": "half", "value": 358 }, "answer": 179 },
+  { "notion": "halves_by_splitting", "prompt": { "type": "half", "value": 538 }, "answer": 269 },
+  { "notion": "halves_by_splitting", "prompt": { "type": "half", "value": 324 }, "answer": 162 },
+  {
+    "notion": "operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "subtract",
+        "left": { "kind": "number", "value": 30 },
+        "right": {
+          "kind": "operation",
+          "operator": "multiply",
+          "left": { "kind": "number", "value": 2 },
+          "right": { "kind": "number", "value": 9 }
+        }
+      }
+    },
+    "answer": 12
+  },
+  {
+    "notion": "operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "add",
+        "left": { "kind": "number", "value": 18 },
+        "right": {
+          "kind": "operation",
+          "operator": "multiply",
+          "left": { "kind": "number", "value": 8 },
+          "right": { "kind": "number", "value": 4 }
+        }
+      }
+    },
+    "answer": 50
+  },
+  {
+    "notion": "operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "add",
+        "left": { "kind": "number", "value": 10 },
+        "right": {
+          "kind": "operation",
+          "operator": "multiply",
+          "left": { "kind": "number", "value": 3 },
+          "right": { "kind": "number", "value": 6 }
+        }
+      }
+    },
+    "answer": 28
+  },
+  {
+    "notion": "operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "add",
+        "left": { "kind": "number", "value": 16 },
+        "right": {
+          "kind": "operation",
+          "operator": "multiply",
+          "left": { "kind": "number", "value": 3 },
+          "right": { "kind": "number", "value": 4 }
+        }
+      }
+    },
+    "answer": 28
+  },
+  {
+    "notion": "operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "subtract",
+        "left": { "kind": "number", "value": 53 },
+        "right": {
+          "kind": "operation",
+          "operator": "multiply",
+          "left": { "kind": "number", "value": 5 },
+          "right": { "kind": "number", "value": 8 }
+        }
+      }
+    },
+    "answer": 13
+  },
+  {
+    "notion": "operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "multiply",
+        "left": {
+          "kind": "operation",
+          "operator": "add",
+          "left": { "kind": "number", "value": 4 },
+          "right": { "kind": "number", "value": 7 }
+        },
+        "right": { "kind": "number", "value": 9 }
+      }
+    },
+    "answer": 99
+  },
+  {
+    "notion": "operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "multiply",
+        "left": {
+          "kind": "operation",
+          "operator": "add",
+          "left": { "kind": "number", "value": 4 },
+          "right": { "kind": "number", "value": 9 }
+        },
+        "right": { "kind": "number", "value": 5 }
+      }
+    },
+    "answer": 65
+  },
+  {
+    "notion": "operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "multiply",
+        "left": {
+          "kind": "operation",
+          "operator": "add",
+          "left": { "kind": "number", "value": 3 },
+          "right": { "kind": "number", "value": 8 }
+        },
+        "right": { "kind": "number", "value": 8 }
+      }
+    },
+    "answer": 88
+  },
+  {
+    "notion": "operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "multiply",
+        "left": {
+          "kind": "operation",
+          "operator": "add",
+          "left": { "kind": "number", "value": 3 },
+          "right": { "kind": "number", "value": 6 }
+        },
+        "right": { "kind": "number", "value": 6 }
+      }
+    },
+    "answer": 54
+  },
+  {
+    "notion": "operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "multiply",
+        "left": {
+          "kind": "operation",
+          "operator": "add",
+          "left": { "kind": "number", "value": 5 },
+          "right": { "kind": "number", "value": 8 }
+        },
+        "right": { "kind": "number", "value": 2 }
+      }
+    },
+    "answer": 26
+  },
+  {
+    "notion": "relative_operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "subtract",
+        "left": {
+          "kind": "operation",
+          "operator": "multiply",
+          "left": { "kind": "number", "value": -3 },
+          "right": { "kind": "number", "value": 8 }
+        },
+        "right": { "kind": "number", "value": 8 }
+      }
+    },
+    "answer": -32
+  },
+  {
+    "notion": "relative_operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "subtract",
+        "left": {
+          "kind": "operation",
+          "operator": "multiply",
+          "left": { "kind": "number", "value": -9 },
+          "right": { "kind": "number", "value": -9 }
+        },
+        "right": { "kind": "number", "value": 20 }
+      }
+    },
+    "answer": 61
+  },
+  {
+    "notion": "relative_operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "subtract",
+        "left": {
+          "kind": "operation",
+          "operator": "multiply",
+          "left": { "kind": "number", "value": -2 },
+          "right": { "kind": "number", "value": -1 }
+        },
+        "right": { "kind": "number", "value": -7 }
+      }
+    },
+    "answer": 9
+  },
+  {
+    "notion": "relative_operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "subtract",
+        "left": {
+          "kind": "operation",
+          "operator": "multiply",
+          "left": { "kind": "number", "value": -4 },
+          "right": { "kind": "number", "value": 1 }
+        },
+        "right": { "kind": "number", "value": -11 }
+      }
+    },
+    "answer": 7
+  },
+  {
+    "notion": "relative_operation_priority",
+    "prompt": {
+      "type": "expression",
+      "expression": {
+        "kind": "operation",
+        "operator": "subtract",
+        "left": {
+          "kind": "operation",
+          "operator": "multiply",
+          "left": { "kind": "number", "value": 9 },
+          "right": { "kind": "number", "value": -3 }
+        },
+        "right": { "kind": "number", "value": -3 }
+      }
+    },
+    "answer": -24
+  },
+  {
+    "notion": "relative_addition",
+    "prompt": { "type": "operation", "operator": "add", "left": -20, "right": 50 },
+    "answer": 30
+  },
+  {
+    "notion": "relative_addition",
+    "prompt": { "type": "operation", "operator": "add", "left": 94, "right": -67 },
+    "answer": 27
+  },
+  {
+    "notion": "relative_addition",
+    "prompt": { "type": "operation", "operator": "add", "left": 75, "right": -42 },
+    "answer": 33
+  },
+  {
+    "notion": "relative_addition",
+    "prompt": { "type": "operation", "operator": "add", "left": -56, "right": 40 },
+    "answer": -16
+  },
+  {
+    "notion": "relative_addition",
+    "prompt": { "type": "operation", "operator": "add", "left": -8, "right": 26 },
+    "answer": 18
+  },
+  {
+    "notion": "relative_subtraction",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 8, "right": -84 },
+    "answer": 92
+  },
+  {
+    "notion": "relative_subtraction",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 97, "right": -73 },
+    "answer": 170
+  },
+  {
+    "notion": "relative_subtraction",
+    "prompt": { "type": "operation", "operator": "subtract", "left": 47, "right": -50 },
+    "answer": 97
+  },
+  {
+    "notion": "relative_subtraction",
+    "prompt": { "type": "operation", "operator": "subtract", "left": -47, "right": -27 },
+    "answer": -20
+  },
+  {
+    "notion": "relative_subtraction",
+    "prompt": { "type": "operation", "operator": "subtract", "left": -72, "right": -93 },
+    "answer": 21
+  },
+  {
+    "notion": "relative_multiplication",
+    "prompt": { "type": "operation", "operator": "multiply", "left": -6, "right": -9 },
+    "answer": 54
+  },
+  {
+    "notion": "relative_multiplication",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 9, "right": -5 },
+    "answer": -45
+  },
+  {
+    "notion": "relative_multiplication",
+    "prompt": { "type": "operation", "operator": "multiply", "left": -5, "right": -7 },
+    "answer": 35
+  },
+  {
+    "notion": "relative_multiplication",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 8, "right": -4 },
+    "answer": -32
+  },
+  {
+    "notion": "relative_multiplication",
+    "prompt": { "type": "operation", "operator": "multiply", "left": 1, "right": -3 },
+    "answer": -3
+  },
+  {
+    "notion": "relative_division",
+    "prompt": { "type": "operation", "operator": "divide", "left": -490, "right": 5 },
+    "answer": -98
+  },
+  {
+    "notion": "relative_division",
+    "prompt": { "type": "operation", "operator": "divide", "left": -4, "right": 4 },
+    "answer": -1
+  },
+  {
+    "notion": "relative_division",
+    "prompt": { "type": "operation", "operator": "divide", "left": -84, "right": -6 },
+    "answer": 14
+  },
+  {
+    "notion": "relative_division",
+    "prompt": { "type": "operation", "operator": "divide", "left": -360, "right": 8 },
+    "answer": -45
+  },
+  {
+    "notion": "relative_division",
+    "prompt": { "type": "operation", "operator": "divide", "left": -210, "right": 3 },
+    "answer": -70
+  },
+  {
+    "notion": "missing_factor",
+    "prompt": { "type": "missing_operand", "operator": "multiply", "left": 8, "result": 96 },
+    "answer": 12
+  },
+  {
+    "notion": "missing_factor",
+    "prompt": { "type": "missing_operand", "operator": "multiply", "left": 9, "result": 45 },
+    "answer": 5
+  },
+  {
+    "notion": "missing_factor",
+    "prompt": { "type": "missing_operand", "operator": "multiply", "left": 8, "result": 112 },
+    "answer": 14
+  },
+  {
+    "notion": "missing_factor",
+    "prompt": { "type": "missing_operand", "operator": "multiply", "left": 5, "result": 95 },
+    "answer": 19
+  },
+  {
+    "notion": "missing_factor",
+    "prompt": { "type": "missing_operand", "operator": "multiply", "left": 2, "result": 20 },
+    "answer": 10
+  },
+  {
+    "notion": "missing_factor",
+    "prompt": { "type": "missing_operand", "operator": "multiply", "left": 8, "result": -56 },
+    "answer": -7
+  },
+  {
+    "notion": "missing_factor",
+    "prompt": { "type": "missing_operand", "operator": "multiply", "left": 6, "result": -120 },
+    "answer": -20
+  },
+  {
+    "notion": "missing_factor",
+    "prompt": { "type": "missing_operand", "operator": "multiply", "left": 8, "result": -112 },
+    "answer": -14
+  },
+  {
+    "notion": "missing_factor",
+    "prompt": { "type": "missing_operand", "operator": "multiply", "left": 1, "result": -6 },
+    "answer": -6
+  },
+  {
+    "notion": "equation_one_step",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 7, "constant": 0 },
+      "right": { "coefficient": 0, "constant": 91 }
+    },
+    "answer": 13
+  },
+  {
+    "notion": "equation_one_step",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 8, "constant": 0 },
+      "right": { "coefficient": 0, "constant": 136 }
+    },
+    "answer": 17
+  },
+  {
+    "notion": "equation_one_step",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 1, "constant": -13 },
+      "right": { "coefficient": 0, "constant": 6 }
+    },
+    "answer": 19
+  },
+  {
+    "notion": "equation_one_step",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 9, "constant": 0 },
+      "right": { "coefficient": 0, "constant": -45 }
+    },
+    "answer": -5
+  },
+  {
+    "notion": "equation_one_step",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 1, "constant": -1 },
+      "right": { "coefficient": 0, "constant": 19 }
+    },
+    "answer": 20
+  },
+  {
+    "notion": "equation_two_steps",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 4, "constant": -21 },
+      "right": { "coefficient": 0, "constant": -33 }
+    },
+    "answer": -3
+  },
+  {
+    "notion": "equation_two_steps",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 4, "constant": 25 },
+      "right": { "coefficient": 0, "constant": 97 }
+    },
+    "answer": 18
+  },
+  {
+    "notion": "equation_two_steps",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 2, "constant": -12 },
+      "right": { "coefficient": 0, "constant": 0 }
+    },
+    "answer": 6
+  },
+  {
+    "notion": "equation_two_steps",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 6, "constant": -5 },
+      "right": { "coefficient": 0, "constant": -29 }
+    },
+    "answer": -4
+  },
+  {
+    "notion": "equation_two_steps",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 9, "constant": -6 },
+      "right": { "coefficient": 0, "constant": 102 }
+    },
+    "answer": 12
+  },
+  {
+    "notion": "equation_both_sides",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 6, "constant": -14 },
+      "right": { "coefficient": 9, "constant": 40 }
+    },
+    "answer": -18
+  },
+  {
+    "notion": "equation_both_sides",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 8, "constant": 2 },
+      "right": { "coefficient": 2, "constant": 104 }
+    },
+    "answer": 17
+  },
+  {
+    "notion": "equation_both_sides",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 9, "constant": -10 },
+      "right": { "coefficient": 2, "constant": -122 }
+    },
+    "answer": -16
+  },
+  {
+    "notion": "equation_both_sides",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 4, "constant": -15 },
+      "right": { "coefficient": 7, "constant": -51 }
+    },
+    "answer": 12
+  },
+  {
+    "notion": "equation_both_sides",
+    "prompt": {
+      "type": "linear_equation",
+      "left": { "coefficient": 6, "constant": -1 },
+      "right": { "coefficient": 9, "constant": -16 }
+    },
+    "answer": 5
+  },
+  {
+    "notion": "function_image",
+    "prompt": {
+      "type": "function_image",
+      "function": { "coefficient": -3, "constant": 13 },
+      "x": -7
+    },
+    "answer": 34
+  },
+  {
+    "notion": "function_image",
+    "prompt": {
+      "type": "function_image",
+      "function": { "coefficient": -2, "constant": 1 },
+      "x": -3
+    },
+    "answer": 7
+  },
+  {
+    "notion": "function_image",
+    "prompt": {
+      "type": "function_image",
+      "function": { "coefficient": -7, "constant": -16 },
+      "x": 13
+    },
+    "answer": -107
+  },
+  {
+    "notion": "function_image",
+    "prompt": {
+      "type": "function_image",
+      "function": { "coefficient": 3, "constant": 9 },
+      "x": 12
+    },
+    "answer": 45
+  },
+  {
+    "notion": "function_image",
+    "prompt": {
+      "type": "function_image",
+      "function": { "coefficient": 9, "constant": -17 },
+      "x": -10
+    },
+    "answer": -107
+  },
+  {
+    "notion": "function_antecedent",
+    "prompt": {
+      "type": "function_antecedent",
+      "function": { "coefficient": 6, "constant": 15 },
+      "image": -3
+    },
+    "answer": -3
+  },
+  {
+    "notion": "function_antecedent",
+    "prompt": {
+      "type": "function_antecedent",
+      "function": { "coefficient": 7, "constant": 19 },
+      "image": -23
+    },
+    "answer": -6
+  },
+  {
+    "notion": "function_antecedent",
+    "prompt": {
+      "type": "function_antecedent",
+      "function": { "coefficient": 8, "constant": 15 },
+      "image": 55
+    },
+    "answer": 5
+  },
+  {
+    "notion": "function_antecedent",
+    "prompt": {
+      "type": "function_antecedent",
+      "function": { "coefficient": 4, "constant": 10 },
+      "image": -6
+    },
+    "answer": -4
+  },
+  {
+    "notion": "function_antecedent",
+    "prompt": {
+      "type": "function_antecedent",
+      "function": { "coefficient": 7, "constant": -6 },
+      "image": -34
+    },
+    "answer": -4
+  },
+  {
+    "notion": "quarter_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 1, "denominator": 4, "quantity": 168 },
+    "answer": 42
+  },
+  {
+    "notion": "quarter_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 1, "denominator": 4, "quantity": 192 },
+    "answer": 48
+  },
+  {
+    "notion": "quarter_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 1, "denominator": 4, "quantity": 72 },
+    "answer": 18
+  },
+  {
+    "notion": "quarter_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 1, "denominator": 4, "quantity": 228 },
+    "answer": 57
+  },
+  {
+    "notion": "quarter_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 1, "denominator": 4, "quantity": 180 },
+    "answer": 45
+  },
+  {
+    "notion": "fraction_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 1, "denominator": 2, "quantity": 44 },
+    "answer": 22
+  },
+  {
+    "notion": "fraction_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 2, "denominator": 5, "quantity": 95 },
+    "answer": 38
+  },
+  {
+    "notion": "fraction_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 1, "denominator": 3, "quantity": 36 },
+    "answer": 12
+  },
+  {
+    "notion": "fraction_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 2, "denominator": 5, "quantity": 200 },
+    "answer": 80
+  },
+  {
+    "notion": "fraction_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 2, "denominator": 4, "quantity": 140 },
+    "answer": 70
+  },
+  {
+    "notion": "fraction_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 1, "denominator": 4, "quantity": 236 },
+    "answer": 59
+  },
+  {
+    "notion": "fraction_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 3, "denominator": 4, "quantity": 152 },
+    "answer": 114
+  },
+  {
+    "notion": "fraction_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 3, "denominator": 5, "quantity": 290 },
+    "answer": 174
+  },
+  {
+    "notion": "fraction_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 2, "denominator": 8, "quantity": 136 },
+    "answer": 34
+  },
+  {
+    "notion": "fraction_of_quantity",
+    "prompt": { "type": "fraction_of_quantity", "numerator": 3, "denominator": 4, "quantity": 212 },
+    "answer": 159
+  },
+  {
+    "notion": "percentage_of_quantity",
+    "prompt": { "type": "percentage_of_quantity", "rate": 20, "quantity": 120 },
+    "answer": 24
+  },
+  {
+    "notion": "percentage_of_quantity",
+    "prompt": { "type": "percentage_of_quantity", "rate": 5, "quantity": 320 },
+    "answer": 16
+  },
+  {
+    "notion": "percentage_of_quantity",
+    "prompt": { "type": "percentage_of_quantity", "rate": 25, "quantity": 440 },
+    "answer": 110
+  },
+  {
+    "notion": "percentage_of_quantity",
+    "prompt": { "type": "percentage_of_quantity", "rate": 25, "quantity": 160 },
+    "answer": 40
+  },
+  {
+    "notion": "percentage_of_quantity",
+    "prompt": { "type": "percentage_of_quantity", "rate": 10, "quantity": 80 },
+    "answer": 8
+  },
+  { "notion": "powers", "prompt": { "type": "power", "base": 2, "exponent": 2 }, "answer": 4 },
+  { "notion": "powers", "prompt": { "type": "power", "base": 2, "exponent": 5 }, "answer": 32 },
+  { "notion": "powers", "prompt": { "type": "power", "base": 2, "exponent": 9 }, "answer": 512 },
+  { "notion": "powers", "prompt": { "type": "power", "base": 9, "exponent": 3 }, "answer": 729 },
+  { "notion": "powers", "prompt": { "type": "power", "base": 5, "exponent": 4 }, "answer": 625 },
+  { "notion": "powers", "prompt": { "type": "power", "base": 5, "exponent": 2 }, "answer": 25 },
+  { "notion": "powers", "prompt": { "type": "power", "base": 7, "exponent": 2 }, "answer": 49 },
+  { "notion": "powers", "prompt": { "type": "power", "base": 3, "exponent": 3 }, "answer": 27 }
+]

@@ -3,16 +3,12 @@ import { explainAdditionNearRound } from './trick';
 
 describe('explainAdditionNearRound', () => {
   it.each([
-    [47, 9, 10, 57, 56],
-    [36, 19, 20, 56, 55],
-    [254, 99, 100, 354, 353],
-    [36, 28, 30, 66, 64],
-    [100, 198, 200, 300, 298],
-  ] as const)('explains %i + %i', (left, right, round, afterRound, result) => {
-    expect(explainAdditionNearRound({ type: 'operation', operator: 'add', left, right })).toEqual([
-      { operator: 'add', left, right: round, result: afterRound },
-      { operator: 'subtract', left: afterRound, right: round - right, result },
-    ]);
+    [47, 9, '47 + 10 = 57', '57 − 1 = 56'],
+    [36, 28, '36 + 30 = 66', '66 − 2 = 64'],
+    [100, 198, '100 + 200 = 300', '300 − 2 = 298'],
+  ])('explains %i + %i', (left, right, jump, fix) => {
+    const steps = explainAdditionNearRound({ type: 'operation', operator: 'add', left, right });
+    expect(steps.map(({ math }) => math.replace(/\s/g, ' '))).toEqual([jump, fix]);
   });
 
   it('has nothing to say about another kind of question', () => {

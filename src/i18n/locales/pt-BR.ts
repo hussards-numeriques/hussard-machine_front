@@ -746,15 +746,10 @@ export const ptBR = {
     status: {
       available: 'Aula',
       recall: 'De cor',
-      comingSoon: 'Em breve',
     },
     recall: {
       title: 'Para saber de cor',
       text: 'Aqui não tem truque: é repetir até responder sem pensar. Você tem 12 segundos por conta e nada é penalizado.',
-    },
-    comingSoon: {
-      title: 'Em breve',
-      text: 'O Rushy está preparando esta aula. Enquanto isso, você já pode treinar.',
     },
     additionNearRound: {
       why: 'Somar 9 é chato. Somar 10 é fácil! E 9 é quase 10: só falta\u00a01.',
