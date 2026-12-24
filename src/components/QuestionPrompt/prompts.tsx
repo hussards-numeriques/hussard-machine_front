@@ -69,50 +69,36 @@ const Word: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <span className="mx-[0.2em] text-[0.6em] font-bold text-slate-500"> {children} </span>
 );
 
-export const AdditionPromptView: React.FC<PromptProps<'addition'>> = ({ prompt }) => (
-  <>{formatBinary('add', prompt.left, prompt.right)}</>
+export type OperandSide = 'left' | 'right';
+
+const Operand: React.FC<{ value: number; highlighted: boolean }> = ({ value, highlighted }) =>
+  highlighted ? (
+    <span className="text-primary">{formatInteger(value)}</span>
+  ) : (
+    <>{formatInteger(value)}</>
+  );
+
+export const OperationPromptView: React.FC<
+  PromptProps<'operation'> & { highlighted?: OperandSide }
+> = ({ prompt, highlighted }) =>
+  highlighted === undefined ? (
+    <>{formatBinary(prompt.operator, prompt.left, prompt.right)}</>
+  ) : (
+    <>
+      <Operand value={prompt.left} highlighted={highlighted === 'left'} />
+      &nbsp;{OPERATOR_SYMBOLS[prompt.operator]}{' '}
+      <Operand value={prompt.right} highlighted={highlighted === 'right'} />
+    </>
+  );
+
+export const ExpressionPromptView: React.FC<PromptProps<'expression'>> = ({ prompt }) => (
+  <Small>{formatExpression(prompt.expression)}</Small>
 );
 
-export const SubtractionPromptView: React.FC<PromptProps<'subtraction'>> = ({ prompt }) => (
-  <>{formatBinary('subtract', prompt.left, prompt.right)}</>
-);
-
-const TableNumber: React.FC<{ value: number }> = ({ value }) => (
-  <span className="text-primary">{formatInteger(value)}</span>
-);
-
-export const MultiplicationTablePromptView: React.FC<PromptProps<'multiplication_table'>> = ({
-  prompt,
-}) => (
-  <>
-    <TableNumber value={prompt.table} />
-    &nbsp;{OPERATOR_SYMBOLS.multiply} {formatInteger(prompt.factor)}
-  </>
-);
-
-export const DivisionTablePromptView: React.FC<PromptProps<'division_table'>> = ({ prompt }) => (
-  <>
-    {formatInteger(prompt.dividend)}&nbsp;{OPERATOR_SYMBOLS.divide}{' '}
-    <TableNumber value={prompt.divisor} />
-  </>
-);
-
-export const MultiplicationPromptView: React.FC<PromptProps<'multiplication'>> = ({ prompt }) => (
-  <>{formatBinary('multiply', prompt.left, prompt.right)}</>
-);
-
-export const DifferenceOfSquaresPromptView: React.FC<PromptProps<'difference_of_squares'>> = ({
-  prompt,
-}) => <>{formatBinary('multiply', prompt.center + prompt.offset, prompt.center - prompt.offset)}</>;
-
-export const DivisionPromptView: React.FC<PromptProps<'division'>> = ({ prompt }) => (
-  <>{formatBinary('divide', prompt.dividend, prompt.divisor)}</>
-);
-
-export const ComplementPromptView: React.FC<PromptProps<'complement'>> = ({ prompt }) => (
+export const MissingOperandPromptView: React.FC<PromptProps<'missing_operand'>> = ({ prompt }) => (
   <NoWrap>
-    {formatInteger(prompt.value)} {OPERATOR_SYMBOLS.add} <Blank /> ={' '}
-    <span className="text-primary">{formatInteger(prompt.target)}</span>
+    {formatInteger(prompt.left)} {OPERATOR_SYMBOLS[prompt.operator]} <Blank /> ={' '}
+    <Operand value={prompt.result} highlighted={prompt.operator === 'add'} />
   </NoWrap>
 );
 
@@ -135,46 +121,6 @@ export const HalfPromptView: React.FC<PromptProps<'half'>> = ({ prompt }) => {
     </>
   );
 };
-
-export const MultiplicationByPowerOf10PromptView: React.FC<
-  PromptProps<'multiplication_by_power_of_10'>
-> = ({ prompt }) => (
-  <>
-    {formatInteger(prompt.factor)}&nbsp;{OPERATOR_SYMBOLS.multiply}{' '}
-    <span className="text-primary">{formatInteger(10 ** prompt.exponent)}</span>
-  </>
-);
-
-export const OperationPriorityPromptView: React.FC<PromptProps<'operation_priority'>> = ({
-  prompt,
-}) => <Small>{formatExpression(prompt.expression)}</Small>;
-
-export const RelativeAdditionPromptView: React.FC<PromptProps<'relative_addition'>> = ({
-  prompt,
-}) => <>{formatBinary('add', prompt.left, prompt.right)}</>;
-
-export const RelativeSubtractionPromptView: React.FC<PromptProps<'relative_subtraction'>> = ({
-  prompt,
-}) => <>{formatBinary('subtract', prompt.left, prompt.right)}</>;
-
-export const RelativeMultiplicationPromptView: React.FC<PromptProps<'relative_multiplication'>> = ({
-  prompt,
-}) => <>{formatBinary('multiply', prompt.left, prompt.right)}</>;
-
-export const RelativeDivisionPromptView: React.FC<PromptProps<'relative_division'>> = ({
-  prompt,
-}) => <>{formatBinary('divide', prompt.dividend, prompt.divisor)}</>;
-
-export const RelativeOperationPriorityPromptView: React.FC<
-  PromptProps<'relative_operation_priority'>
-> = ({ prompt }) => <Small>{formatExpression(prompt.expression)}</Small>;
-
-export const MissingFactorPromptView: React.FC<PromptProps<'missing_factor'>> = ({ prompt }) => (
-  <NoWrap>
-    {formatInteger(prompt.factor)} {OPERATOR_SYMBOLS.multiply} <Blank /> ={' '}
-    {formatInteger(prompt.product)}
-  </NoWrap>
-);
 
 export const EuclideanDivisionPromptView: React.FC<PromptProps<'euclidean_division'>> = ({
   prompt,
@@ -258,10 +204,6 @@ const Exponentiation: React.FC<{ base: number; exponent: number }> = ({ base, ex
     </Spoken>
   );
 };
-
-export const SquarePromptView: React.FC<PromptProps<'square'>> = ({ prompt }) => (
-  <Exponentiation base={prompt.base} exponent={2} />
-);
 
 export const PowerPromptView: React.FC<PromptProps<'power'>> = ({ prompt }) => (
   <Exponentiation base={prompt.base} exponent={prompt.exponent} />

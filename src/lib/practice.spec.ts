@@ -2,77 +2,134 @@ import { describe, expect, it } from 'vitest';
 import {
   answerQuestion,
   clampTimeLimit,
+  closestLevel,
   correctCount,
+  defaultTimeLimits,
   isLastQuestion,
   isSeriesFinished,
+  isTrainingComplete,
   nextQuestion,
+  parsePracticePreset,
   ratePractice,
   resolvePracticeOptions,
   resolveTimeLimitSeconds,
   startSeries,
+  teachingLevels,
   timeOutQuestion,
   toggleTable,
+  toReviewCount,
 } from './practice';
-import type { PracticeCatalog, PracticeNotion, PracticeTopic } from '../services/practice';
+import type { PracticeCatalog, PracticeTopic } from '../services/practice';
 
 const catalog: PracticeCatalog = {
-  CP: { addition: ['addition'], double: ['double'] },
+  CP: { addition: ['addition_within_10'], double: ['doubles'] },
+  CE2: { addition: ['addition_near_round'] },
   CM1: {
-    multiplication: ['multiplication', 'multiplication_table'],
-    addition: ['addition'],
+    multiplication: ['multiplication_decomposition', 'multiplication_tables'],
+    addition: ['addition_near_round'],
   },
 };
 
-const notion: PracticeNotion = { level: 'CM1', category: 'addition', promptType: 'addition' };
-const notionTopic: PracticeTopic = { kind: 'notion', ...notion };
+const notionTopic: PracticeTopic = {
+  kind: 'notion',
+  level: 'CM1',
+  notion: 'addition_near_round',
+};
 const timesTablesTopic: PracticeTopic = { kind: 'timesTables', tables: [6] };
 
 describe('resolvePracticeOptions', () => {
   it('lists the categories of the level and waits for a category', () => {
-    const options = resolvePracticeOptions(catalog, {
-      level: 'CM1',
-      category: null,
-      promptType: null,
-    });
+    const options = resolvePracticeOptions(catalog, { level: 'CM1', category: null, notion: null });
     expect(options.categories).toEqual(['multiplication', 'addition']);
-    expect(options.promptTypes).toEqual([]);
+    expect(options.notions).toEqual([]);
     expect(options.notion).toBeNull();
   });
 
   it('auto-selects the only notion of a category', () => {
-    const options = resolvePracticeOptions(catalog, {
-      level: 'CM1',
-      category: 'addition',
-      promptType: null,
-    });
-    expect(options.notion).toEqual(notion);
+    const choice = { level: 'CM1', category: 'addition', notion: null } as const;
+    expect(resolvePracticeOptions(catalog, choice).notion).toBe('addition_near_round');
   });
 
   it('requires a notion choice when the category holds several', () => {
-    const choice = { level: 'CM1', category: 'multiplication', promptType: null } as const;
+    const choice = { level: 'CM1', category: 'multiplication', notion: null } as const;
     expect(resolvePracticeOptions(catalog, choice).notion).toBeNull();
     expect(
-      resolvePracticeOptions(catalog, { ...choice, promptType: 'multiplication_table' }).notion
-    ).toEqual({ level: 'CM1', category: 'multiplication', promptType: 'multiplication_table' });
+      resolvePracticeOptions(catalog, { ...choice, notion: 'multiplication_tables' }).notion
+    ).toBe('multiplication_tables');
+  });
+
+  it('finds the category of a preset notion', () => {
+    const options = resolvePracticeOptions(catalog, {
+      level: 'CM1',
+      category: null,
+      notion: 'multiplication_tables',
+    });
+    expect(options.category).toBe('multiplication');
+    expect(options.notion).toBe('multiplication_tables');
   });
 
   it('drops a category or notion that the level does not offer', () => {
     const options = resolvePracticeOptions(catalog, {
       level: 'CP',
       category: 'multiplication',
-      promptType: 'multiplication',
+      notion: 'multiplication_tables',
     });
     expect(options.category).toBeNull();
     expect(options.notion).toBeNull();
   });
 
   it('returns nothing for a level missing from the catalog', () => {
-    const options = resolvePracticeOptions(catalog, {
-      level: 'TROISIEME',
-      category: null,
-      promptType: null,
-    });
-    expect(options.categories).toEqual([]);
+    const choice = { level: 'TROISIEME', category: null, notion: null } as const;
+    expect(resolvePracticeOptions(catalog, choice).categories).toEqual([]);
+  });
+});
+
+describe('teaching levels', () => {
+  it('lists the levels that teach a notion', () => {
+    expect(teachingLevels(catalog, 'addition_near_round')).toEqual(['CE2', 'CM1']);
+    expect(teachingLevels(catalog, 'doubles')).toEqual(['CP']);
+    expect(teachingLevels(catalog, 'gcd')).toEqual([]);
+  });
+
+  it.each([
+    ['CM1', 'CM1'],
+    ['CP', 'CE2'],
+    ['TROISIEME', 'CM1'],
+  ] as const)('picks the level closest to %s', (preferred, expected) => {
+    expect(closestLevel(['CE2', 'CM1'], preferred)).toBe(expected);
+  });
+});
+
+describe('parsePracticePreset', () => {
+  it('accepts a known level and notion only', () => {
+    const preset = { level: 'CP', notion: 'doubles' };
+    expect(parsePracticePreset(preset)).toEqual(preset);
+    for (const state of [null, 'CP', {}, { ...preset, level: 'X' }, { ...preset, notion: 'x' }]) {
+      expect(parsePracticePreset(state)).toBeNull();
+    }
+  });
+});
+
+describe('defaultTimeLimits', () => {
+  it('turns the clock on for the tables, and for a notion only when it is recalled', () => {
+    const off = { enabled: false, seconds: 12 };
+    const on = { enabled: true, seconds: 12 };
+    expect(defaultTimeLimits(false)).toEqual({ notion: off, timesTables: on });
+    expect(defaultTimeLimits(true)).toEqual({ notion: on, timesTables: on });
+  });
+});
+
+describe('isTrainingComplete', () => {
+  it('needs exactly 10 correct answers, whatever the misses and timeouts', () => {
+    let series = startSeries(notionTopic, 10, 1, null);
+    for (let index = 0; index < 9; index++) {
+      series = nextQuestion(answerQuestion(series, 1, 1));
+      series = nextQuestion(answerQuestion(series, 0, 1));
+      series = nextQuestion(timeOutQuestion(series));
+      expect(correctCount(series)).toBe(index + 1);
+    }
+    expect(isTrainingComplete(series)).toBe(false);
+    expect(isTrainingComplete(nextQuestion(answerQuestion(series, 1, 1)))).toBe(true);
   });
 });
 
@@ -101,10 +158,11 @@ describe('practice series', () => {
     expect(startSeries(timesTablesTopic, 5, 1, 10).timeLimitSeconds).toBe(10);
   });
 
-  it('counts a timed-out question as incorrect and ignores late answers', () => {
+  it('sets a timed-out question aside for review and ignores late answers', () => {
     const series = startSeries(timesTablesTopic, 5, 1, 10);
     expect(timeOutQuestion(series).pending).toEqual({ kind: 'timedOut' });
-    expect(nextQuestion(timeOutQuestion(series)).outcomes).toEqual(['incorrect']);
+    expect(nextQuestion(timeOutQuestion(series)).outcomes).toEqual(['toReview']);
+    expect(toReviewCount(nextQuestion(timeOutQuestion(series)))).toBe(1);
     expect(timeOutQuestion(answerQuestion(series, 6, 6)).pending).toMatchObject({
       kind: 'answered',
     });
@@ -121,7 +179,7 @@ describe('clampTimeLimit', () => {
     [99, 99],
     [100, 99],
     [12.6, 13],
-    [NaN, 10],
+    [NaN, 12],
   ])('clamps %s to %s', (value, expected) => expect(clampTimeLimit(value)).toBe(expected));
 });
 

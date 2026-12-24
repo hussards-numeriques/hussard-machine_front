@@ -1,11 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { isLevel, resolveLevelLabel, type Level } from '../../lib/grades';
-import {
-  resolvePromptTypeLabel,
-  resolveQuestionCategoryLabel,
-  type PromptType,
-} from '../../lib/labels';
+import { resolveNotionLabel, resolveQuestionCategoryLabel } from '../../lib/labels';
+import type { Notion } from '../../lib/notions';
 import { resolveCategorySymbol } from '../../lib/practice';
 import { ChoiceButton } from './PracticeSetupControls';
 
@@ -68,22 +65,22 @@ export const CategoryPicker: React.FC<{
 };
 
 export const NotionPicker: React.FC<{
-  promptTypes: PromptType[];
-  selected: PromptType | null;
-  onChange: (promptType: PromptType) => void;
-}> = ({ promptTypes, selected, onChange }) => {
+  notions: Notion[];
+  selected: Notion | null;
+  onChange: (notion: Notion) => void;
+}> = ({ notions, selected, onChange }) => {
   const { t } = useTranslation();
   return (
     <>
       <div className="flex flex-col gap-2">
-        {promptTypes.map((promptType) => (
+        {notions.map((notion) => (
           <ChoiceButton
-            key={promptType}
-            selected={promptType === selected}
-            onClick={() => onChange(promptType)}
+            key={notion}
+            selected={notion === selected}
+            onClick={() => onChange(notion)}
             className="text-left"
           >
-            {resolvePromptTypeLabel(promptType, t)}
+            {resolveNotionLabel(notion, t)}
           </ChoiceButton>
         ))}
       </div>

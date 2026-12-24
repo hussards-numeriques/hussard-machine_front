@@ -150,7 +150,11 @@ const QuestionCard: React.FC<{
         )}
       </div>
 
-      <QuestionPrompt prompt={question.prompt} className="text-[clamp(2.25rem,12vw,3.75rem)]" />
+      <QuestionPrompt
+        notion={question.notion}
+        prompt={question.prompt}
+        className="text-[clamp(2.25rem,12vw,3.75rem)]"
+      />
 
       {myAnswer ? (
         <div className="space-y-2">

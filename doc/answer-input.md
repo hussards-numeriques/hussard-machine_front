@@ -30,9 +30,13 @@ src/pages/
 // port.ts
 interface AnswerInputProps {
   onSubmit: (value: number) => void;
+  onStart?: () => void;
   disabled: boolean;
 }
 ```
+
+`onStart` is called when the player begins an answer (typed digit, key or stroke). It may fire
+several times per question. Practice mode uses it to grant extra typing time; the game does not.
 
 ### Mode resolution (mode.ts)
 

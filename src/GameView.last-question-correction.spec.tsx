@@ -56,15 +56,17 @@ describe('GameView - correction screen on the last question', () => {
     questions: [
       {
         id: 'q1',
-        prompt: { type: 'addition', left: 2, right: 2 },
+        prompt: { type: 'operation', operator: 'add', left: 2, right: 2 },
         answer: 4,
+        notion: 'addition_within_10',
         category: 'addition',
         time_limit_seconds: 10,
       },
       {
         id: 'q2',
-        prompt: { type: 'multiplication', left: 7, right: 8 },
+        prompt: { type: 'operation', operator: 'multiply', left: 7, right: 8 },
         answer: 56,
+        notion: 'multiplication_tables',
         category: 'multiplication',
         time_limit_seconds: 10,
       },

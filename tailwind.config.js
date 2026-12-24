@@ -39,6 +39,7 @@ export default {
         'grade-burst': 'grade-burst 0.9s ease-out both',
         'grade-label-pop': 'grade-label-pop 0.6s ease-out both',
         'rise-in': 'rise-in 0.5s ease-out both',
+        'draw-line': 'draw-line 0.9s ease-in-out both',
       },
       keyframes: {
         weigh: {
@@ -102,6 +103,10 @@ export default {
           '0%': { transform: 'scale(1)' },
           '40%': { transform: 'scale(1.45)' },
           '100%': { transform: 'scale(1.1)' },
+        },
+        'draw-line': {
+          '0%': { strokeDashoffset: '1' },
+          '100%': { strokeDashoffset: '0' },
         },
         'rise-in': {
           '0%': { transform: 'translateY(8px)', opacity: '0' },

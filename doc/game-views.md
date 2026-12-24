@@ -41,9 +41,13 @@ Displays the current question, timer, scoreboard, and input component.
 
 ### Question prompt (`src/components/QuestionPrompt/`)
 
-The back sends `question.prompt`, a discriminated union on `type` (28 types, one per
-pedagogical notion, contract `back/docs/i18n-api-contract.md` §1), validated in
-`gameSchemas.ts`. `QuestionPrompt` switches exhaustively on `prompt.type` (the compiler
+The back sends `question.prompt`, a discriminated union on `type` (14 display forms,
+contract `back/docs/i18n-api-contract.md` §1), validated in `gameSchemas.ts`. The form only
+says how to draw the calculation; what the question teaches is `question.notion` (see
+[lessons.md](lessons.md)). `QuestionPrompt` takes both: for a few notions it highlights the
+operand that matters (times table, divisor, power of ten). `question.notion` is a lenient
+string, so a notion the front does not know yet is still playable. The game screen shows the
+category, not the notion. `QuestionPrompt` switches exhaustively on `prompt.type` (the compiler
 flags a missing case) and renders one dedicated component from `prompts.tsx` per type.
 Text formatting is pure and unit-tested in `src/lib/mathFormat.ts`: locale-aware thousands
 separators, true minus sign `−`, negative operands in parentheses unless leading, minimal
@@ -62,7 +66,7 @@ The server may increment `current_question_index` by 1 (normal progression) or s
 
 ### Timer (`useCountdown` and `CountdownBadge`)
 
-`hooks/useCountdown.ts` calculates remaining seconds from `question.time_limit_seconds` and `game.start_time_current_question` (Unix timestamp). Refreshes every 250ms. `components/CountdownBadge.tsx` displays them as a pill (red at 3 s or less) and plays the `tick` sound while `ticking` is true. Both are shared with practice mode (`PracticeRun`). In `GameView`, `QuestionCard` also draws a draining time bar under the category row (amber, red at 3 s or less), derived from the same remaining seconds.
+`hooks/useCountdown.ts` calculates remaining seconds from `question.time_limit_seconds` and `game.start_time_current_question` (Unix timestamp). Refreshes every 250ms. `components/CountdownBadge.tsx` displays them as a pill (red at 3 s or less) and plays the `tick` sound while `ticking` is true. Both are shared with practice mode (`components/practice/QuestionClock.tsx`). In `GameView`, `QuestionCard` also draws a draining time bar under the category row (amber, red at 3 s or less), derived from the same remaining seconds.
 
 When `questionCountdown !== null` (inter-question countdown active), the countdown is disabled (`null` duration) and the badge is not rendered.
 

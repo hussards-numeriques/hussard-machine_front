@@ -3,10 +3,8 @@ import type { SubscriptionPlanKey } from '../services/subscription';
 import { AuthError } from '../services/AuthClient';
 import { ApiError } from '../services/http';
 import type { WsErrorCode } from '../services/gameSchemas';
-import type { QuestionPrompt } from '../types';
+import type { Notion } from './notions';
 import type { PracticeTopic } from '../services/practice';
-
-export type PromptType = QuestionPrompt['type'];
 
 const QUESTION_CATEGORIES = [
   'addition',
@@ -27,37 +25,6 @@ const QUESTION_CATEGORIES = [
   'divisibility',
   'function',
 ] as const;
-
-const PROMPT_TYPE_FLAGS: Record<PromptType, true> = {
-  addition: true,
-  subtraction: true,
-  multiplication_table: true,
-  multiplication: true,
-  difference_of_squares: true,
-  division_table: true,
-  division: true,
-  complement: true,
-  double: true,
-  half: true,
-  multiplication_by_power_of_10: true,
-  operation_priority: true,
-  relative_addition: true,
-  relative_subtraction: true,
-  relative_multiplication: true,
-  relative_division: true,
-  relative_operation_priority: true,
-  missing_factor: true,
-  euclidean_division: true,
-  fraction_of_quantity: true,
-  percentage_of_quantity: true,
-  square: true,
-  power: true,
-  square_root: true,
-  gcd: true,
-  linear_equation: true,
-  function_image: true,
-  function_antecedent: true,
-};
 
 const QUEST_IDS = ['win-streak', 'correct-answers', 'perfect-games'] as const;
 
@@ -87,32 +54,19 @@ const isOneOf = <K extends string>(ids: readonly K[], value: string): value is K
 export const resolveQuestionCategoryLabel = (id: string, t: TFunction): string =>
   isOneOf(QUESTION_CATEGORIES, id) ? t(`questionCategories.${id}`) : id;
 
-export const isPromptType = (value: string): value is PromptType =>
-  Object.hasOwn(PROMPT_TYPE_FLAGS, value);
-
-export const resolvePromptTypeLabel = (type: PromptType, t: TFunction): string =>
-  t(`promptTypes.${type}`);
+export const resolveNotionLabel = (notion: Notion, t: TFunction): string => t(`notions.${notion}`);
 
 export const resolvePracticeTopicLabel = (
   topic: PracticeTopic,
   t: TFunction,
   locale: string
 ): string => {
-  if (topic.kind === 'notion') return resolvePromptTypeLabel(topic.promptType, t);
+  if (topic.kind === 'notion') return resolveNotionLabel(topic.notion, t);
   const tables = new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' }).format(
     topic.tables.map(String)
   );
   return t('practice.timesTablesLabel', { count: topic.tables.length, tables });
 };
-
-export const resolvePracticeRunLabel = (
-  topic: PracticeTopic,
-  t: TFunction,
-  locale: string
-): string =>
-  topic.kind === 'notion'
-    ? `${resolveQuestionCategoryLabel(topic.category, t)} · ${resolvePromptTypeLabel(topic.promptType, t)}`
-    : resolvePracticeTopicLabel(topic, t, locale);
 
 export const resolveQuestLabel = (id: string, t: TFunction): string =>
   isOneOf(QUEST_IDS, id) ? t(`quests.labels.${id}`) : id;

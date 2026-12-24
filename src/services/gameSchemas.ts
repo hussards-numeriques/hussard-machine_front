@@ -38,12 +38,14 @@ const playerSchema = z.object({
 
 const integer = z.number().int();
 
+const operatorSchema = z.enum(['add', 'subtract', 'multiply', 'divide']);
+
 const expressionNodeSchema: z.ZodType<ExpressionNode> = z.lazy(() =>
   z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('number'), value: integer }),
     z.object({
       kind: z.literal('operation'),
-      operator: z.enum(['add', 'subtract', 'multiply', 'divide']),
+      operator: operatorSchema,
       left: expressionNodeSchema,
       right: expressionNodeSchema,
     }),
@@ -53,28 +55,21 @@ const expressionNodeSchema: z.ZodType<ExpressionNode> = z.lazy(() =>
 const affineSchema = z.object({ coefficient: integer, constant: integer });
 
 export const questionPromptSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('addition'), left: integer, right: integer }),
-  z.object({ type: z.literal('subtraction'), left: integer, right: integer }),
-  z.object({ type: z.literal('multiplication_table'), table: integer, factor: integer }),
-  z.object({ type: z.literal('multiplication'), left: integer, right: integer }),
-  z.object({ type: z.literal('difference_of_squares'), center: integer, offset: integer }),
-  z.object({ type: z.literal('division_table'), dividend: integer, divisor: integer }),
-  z.object({ type: z.literal('division'), dividend: integer, divisor: integer }),
-  z.object({ type: z.literal('complement'), value: integer, target: integer }),
+  z.object({
+    type: z.literal('operation'),
+    operator: operatorSchema,
+    left: integer,
+    right: integer,
+  }),
+  z.object({ type: z.literal('expression'), expression: expressionNodeSchema }),
+  z.object({
+    type: z.literal('missing_operand'),
+    operator: operatorSchema,
+    left: integer,
+    result: integer,
+  }),
   z.object({ type: z.literal('double'), value: integer }),
   z.object({ type: z.literal('half'), value: integer }),
-  z.object({
-    type: z.literal('multiplication_by_power_of_10'),
-    factor: integer,
-    exponent: integer,
-  }),
-  z.object({ type: z.literal('operation_priority'), expression: expressionNodeSchema }),
-  z.object({ type: z.literal('relative_addition'), left: integer, right: integer }),
-  z.object({ type: z.literal('relative_subtraction'), left: integer, right: integer }),
-  z.object({ type: z.literal('relative_multiplication'), left: integer, right: integer }),
-  z.object({ type: z.literal('relative_division'), dividend: integer, divisor: integer }),
-  z.object({ type: z.literal('relative_operation_priority'), expression: expressionNodeSchema }),
-  z.object({ type: z.literal('missing_factor'), factor: integer, product: integer }),
   z.object({
     type: z.literal('euclidean_division'),
     dividend: integer,
@@ -88,7 +83,6 @@ export const questionPromptSchema = z.discriminatedUnion('type', [
     quantity: integer,
   }),
   z.object({ type: z.literal('percentage_of_quantity'), rate: integer, quantity: integer }),
-  z.object({ type: z.literal('square'), base: integer }),
   z.object({ type: z.literal('power'), base: integer, exponent: integer }),
   z.object({ type: z.literal('square_root'), radicand: integer }),
   z.object({ type: z.literal('gcd'), left: integer, right: integer }),
@@ -101,6 +95,7 @@ const questionSchema = z.object({
   id: z.string(),
   prompt: questionPromptSchema,
   answer: z.number(),
+  notion: z.string(),
   category: z.string(),
   time_limit_seconds: z.number(),
 }) satisfies z.ZodType<Question>;

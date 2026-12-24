@@ -11,8 +11,9 @@ function buildGame(overrides: Partial<Game> = {}): Game {
     questions: [
       {
         id: 'q1',
-        prompt: { type: 'addition', left: 1, right: 1 },
+        prompt: { type: 'operation', operator: 'add', left: 1, right: 1 },
         answer: 2,
+        notion: 'addition_within_10',
         category: 'addition',
         time_limit_seconds: 10,
       },

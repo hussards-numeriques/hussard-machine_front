@@ -9,6 +9,8 @@ BrowserRouter
 │   ├── /profile    → ProfilePage
 │   ├── /quests     → QuestsPage
 │   ├── /practice   → PracticePage (Calc Rush+ only, redirects to /subscription otherwise — see doc/practice.md)
+│   ├── /lessons    → LessonsPage (lazy, Calc Rush+ only — see doc/lessons.md)
+│   ├── /lessons/:notion → LessonPage (lazy, Calc Rush+ only; unknown notion → /lessons)
 │   ├── /icons      → IconsPage
 │   ├── /terms      → TermsPage
 │   ├── /terms-of-sale → TermsOfSalePage
@@ -79,6 +81,8 @@ triggers a fresh connect — without it, React sees no changed dependency and sk
 - `Header` → Rushy + « Calc Rush » home pill on all pages except `/`
 - `Header` → user menu → "Quêtes & Titres" → `navigate('/quests')` (authenticated users only, see `doc/quests-titles.md`)
 - `HomePage` → « S'entraîner » / `Header` → user menu → « Entraînement » → `navigate('/practice')` (active subscribers only, see `doc/practice.md`)
+- `HomePage` → « Cours » → `navigate('/lessons')` (active subscribers only, see `doc/lessons.md`)
+- `LessonPage` (by heart / coming soon) → `navigate('/practice', { state: { level, notion } })`: the practice setup opens on that notion
 - `HomePage` (below the card, hidden in an installed app) / `Footer` → « L'appli » → `/app` (see `doc/install.md`)
 - `Header` → user menu → Supporter card → `navigate('/subscription')` (authenticated users only, see `doc/subscription.md`)
 

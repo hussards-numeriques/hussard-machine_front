@@ -1,9 +1,10 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ApiError } from './services/http';
 import { AppLayout } from './layouts/AppLayout';
 import { GameLayout } from './layouts/GameLayout';
+import { LoadingScreen } from './components/LoadingScreen';
 import { SeoHead } from './components/SeoHead';
 import { HomePage } from './pages/HomePage';
 import { GamePage } from './pages/GamePage';
@@ -23,6 +24,13 @@ import { LegalNoticePage } from './pages/LegalNoticePage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { InstallPage } from './pages/InstallPage';
 import { OAuthCallbackPage } from './pages/OAuthCallbackPage';
+
+const LessonsPage = lazy(() =>
+  import('./pages/LessonsPage').then((m) => ({ default: m.LessonsPage }))
+);
+const LessonPage = lazy(() =>
+  import('./pages/LessonPage').then((m) => ({ default: m.LessonPage }))
+);
 
 const NativeAppBridge =
   import.meta.env.MODE === 'mobile'
@@ -56,6 +64,17 @@ function App() {
             <Route path="settings" element={<SettingsPage />} />
             <Route path="quests" element={<QuestsPage />} />
             <Route path="practice" element={<PracticePage />} />
+            <Route
+              path="lessons"
+              element={
+                <Suspense fallback={<LoadingScreen />}>
+                  <Outlet />
+                </Suspense>
+              }
+            >
+              <Route index element={<LessonsPage />} />
+              <Route path=":notion" element={<LessonPage />} />
+            </Route>
             <Route path="icons" element={<IconsPage />} />
             <Route path="terms" element={<TermsPage />} />
             <Route path="terms-of-sale" element={<TermsOfSalePage />} />

@@ -65,8 +65,9 @@ describe('GameView - scoreboard connection status', () => {
     questions: [
       {
         id: 'q1',
-        prompt: { type: 'addition', left: 2, right: 2 },
+        prompt: { type: 'operation', operator: 'add', left: 2, right: 2 },
         answer: 4,
+        notion: 'addition_within_10',
         category: 'addition',
         time_limit_seconds: 10,
       },

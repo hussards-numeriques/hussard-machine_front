@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { QuestionPrompt } from './QuestionPrompt';
 import type { ExpressionNode, QuestionPrompt as Prompt } from '../../types';
 
-const renderPrompt = (prompt: Prompt) => {
-  render(<QuestionPrompt prompt={prompt} />);
+const renderPrompt = (prompt: Prompt, notion = 'addition_within_10') => {
+  render(<QuestionPrompt notion={notion} prompt={prompt} />);
   const element = screen.getByTestId('question-prompt');
   return {
     element,
@@ -17,48 +17,49 @@ const n = (value: number): ExpressionNode => ({ kind: 'number', value });
 
 describe('QuestionPrompt', () => {
   it.each<[Prompt, string]>([
-    [{ type: 'addition', left: 38, right: 9 }, '38 + 9'],
-    [{ type: 'subtraction', left: 45, right: 12 }, '45 − 12'],
-    [{ type: 'multiplication_table', table: 7, factor: 8 }, '7 × 8'],
-    [{ type: 'multiplication', left: 23, right: 25 }, '23 × 25'],
-    [{ type: 'division_table', dividend: 56, divisor: 7 }, '56 ÷ 7'],
-    [{ type: 'difference_of_squares', center: 16, offset: 1 }, '17 × 15'],
-    [{ type: 'division', dividend: 84, divisor: 4 }, '84 ÷ 4'],
-    [{ type: 'complement', value: 640, target: 1000 }, '640 + ? = 1 000'],
+    [{ type: 'operation', operator: 'add', left: 38, right: 9 }, '38 + 9'],
+    [{ type: 'operation', operator: 'subtract', left: 45, right: 12 }, '45 − 12'],
+    [{ type: 'operation', operator: 'multiply', left: 23, right: 1000 }, '23 × 1 000'],
+    [{ type: 'operation', operator: 'divide', left: 84, right: 4 }, '84 ÷ 4'],
+    [{ type: 'operation', operator: 'add', left: -12, right: -4 }, '−12 + (−4)'],
+    [{ type: 'operation', operator: 'subtract', left: 5, right: -8 }, '5 − (−8)'],
+    [{ type: 'operation', operator: 'divide', left: -36, right: 4 }, '−36 ÷ 4'],
+    [{ type: 'missing_operand', operator: 'add', left: 640, result: 1000 }, '640 + ? = 1 000'],
+    [{ type: 'missing_operand', operator: 'multiply', left: -4, result: 28 }, '−4 × ? = 28'],
     [{ type: 'double', value: 25 }, 'Le double de25'],
     [{ type: 'half', value: 42 }, 'La moitié de42'],
-    [{ type: 'multiplication_by_power_of_10', factor: 23, exponent: 2 }, '23 × 100'],
-    [{ type: 'multiplication_by_power_of_10', factor: 7, exponent: 3 }, '7 × 1 000'],
-    [{ type: 'relative_addition', left: -12, right: -4 }, '−12 + (−4)'],
-    [{ type: 'relative_subtraction', left: 5, right: -8 }, '5 − (−8)'],
-    [{ type: 'relative_multiplication', left: -3, right: -4 }, '−3 × (−4)'],
-    [{ type: 'relative_division', dividend: -36, divisor: 4 }, '−36 ÷ 4'],
-    [{ type: 'missing_factor', factor: -4, product: 28 }, '−4 × ? = 28'],
     [{ type: 'percentage_of_quantity', rate: 25, quantity: 80 }, '25 % de 80'],
     [{ type: 'gcd', left: 36, right: 48 }, 'PGCD(36 ; 48)'],
   ])('renders %o as %s', (prompt, expected) => {
     expect(renderPrompt(prompt).text()).toBe(expected);
   });
 
-  it('highlights the table being practiced', () => {
-    renderPrompt({ type: 'multiplication_table', table: 7, factor: 8 });
-    expect(screen.getByText('7')).toHaveClass('text-primary');
+  it.each<[string, Prompt, string]>([
+    ['multiplication_tables', { type: 'operation', operator: 'multiply', left: 7, right: 8 }, '7'],
+    ['division_tables', { type: 'operation', operator: 'divide', left: 56, right: 7 }, '7'],
+    [
+      'multiplication_by_power_of_10',
+      { type: 'operation', operator: 'multiply', left: 23, right: 100 },
+      '100',
+    ],
+  ])('highlights the operand that matters for %s', (notion, prompt, highlighted) => {
+    renderPrompt(prompt, notion);
+    expect(screen.getByText(highlighted)).toHaveClass('text-primary');
   });
 
-  it('highlights the divisor of a division table', () => {
-    renderPrompt({ type: 'division_table', dividend: 56, divisor: 7 });
-    expect(screen.getByText('7')).toHaveClass('text-primary');
-  });
-
-  it('highlights the power of ten', () => {
-    renderPrompt({ type: 'multiplication_by_power_of_10', factor: 23, exponent: 2 });
-    expect(screen.getByText('100')).toHaveClass('text-primary');
+  it('highlights nothing for a notion it does not know', () => {
+    const { element, text } = renderPrompt(
+      { type: 'operation', operator: 'multiply', left: 7, right: 8 },
+      'future_notion'
+    );
+    expect(text()).toBe('7 × 8');
+    expect(element.querySelector('.text-primary')).toBeNull();
   });
 
   it('renders operation priorities with minimal parentheses', () => {
     expect(
       renderPrompt({
-        type: 'operation_priority',
+        type: 'expression',
         expression: {
           kind: 'operation',
           operator: 'multiply',
@@ -72,7 +73,7 @@ describe('QuestionPrompt', () => {
   it('renders relative operation priorities with parenthesized negatives', () => {
     expect(
       renderPrompt({
-        type: 'relative_operation_priority',
+        type: 'expression',
         expression: {
           kind: 'operation',
           operator: 'subtract',
@@ -96,7 +97,7 @@ describe('QuestionPrompt', () => {
   });
 
   it('renders a square with a superscript 2', () => {
-    const { element, spoken } = renderPrompt({ type: 'square', base: 7 });
+    const { element, spoken } = renderPrompt({ type: 'power', base: 7, exponent: 2 });
     expect(element.querySelector('sup')).toHaveTextContent('2');
     expect(spoken()).toBe('7 puissance 2');
   });

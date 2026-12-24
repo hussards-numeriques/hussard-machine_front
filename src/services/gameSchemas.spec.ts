@@ -144,8 +144,9 @@ describe('serverMessageSchema', () => {
   it('parses typed question prompts and rejects unknown prompt types', () => {
     const question = {
       id: 'q1',
-      prompt: { type: 'complement', value: 37, target: 100 },
+      prompt: { type: 'missing_operand', operator: 'add', left: 37, result: 100 },
       answer: 63,
+      notion: 'complement_round_tens',
       category: 'complement',
       time_limit_seconds: 10,
     };
@@ -157,6 +158,8 @@ describe('serverMessageSchema', () => {
 
     expect(parse([question]).success).toBe(true);
     expect(parse([{ ...question, prompt: { type: 'unknown', value: 1 } }]).success).toBe(false);
+    expect(parse([{ ...question, notion: 'future_notion' }]).success).toBe(true);
+    expect(parse([{ ...question, notion: undefined }]).success).toBe(false);
     expect(parse([{ ...question, statement: '37 + ? = 100', prompt: undefined }]).success).toBe(
       false
     );

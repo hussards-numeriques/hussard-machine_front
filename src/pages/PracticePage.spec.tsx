@@ -43,21 +43,22 @@ vi.mock('../services/practice', () => ({
 }));
 
 const catalog: PracticeCatalog = {
-  CP: { addition: ['addition'] },
+  CP: { addition: ['addition_within_10'] },
   CM1: {
-    division: ['division_table', 'division'],
-    double: ['double'],
+    division: ['division_tables', 'division_by_25_or_50'],
+    double: ['doubles'],
   },
 };
 
 const doubleOf = (value: number): PracticeQuestion => ({
+  notion: 'doubles',
   prompt: { type: 'double', value },
   answer: value * 2,
 });
 
-const renderPage = () =>
+const renderPage = (state?: unknown) =>
   renderWithQueryClient(
-    <MemoryRouter initialEntries={['/practice']}>
+    <MemoryRouter initialEntries={[{ pathname: '/practice', state }]}>
       <Routes>
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/subscription" element={<div>Subscription page</div>} />
@@ -124,7 +125,7 @@ describe('PracticePage', () => {
     fireEvent.click(screen.getByRole('button', { name: /Division/ }));
     expect(screen.getByText('Choisis une notion.')).toBeInTheDocument();
     expect(start).toBeDisabled();
-    fireEvent.click(screen.getByRole('button', { name: 'Tables de division' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Les tables de division' }));
     expect(start).toBeEnabled();
 
     fireEvent.click(screen.getByRole('button', { name: /Double/ }));
@@ -163,8 +164,7 @@ describe('PracticePage', () => {
     expect(mocks.fetchQuestion.mock.calls[0][1]).toEqual({
       kind: 'notion',
       level: 'CM1',
-      category: 'double',
-      promptType: 'double',
+      notion: 'doubles',
     });
 
     fireEvent.click(screen.getByRole('button', { name: 'Rejouer cette notion' }));
@@ -198,8 +198,7 @@ describe('PracticePage', () => {
     expect(mocks.fetchQuestion.mock.calls[0][1]).toEqual({
       kind: 'notion',
       level: 'CM1',
-      category: 'double',
-      promptType: 'double',
+      notion: 'doubles',
     });
     expect(screen.queryByText(/^\d+s$/)).not.toBeInTheDocument();
   });
@@ -264,7 +263,7 @@ describe('PracticePage', () => {
   it.each([
     ['1', '2'],
     ['100', '99'],
-    ['', '10'],
+    ['', '12'],
   ])('clamps the typed time limit %j to %s', async (typed, expected) => {
     renderPage();
 
@@ -344,7 +343,36 @@ describe('PracticePage', () => {
     expect(table(8)).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('counts a timeout as a mistake', { timeout: 15000 }, async () => {
+  it('gives 12 seconds per question by default on the times tables', async () => {
+    renderPage();
+
+    await timesTablesMode();
+    expect(screen.getByRole('button', { name: 'Limité' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByLabelText('Secondes par question')).toHaveValue(12);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Par notion' }));
+    expect(screen.getByRole('button', { name: 'Sans limite' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+  });
+
+  it('opens on the notion sent by a lesson, timed when it is learnt by heart', async () => {
+    renderPage({ level: 'CM1', notion: 'division_tables' });
+
+    expect(await screen.findByRole('button', { name: 'Les tables de division' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(screen.getByLabelText('Secondes par question')).toHaveValue(12);
+    expect(screen.getByRole('button', { name: "C'est parti !" })).toBeEnabled();
+    expect(screen.getByRole('link', { name: 'Voir le cours' })).toHaveAttribute(
+      'href',
+      '/lessons/division_tables'
+    );
+  });
+
+  it('leaves a timeout out of the score', { timeout: 15000 }, async () => {
     renderPage();
 
     fireEvent.click(await screen.findByRole('button', { name: /Double/ }));
@@ -364,7 +392,9 @@ describe('PracticePage', () => {
     await answer(10);
     fireEvent.click(screen.getByRole('button', { name: 'Voir mon résultat' }));
 
-    expect(await screen.findByLabelText('4 bonnes réponses sur 5')).toBeInTheDocument();
+    expect(await screen.findByLabelText('4 bonnes réponses sur 4')).toBeInTheDocument();
+    expect(screen.getByText('1 calcul à revoir')).toBeInTheDocument();
+    expect(screen.getAllByLabelText('À revoir')).toHaveLength(1);
   });
 
   it('times out on the last question', { timeout: 15000 }, async () => {
@@ -385,7 +415,7 @@ describe('PracticePage', () => {
     expect(await screen.findByText('Temps écoulé !', {}, { timeout: 3500 })).toBeInTheDocument();
     await clickWhenEnabled('Voir mon résultat');
 
-    expect(screen.getByLabelText('4 bonnes réponses sur 5')).toBeInTheDocument();
+    expect(screen.getByLabelText('4 bonnes réponses sur 4')).toBeInTheDocument();
   });
 
   it('keeps the notion flow usable when times tables fail and lets the tables retry', async () => {

@@ -1,6 +1,6 @@
-import type { Level } from './grades';
-import type { PromptType } from './labels';
-import type { PracticeCatalog, PracticeNotion, PracticeTopic } from '../services/practice';
+import { isLevel, LEVELS, type Level } from './grades';
+import { isNotion, type Notion } from './notions';
+import type { PracticeCatalog, PracticeTopic } from '../services/practice';
 
 export const SERIES_LENGTHS = [5, 10, 20] as const;
 export type SeriesLength = (typeof SERIES_LENGTHS)[number];
@@ -9,14 +9,14 @@ export const DEFAULT_SERIES_LENGTH: SeriesLength = 10;
 export interface PracticeChoice {
   level: Level;
   category: string | null;
-  promptType: PromptType | null;
+  notion: Notion | null;
 }
 
 export interface PracticeOptions {
   categories: string[];
-  promptTypes: PromptType[];
+  notions: Notion[];
   category: string | null;
-  notion: PracticeNotion | null;
+  notion: Notion | null;
 }
 
 export const resolvePracticeOptions = (
@@ -25,25 +25,44 @@ export const resolvePracticeOptions = (
 ): PracticeOptions => {
   const byCategory = catalog[choice.level] ?? {};
   const categories = Object.keys(byCategory);
+  const isChosen = (notion: Notion) => notion === choice.notion;
   const category =
-    choice.category !== null && categories.includes(choice.category) ? choice.category : null;
-  const promptTypes = category === null ? [] : byCategory[category];
-  const promptType =
-    promptTypes.length === 1
-      ? promptTypes[0]
-      : (promptTypes.find((type) => type === choice.promptType) ?? null);
+    categories.find((candidate) =>
+      choice.category === null
+        ? byCategory[candidate].some(isChosen)
+        : candidate === choice.category
+    ) ?? null;
+  const notions = category === null ? [] : byCategory[category];
   return {
     categories,
-    promptTypes,
+    notions,
     category,
-    notion:
-      category === null || promptType === null
-        ? null
-        : { level: choice.level, category, promptType },
+    notion: notions.length === 1 ? notions[0] : (notions.find(isChosen) ?? null),
   };
 };
 
-export type PracticeOutcome = 'correct' | 'incorrect';
+export const teachingLevels = (catalog: PracticeCatalog, notion: Notion): Level[] =>
+  LEVELS.filter((level) =>
+    Object.values(catalog[level] ?? {}).some((notions) => notions.includes(notion))
+  );
+
+export const closestLevel = (levels: Level[], preferred: Level): Level => {
+  const distance = (level: Level) => Math.abs(LEVELS.indexOf(level) - LEVELS.indexOf(preferred));
+  return levels.reduce((best, level) => (distance(level) < distance(best) ? level : best));
+};
+
+export interface PracticePreset {
+  level: Level;
+  notion: Notion;
+}
+
+export const parsePracticePreset = (state: unknown): PracticePreset | null => {
+  if (typeof state !== 'object' || state === null) return null;
+  const { level, notion } = state as Record<string, unknown>;
+  return typeof level === 'string' && isLevel(level) && isNotion(notion) ? { level, notion } : null;
+};
+
+export type PracticeOutcome = 'correct' | 'incorrect' | 'toReview';
 
 export interface TimeLimitSetting {
   enabled: boolean;
@@ -54,12 +73,18 @@ export const HANDWRITING_COMFORTABLE_SECONDS = 5;
 
 export const TIME_LIMIT_MIN_SECONDS = 2;
 export const TIME_LIMIT_MAX_SECONDS = 99;
-export const DEFAULT_TIME_LIMIT_SECONDS = 10;
+export const DEFAULT_TIME_LIMIT_SECONDS = 12;
 
-export const DEFAULT_TIME_LIMIT_SETTING: TimeLimitSetting = {
-  enabled: false,
-  seconds: DEFAULT_TIME_LIMIT_SECONDS,
-};
+export const TYPING_GRACE_SECONDS = 5;
+
+export type PracticeMode = 'notion' | 'timesTables';
+
+export const defaultTimeLimits = (
+  isNotionRecalled: boolean
+): Record<PracticeMode, TimeLimitSetting> => ({
+  notion: { enabled: isNotionRecalled, seconds: DEFAULT_TIME_LIMIT_SECONDS },
+  timesTables: { enabled: true, seconds: DEFAULT_TIME_LIMIT_SECONDS },
+});
 
 export const resolveTimeLimitSeconds = ({ enabled, seconds }: TimeLimitSetting): number | null =>
   enabled ? seconds : null;
@@ -78,7 +103,7 @@ export const toggleTable = (tables: number[], table: number): number[] =>
   );
 
 export type PendingAnswer =
-  | { kind: 'answered'; given: number; outcome: PracticeOutcome }
+  | { kind: 'answered'; given: number; outcome: Exclude<PracticeOutcome, 'toReview'> }
   | { kind: 'timedOut' };
 
 export interface PracticeSeries {
@@ -119,7 +144,7 @@ export const timeOutQuestion = (series: PracticeSeries): PracticeSeries =>
   series.pending !== null ? series : { ...series, pending: { kind: 'timedOut' } };
 
 const pendingOutcome = (pending: PendingAnswer): PracticeOutcome =>
-  pending.kind === 'answered' ? pending.outcome : 'incorrect';
+  pending.kind === 'answered' ? pending.outcome : 'toReview';
 
 export const nextQuestion = (series: PracticeSeries): PracticeSeries =>
   series.pending === null
@@ -134,6 +159,14 @@ export const isLastQuestion = (series: PracticeSeries): boolean =>
 
 export const correctCount = (series: PracticeSeries): number =>
   series.outcomes.filter((outcome) => outcome === 'correct').length;
+
+export const toReviewCount = (series: PracticeSeries): number =>
+  series.outcomes.filter((outcome) => outcome === 'toReview').length;
+
+export const TRAINING_GOAL: SeriesLength = 10;
+
+export const isTrainingComplete = (series: PracticeSeries): boolean =>
+  correctCount(series) >= TRAINING_GOAL;
 
 export type PracticeRating = 'perfect' | 'great' | 'good' | 'keepGoing';
 
@@ -172,5 +205,3 @@ const CHEERS = ['bravo', 'super', 'awesome', 'perfect', 'strong'] as const;
 export type Cheer = (typeof CHEERS)[number];
 
 export const cheerFor = (questionIndex: number): Cheer => CHEERS[questionIndex % CHEERS.length];
-
-export type PracticeMode = 'notion' | 'timesTables';

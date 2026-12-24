@@ -1,6 +1,6 @@
 # Sound — Game sound effects
 
-Short synthesized sound effects (no music) tied to stimulating actions. Everything is generated at runtime with the Web Audio API: no audio file, no dependency, nothing for crawlers to see, so there is no SEO or bundle-size impact. Works in browsers and in the Capacitor WebView.
+Short synthesized sound effects tied to stimulating actions. The only music is the lofi loop of the lesson videos (last section). The effects are generated at runtime with the Web Audio API: no audio file, no dependency, nothing for crawlers to see, so there is no SEO or bundle-size impact. Works in browsers and in the Capacitor WebView.
 
 ## Structure
 
@@ -18,19 +18,19 @@ Short synthesized sound effects (no music) tied to stimulating actions. Everythi
 
 ## Where sounds play
 
-| Sound       | Trigger                                                                                                             |
-| ----------- | ------------------------------------------------------------------------------------------------------------------- |
-| `correct`   | `useAnswerSound` in `GameView`, once per answered question (correct)                                                |
-| `wrong`     | `useAnswerSound` in `GameView`, once per answered question (wrong)                                                  |
-| `tick`      | `CountdownBadge` (used by `QuestionCard` and practice `PracticeRun`), each of the last 3 seconds while not answered |
-| `countdown` | `LaunchCountdownOverlay`, 5→1                                                                                       |
-| `go`        | `LaunchCountdownOverlay`, 0                                                                                         |
-| `tap`       | `KeypadInput` digit / backspace                                                                                     |
-| `xp`        | `EndGameXpProgress` bar animation: 3 to 16 rising blops (`xpBlopCount`), scaled by XP gained vs one grade           |
-| `gradeUp`   | `EndGameXpProgress` at the grade-up reveal (~850 ms), after the `xp` fill blops                                     |
-| `unlock`    | `TitleUnlockToast` appears                                                                                          |
-| `victory`   | `PodiumView` when the current player is in the top 3                                                                |
-| `finish`    | `PodiumView` otherwise                                                                                              |
+| Sound       | Trigger                                                                                                   |
+| ----------- | --------------------------------------------------------------------------------------------------------- |
+| `correct`   | `useAnswerSound` in `GameView`, once per answered question (correct)                                      |
+| `wrong`     | `useAnswerSound` in `GameView`, once per answered question (wrong)                                        |
+| `tick`      | `CountdownBadge` (game, practice and lesson exercise), each of the last 3 seconds while not answered      |
+| `countdown` | `LaunchCountdownOverlay`, 5→1                                                                             |
+| `go`        | `LaunchCountdownOverlay`, 0                                                                               |
+| `tap`       | `KeypadInput` digit / backspace                                                                           |
+| `xp`        | `EndGameXpProgress` bar animation: 3 to 16 rising blops (`xpBlopCount`), scaled by XP gained vs one grade |
+| `gradeUp`   | `EndGameXpProgress` at the grade-up reveal (~850 ms), after the `xp` fill blops                           |
+| `unlock`    | `TitleUnlockToast` appears; a lesson medal is revealed (`LessonTraining`)                                 |
+| `victory`   | `PodiumView` when the current player is in the top 3                                                      |
+| `finish`    | `PodiumView` otherwise                                                                                    |
 
 ## iOS (Safari and home-screen app)
 
@@ -49,3 +49,7 @@ iOS is far stricter than desktop browsers. The player handles these cases:
 3. `src/lib/sounds.spec.ts` checks every sound is well-formed and under 2 s.
 
 The settings toggle lives in `SettingsPage` (`SoundCard`), available to guests too, next to the `SoundToggle` speaker button. Both go through `useSoundToggle`.
+
+## Lesson music
+
+`src/lessons/lofi.mp3` (40 s loop, mono 64 kb/s, 313 KB) is played by `src/lessons/useLessonMusic.ts` with a plain `<audio>` element, only while a lesson video runs. It follows the video's play and pause buttons and the sound toggle, and stops when the page is hidden or left. The file is a separate asset, downloaded at the first press on play. Its low volume and its fades are baked into the file, because iOS ignores `audio.volume`.

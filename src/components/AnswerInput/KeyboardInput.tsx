@@ -4,7 +4,7 @@ import { Button } from '../Button';
 import { Input } from '../Input';
 import type { AnswerInputProps } from './port';
 
-export const KeyboardInput: React.FC<AnswerInputProps> = ({ onSubmit, disabled }) => {
+export const KeyboardInput: React.FC<AnswerInputProps> = ({ onSubmit, disabled, onStart }) => {
   const { t } = useTranslation();
   const [answer, setAnswer] = React.useState('');
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -29,7 +29,10 @@ export const KeyboardInput: React.FC<AnswerInputProps> = ({ onSubmit, disabled }
         type="number"
         placeholder="?"
         value={answer}
-        onChange={(e) => setAnswer(e.target.value)}
+        onChange={(e) => {
+          onStart?.();
+          setAnswer(e.target.value);
+        }}
         disabled={disabled}
         autoFocus
         className="text-4xl font-bold py-6"

@@ -240,6 +240,7 @@ describe('HomePage - practice entry', () => {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/practice" element={<div>Practice page</div>} />
+          <Route path="/lessons" element={<div>Lessons page</div>} />
         </Routes>
       </MemoryRouter>
     );
@@ -248,11 +249,18 @@ describe('HomePage - practice entry', () => {
   it('is hidden from a non-subscriber', () => {
     renderAs(false);
     expect(screen.queryByText("S'entraîner")).not.toBeInTheDocument();
+    expect(screen.queryByText('Cours')).not.toBeInTheDocument();
   });
 
   it('leads a subscriber to the practice page', () => {
     renderAs(true);
     fireEvent.click(screen.getByText("S'entraîner"));
     expect(screen.getByText('Practice page')).toBeInTheDocument();
+  });
+
+  it('leads a subscriber to the lessons', () => {
+    renderAs(true);
+    fireEvent.click(screen.getByText('Cours'));
+    expect(screen.getByText('Lessons page')).toBeInTheDocument();
   });
 });

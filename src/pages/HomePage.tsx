@@ -31,6 +31,7 @@ const InstallAppLink: React.FC = () => {
 
 const MENU_ICON_PATHS = {
   practice: 'M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11',
+  lessons: 'M12 6v14M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2',
   join: 'M4 9h16M4 15h16M10 3 8 21M16 3l-2 18',
   create: 'M12 5v14M5 12h14',
   chevron: 'm9 6 6 6-6 6',
@@ -55,7 +56,7 @@ const MenuIcon: React.FC<{ name: keyof typeof MENU_ICON_PATHS; className?: strin
 );
 
 interface MenuRowProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  icon: 'practice' | 'join' | 'create';
+  icon: 'practice' | 'lessons' | 'join' | 'create';
   label: string;
   details: React.ReactNode;
   iconClassName?: string;
@@ -212,6 +213,15 @@ export const HomePage: React.FC = () => {
                   {t('home.rankedDetails')}
                 </p>
               </div>
+              {canCreateLobby && (
+                <MenuRow
+                  icon="lessons"
+                  iconClassName="bg-amber-50 text-amber-600"
+                  label={t('home.lessons')}
+                  details={t('home.lessonsDetails')}
+                  onClick={() => navigate('/lessons')}
+                />
+              )}
               {canCreateLobby && (
                 <MenuRow
                   icon="practice"

@@ -6,7 +6,6 @@ import {
   resolveApiErrorMessage,
   resolveAuthErrorMessage,
   resolveIconLabel,
-  resolvePracticeRunLabel,
   resolvePracticeTopicLabel,
   resolveQuestionCategoryLabel,
   resolveQuestLabel,
@@ -99,14 +98,14 @@ describe('resolvePracticeTopicLabel', () => {
     expect(label([6, 7, 8])).toBe('Tables de 6, 7 et 8');
   });
 
-  it('labels a notion by its prompt type', () => {
+  it('labels a notion by its name', () => {
     expect(
       resolvePracticeTopicLabel(
-        { kind: 'notion', level: 'CM1', category: 'division', promptType: 'division_table' },
+        { kind: 'notion', level: 'CM1', notion: 'division_tables' },
         i18n.t,
         'fr'
       )
-    ).toBe('Tables de division');
+    ).toBe('Les tables de division');
   });
 
   it.each([
@@ -121,19 +120,6 @@ describe('resolvePracticeTopicLabel', () => {
     expect(resolvePracticeTopicLabel({ kind: 'timesTables', tables: [6] }, t, locale)).toBe(one);
     expect(resolvePracticeTopicLabel({ kind: 'timesTables', tables: [6, 7] }, t, locale)).toBe(
       several
-    );
-  });
-
-  it('adds the category to the notion label of a running series', () => {
-    expect(
-      resolvePracticeRunLabel(
-        { kind: 'notion', level: 'CM1', category: 'division', promptType: 'division_table' },
-        i18n.t,
-        'fr'
-      )
-    ).toBe('Division · Tables de division');
-    expect(resolvePracticeRunLabel({ kind: 'timesTables', tables: [6] }, i18n.t, 'fr')).toBe(
-      'Table de 6'
     );
   });
 });

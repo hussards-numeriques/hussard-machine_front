@@ -9,12 +9,7 @@ import {
   type PracticeTopic,
 } from '../services/practice';
 import type { PlayerIcon } from '../services/icons';
-import {
-  currentQuestionIndex,
-  isLastQuestion,
-  isSeriesFinished,
-  type PracticeSeries,
-} from '../lib/practice';
+import { currentQuestionIndex, type PracticeSeries } from '../lib/practice';
 import { SUBSCRIPTION_STATUS_QUERY_KEY } from './useSubscription';
 
 export const PRACTICE_CATALOG_QUERY_KEY = ['practice-catalog'];
@@ -94,21 +89,16 @@ const usePracticeQuestionAt = (
 
 export const usePracticeQuestion = (
   series: PracticeSeries,
+  hasNext: boolean,
   onIconUnlocked: (icon: PlayerIcon) => void
 ) => {
   const index = currentQuestionIndex(series);
-  const current = usePracticeQuestionAt(
-    series.topic,
-    series.runId,
-    index,
-    !isSeriesFinished(series),
-    onIconUnlocked
-  );
+  const current = usePracticeQuestionAt(series.topic, series.runId, index, true, onIconUnlocked);
   usePracticeQuestionAt(
     series.topic,
     series.runId,
     index + 1,
-    current.isSuccess && !isLastQuestion(series),
+    current.isSuccess && hasNext,
     onIconUnlocked
   );
   return current;

@@ -11,14 +11,14 @@ import {
 } from '../../lib/practice';
 
 interface QuestionState {
-  data: { prompt: string; answer: number } | undefined;
+  data: { notion: string; prompt: string; answer: number } | undefined;
   isError: boolean;
   error: Error | null;
   refetch: () => Promise<void>;
 }
 
 const questionState: QuestionState = {
-  data: { prompt: '6 x 3', answer: 18 },
+  data: { notion: 'multiplication_tables', prompt: '6 x 3', answer: 18 },
   isError: false,
   error: null,
   refetch: vi.fn(),
@@ -41,7 +41,7 @@ const buildSeries = (
   answered = 0
 ): PracticeSeries => ({
   ...startSeries(
-    { kind: 'notion', level: 'CE2', category: 'addition', promptType: 'addition' },
+    { kind: 'notion', level: 'CE2', notion: 'addition_within_20' },
     5 as SeriesLength,
     1,
     timeLimitSeconds
@@ -76,7 +76,7 @@ describe('PracticeRun time limit', () => {
     vi.useFakeTimers();
     onTimeOut.mockClear();
     onNext.mockClear();
-    questionState.data = { prompt: '6 x 3', answer: 18 };
+    questionState.data = { notion: 'multiplication_tables', prompt: '6 x 3', answer: 18 };
     questionState.isError = false;
     questionState.error = null;
   });
@@ -100,6 +100,19 @@ describe('PracticeRun time limit', () => {
     expect(onTimeOut).toHaveBeenCalledTimes(1);
   });
 
+  it('grants 5 more seconds once per question when the child starts typing', () => {
+    renderRun(buildSeries(2));
+    const field = screen.getByPlaceholderText('?');
+    advance(1500);
+    fireEvent.change(field, { target: { value: '1' } });
+    advance(1500);
+    fireEvent.change(field, { target: { value: '12' } });
+    advance(3750);
+    expect(onTimeOut).not.toHaveBeenCalled();
+    advance(500);
+    expect(onTimeOut).toHaveBeenCalledTimes(1);
+  });
+
   it('does not run the clock while the question loads', () => {
     questionState.data = undefined;
     const series = buildSeries(2);
@@ -107,7 +120,7 @@ describe('PracticeRun time limit', () => {
     advance(5000);
     expect(onTimeOut).not.toHaveBeenCalled();
 
-    questionState.data = { prompt: '6 x 3', answer: 18 };
+    questionState.data = { notion: 'multiplication_tables', prompt: '6 x 3', answer: 18 };
     rerender(runElement(series));
     advance(1900);
     expect(onTimeOut).not.toHaveBeenCalled();

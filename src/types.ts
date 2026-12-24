@@ -43,28 +43,14 @@ export interface AffineExpression {
 export type EuclideanDivisionPart = 'quotient' | 'remainder';
 
 export type QuestionPrompt =
-  | { type: 'addition'; left: number; right: number }
-  | { type: 'subtraction'; left: number; right: number }
-  | { type: 'multiplication_table'; table: number; factor: number }
-  | { type: 'multiplication'; left: number; right: number }
-  | { type: 'difference_of_squares'; center: number; offset: number }
-  | { type: 'division_table'; dividend: number; divisor: number }
-  | { type: 'division'; dividend: number; divisor: number }
-  | { type: 'complement'; value: number; target: number }
+  | { type: 'operation'; operator: ArithmeticOperator; left: number; right: number }
+  | { type: 'expression'; expression: ExpressionNode }
+  | { type: 'missing_operand'; operator: ArithmeticOperator; left: number; result: number }
   | { type: 'double'; value: number }
   | { type: 'half'; value: number }
-  | { type: 'multiplication_by_power_of_10'; factor: number; exponent: number }
-  | { type: 'operation_priority'; expression: ExpressionNode }
-  | { type: 'relative_addition'; left: number; right: number }
-  | { type: 'relative_subtraction'; left: number; right: number }
-  | { type: 'relative_multiplication'; left: number; right: number }
-  | { type: 'relative_division'; dividend: number; divisor: number }
-  | { type: 'relative_operation_priority'; expression: ExpressionNode }
-  | { type: 'missing_factor'; factor: number; product: number }
   | { type: 'euclidean_division'; dividend: number; divisor: number; asked: EuclideanDivisionPart }
   | { type: 'fraction_of_quantity'; numerator: number; denominator: number; quantity: number }
   | { type: 'percentage_of_quantity'; rate: number; quantity: number }
-  | { type: 'square'; base: number }
   | { type: 'power'; base: number; exponent: number }
   | { type: 'square_root'; radicand: number }
   | { type: 'gcd'; left: number; right: number }
@@ -76,6 +62,7 @@ export interface Question {
   id: string;
   prompt: QuestionPrompt;
   answer: number;
+  notion: string;
   category: string;
   time_limit_seconds: number;
 }

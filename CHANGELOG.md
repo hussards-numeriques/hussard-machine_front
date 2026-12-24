@@ -1,5 +1,19 @@
 # Calc Rush Front
 
+## [0.42.0] - 2026-12-24
+
+### Added
+
+- Lessons (`/lessons`, Calc Rush+ only): one page per notion, listed by level and category. Notions learnt by heart lead to a timed drill, lessons not written yet show a "coming soon" page with a link to practice. Entry on the home page, link from the practice setup, new perk on the subscription page. Translated in all six languages.
+- First method lesson, « Ajouter 9, 19, 99… »: a written explanation, an animated video with captions and lofi music, then an exercise. The goal is 10 correct answers, each within the real game's time limit. Mistakes and timeouts are unlimited and cost nothing; each correction details the trick with the numbers of the question.
+- « Astuce maîtrisée » medal, earned per notion and level when the exercise is completed. Shown on the lesson page, in the level choice and in the lesson list, with a count per level.
+
+### Changed
+
+- Questions now carry the notion they teach, separate from the way they are drawn (14 display forms). Practice lists 50 notions with child-friendly names. Requires the matching back version.
+- Practice: times tables now start with a 12-second limit per question. Once the child begins to answer, 5 more seconds are granted, once per question.
+- Practice: a question that runs out of time is set aside « à revoir » instead of counting as a mistake in the score.
+
 ## [0.41.0] - 2026-11-30
 
 ### Changed

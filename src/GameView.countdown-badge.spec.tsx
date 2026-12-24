@@ -36,8 +36,9 @@ const buildGame = (answered: boolean): Game => ({
   questions: [
     {
       id: 'q1',
-      prompt: { type: 'multiplication', left: 7, right: 8 },
+      prompt: { type: 'operation', operator: 'multiply', left: 7, right: 8 },
       answer: 56,
+      notion: 'multiplication_tables',
       category: 'multiplication',
       time_limit_seconds: 10,
     },

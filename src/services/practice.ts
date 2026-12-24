@@ -1,44 +1,40 @@
 import { z } from 'zod';
 import type { QuestionPrompt } from '../types';
 import { isLevel, type Level } from '../lib/grades';
-import { isPromptType, type PromptType } from '../lib/labels';
+import { isNotion, type Notion } from '../lib/notions';
 import { getApiUrl } from './apiConfig';
 import { questionPromptSchema } from './gameSchemas';
 import type { PlayerIcon } from './icons';
 import { apiErrorFrom, type AuthorizedFetch } from './http';
 
-export type PracticeCatalog = Partial<Record<Level, Record<string, PromptType[]>>>;
-
-export interface PracticeNotion {
-  level: Level;
-  category: string;
-  promptType: PromptType;
-}
+export type PracticeCatalog = Partial<Record<Level, Record<string, Notion[]>>>;
 
 export type PracticeTopic =
-  | ({ kind: 'notion' } & PracticeNotion)
+  | { kind: 'notion'; level: Level; notion: Notion }
   | { kind: 'timesTables'; tables: number[] };
 
 export interface PracticeQuestion {
+  notion: string;
   prompt: QuestionPrompt;
   answer: number;
+  timeLimitSeconds?: number;
   unlockedIcon?: PlayerIcon;
 }
 
 type RawCatalog = Record<string, Record<string, string[]>>;
 
-const knownPromptTypes = (categories: Record<string, string[]>): Record<string, PromptType[]> =>
+const knownNotions = (categories: Record<string, string[]>): Record<string, Notion[]> =>
   Object.fromEntries(
     Object.entries(categories)
-      .map(([category, types]) => [category, types.filter(isPromptType)] as const)
-      .filter(([, types]) => types.length > 0)
+      .map(([category, notions]) => [category, notions.filter(isNotion)] as const)
+      .filter(([, notions]) => notions.length > 0)
   );
 
 export const toPracticeCatalog = (raw: RawCatalog): PracticeCatalog =>
   Object.fromEntries(
     Object.entries(raw)
       .filter(([level]) => isLevel(level))
-      .map(([level, categories]) => [level, knownPromptTypes(categories)])
+      .map(([level, categories]) => [level, knownNotions(categories)])
   );
 
 const practiceCatalogSchema = z
@@ -53,14 +49,18 @@ const unlockedIconSchema = z.object({
 
 const practiceQuestionSchema = z
   .object({
+    notion: z.string(),
     prompt: questionPromptSchema,
     answer: z.number().int(),
+    time_limit_seconds: z.number().optional(),
     unlocked_icon: unlockedIconSchema.nullish(),
   })
   .transform(
-    ({ prompt, answer, unlocked_icon }): PracticeQuestion => ({
+    ({ notion, prompt, answer, time_limit_seconds, unlocked_icon }): PracticeQuestion => ({
+      notion,
       prompt,
       answer,
+      timeLimitSeconds: time_limit_seconds,
       unlockedIcon: unlocked_icon ?? undefined,
     })
   );
@@ -90,10 +90,7 @@ export const fetchPracticeTimesTables = async (
 };
 
 const questionPath = (topic: PracticeTopic): string => {
-  if (topic.kind === 'notion') {
-    const path = [topic.level, topic.category, topic.promptType].map(encodeURIComponent).join('/');
-    return `/practice/${path}`;
-  }
+  if (topic.kind === 'notion') return `/practice/notions/${topic.level}/${topic.notion}`;
   const query = new URLSearchParams(topic.tables.map((table) => ['tables', String(table)]));
   return `/practice/times-tables/question?${query.toString()}`;
 };

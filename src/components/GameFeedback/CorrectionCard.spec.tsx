@@ -10,8 +10,9 @@ const game = (answers: Game['answers']): Game => ({
   questions: [
     {
       id: 'q1',
-      prompt: { type: 'multiplication', left: 7, right: 8 },
+      prompt: { type: 'operation', operator: 'multiply', left: 7, right: 8 },
       answer: 56,
+      notion: 'multiplication_decomposition',
       category: 'multiplication',
       time_limit_seconds: 10,
     },
@@ -92,8 +93,9 @@ describe('CorrectionCard', () => {
         ...g.questions,
         {
           id: 'q2',
-          prompt: { type: 'multiplication', left: 6, right: 7 },
+          prompt: { type: 'operation', operator: 'multiply', left: 6, right: 7 },
           answer: 42,
+          notion: 'multiplication_decomposition',
           category: 'multiplication',
           time_limit_seconds: 10,
         },

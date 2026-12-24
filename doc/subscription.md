@@ -38,7 +38,8 @@ générique, pour permettre un futur affichage différencié par code statut),
 (activé seulement si authentifié, `staleTime` 5 min pour ne pas refetch à chaque navigation), `useStartCheckout()` (redirige
 `window.location.assign` vers `checkout_url` en `onSuccess`). Pas de
 Context/Provider dédié — le statut est lu par `SubscriptionPage`,
-`SubscriptionSuccessPage`, `Header` (via `SubscriptionStatus` + lien « Entraînement »), `HomePage`, `QuestsPage` et `PracticePage`, `useQuery`
+`SubscriptionSuccessPage`, `Header` (via `SubscriptionStatus` + lien « Entraînement »), `HomePage`, `QuestsPage` et `components/subscription/SubscriberOnly.tsx`
+(garde commune de l'entraînement et des cours : redirige vers `/subscription`), `useQuery`
 dédoublonne déjà sur la clé `['subscription-status']`.
 
 ## Pages
@@ -47,7 +48,7 @@ dédoublonne déjà sur la clé `['subscription-status']`.
   et une accroche orientée bénéfice joueur (jamais « aidez le dev »), le tout dans
   un bandeau dégradé `from-primary to-violet-500` (couleur signature de Calc Rush+,
   comme la carte du menu joueur) qui liste les avantages en blanc, lisibles sans clic
-  (`PERKS` : mode entraînement (voir `doc/practice.md`), parties privées, quêtes et titres, couronne — n'y lister que des
+  (`PERKS` : cours (voir `doc/lessons.md`), mode entraînement (voir `doc/practice.md`), parties privées, quêtes et titres, couronne — n'y lister que des
   avantages réellement livrés), puis une carte unique (`components/subscription/SubscriptionCard.tsx`) avec un
   sélecteur des 3 formules (par défaut sur 3 mois, simple accent visuel — jamais
   d'étiquette "populaire"/"recommandé"), le prix/mois et le % d'économie de

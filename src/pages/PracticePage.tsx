@@ -1,34 +1,28 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useQueryClient } from '@tanstack/react-query';
-import { useAuth } from '../contexts/useAuth';
-import { useSubscriptionStatus } from '../hooks/useSubscription';
 import { usePlayerProfile } from '../hooks/usePlayerProfile';
-import {
-  isSubscriptionRequiredError,
-  usePracticeCatalog,
-  usePracticeTimesTables,
-} from '../hooks/usePractice';
+import { isSubscriptionRequiredError, usePracticeTimesTables } from '../hooks/usePractice';
 import { useResolvedAnswerInputMode } from '../hooks/useAnswerInputMode';
 import { digitRecognitionPort } from '../services/digit-recognition';
-import { LoadingScreen } from '../components/LoadingScreen';
 import type { PlayerIcon } from '../services/icons';
-import { MY_ICONS_QUERY_KEY } from '../hooks/useIcons';
-import type { PracticeTopic } from '../services/practice';
-import { Button } from '../components/Button';
+import { useUnlockedIcons } from '../hooks/useUnlockedIcons';
+import type { PracticeCatalog, PracticeTopic } from '../services/practice';
+import { PracticeCatalogGate } from '../components/practice/PracticeCatalogGate';
 import { PracticeSetup } from '../components/practice/PracticeSetup';
 import type { TimesTablesState } from '../components/practice/PracticeTablesPicker';
 import { IconUnlockToast } from '../components/icons/IconUnlockToast';
 import { PracticeRun } from '../components/practice/PracticeRun';
 import { PracticeResult } from '../components/practice/PracticeResult';
+import { LESSONS } from '../lessons/registry';
 import { isLevel, type Level } from '../lib/grades';
 import {
   DEFAULT_SERIES_LENGTH,
-  DEFAULT_TIME_LIMIT_SETTING,
   answerQuestion,
+  defaultTimeLimits,
   isSeriesFinished,
   nextQuestion,
+  parsePracticePreset,
   resolveTimeLimitSeconds,
   startSeries,
   timeOutQuestion,
@@ -36,23 +30,9 @@ import {
   type PracticeMode,
   type PracticeSeries,
   type SeriesLength,
-  type TimeLimitSetting,
 } from '../lib/practice';
 
 type DraftChoice = Omit<PracticeChoice, 'level'> & { level: Level | null };
-
-const PracticeCatalogError: React.FC<{ onRetry: () => void }> = ({ onRetry }) => {
-  const { t } = useTranslation();
-  return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border-2 border-slate-100 p-8 text-center space-y-4">
-        <h1 className="text-3xl font-black text-primary-dark">{t('practice.title')}</h1>
-        <p className="text-slate-600">{t('practice.catalogFailed')}</p>
-        <Button onClick={onRetry}>{t('practice.retry')}</Button>
-      </div>
-    </div>
-  );
-};
 
 const resolveTimesTablesState = ({
   data,
@@ -64,23 +44,28 @@ const resolveTimesTablesState = ({
   return { status: 'loading' };
 };
 
-const PracticeFlow: React.FC<{ onIconUnlocked: (icon: PlayerIcon) => void }> = ({
-  onIconUnlocked,
-}) => {
-  const { isAuthenticated, isLoading: authLoading } = useAuth();
-  const status = useSubscriptionStatus();
-  const catalog = usePracticeCatalog();
+interface PracticeFlowProps {
+  catalog: PracticeCatalog;
+  onIconUnlocked: (icon: PlayerIcon) => void;
+}
+
+const PracticeFlow: React.FC<PracticeFlowProps> = ({ catalog, onIconUnlocked }) => {
+  const preset = parsePracticePreset(useLocation().state);
   const timesTables = usePracticeTimesTables();
   const profileLevel = usePlayerProfile().data?.level;
   const inputMode = useResolvedAnswerInputMode();
   const [draft, setDraft] = useState<DraftChoice>({
-    level: null,
+    level: preset?.level ?? null,
     category: null,
-    promptType: null,
+    notion: preset?.notion ?? null,
   });
-  const [mode, setMode] = useState<PracticeMode>('notion');
+  const [mode, setMode] = useState<PracticeMode>(
+    preset?.notion === 'multiplication_tables' ? 'timesTables' : 'notion'
+  );
   const [selectedTables, setSelectedTables] = useState<number[]>([]);
-  const [timeLimit, setTimeLimit] = useState<TimeLimitSetting>(DEFAULT_TIME_LIMIT_SETTING);
+  const [timeLimits, setTimeLimits] = useState(() =>
+    defaultTimeLimits(preset !== null && LESSONS[preset.notion].kind === 'recall')
+  );
   const [length, setLength] = useState<SeriesLength>(DEFAULT_SERIES_LENGTH);
   const [series, setSeries] = useState<PracticeSeries | null>(null);
 
@@ -102,7 +87,7 @@ const PracticeFlow: React.FC<{ onIconUnlocked: (icon: PlayerIcon) => void }> = (
     []
   );
   const handleStart = (topic: PracticeTopic) =>
-    setSeries(startSeries(topic, length, Date.now(), resolveTimeLimitSeconds(timeLimit)));
+    setSeries(startSeries(topic, length, Date.now(), resolveTimeLimitSeconds(timeLimits[mode])));
   const handleReplay = () =>
     setSeries(
       (current) =>
@@ -110,14 +95,7 @@ const PracticeFlow: React.FC<{ onIconUnlocked: (icon: PlayerIcon) => void }> = (
     );
   const handleBackToSetup = () => setSeries(null);
 
-  if (authLoading || status.isLoading) return <LoadingScreen />;
-
-  if (
-    !isAuthenticated ||
-    status.data?.active !== true ||
-    isSubscriptionRequiredError(catalog.error) ||
-    isSubscriptionRequiredError(timesTables.error)
-  ) {
+  if (isSubscriptionRequiredError(timesTables.error)) {
     return <Navigate to="/subscription" replace />;
   }
 
@@ -136,9 +114,6 @@ const PracticeFlow: React.FC<{ onIconUnlocked: (icon: PlayerIcon) => void }> = (
     );
   }
 
-  if (catalog.isError) return <PracticeCatalogError onRetry={() => void catalog.refetch()} />;
-  if (!catalog.data) return <LoadingScreen />;
-
   const choice: PracticeChoice = {
     ...draft,
     level:
@@ -147,40 +122,32 @@ const PracticeFlow: React.FC<{ onIconUnlocked: (icon: PlayerIcon) => void }> = (
 
   return (
     <PracticeSetup
-      catalog={catalog.data}
+      catalog={catalog}
       timesTables={resolveTimesTablesState(timesTables)}
       mode={mode}
       choice={choice}
       selectedTables={selectedTables}
       length={length}
-      timeLimit={timeLimit}
+      timeLimit={timeLimits[mode]}
       onModeChange={setMode}
       onChoiceChange={setDraft}
       onTablesChange={setSelectedTables}
       onLengthChange={setLength}
-      onTimeLimitChange={setTimeLimit}
+      onTimeLimitChange={(setting) => setTimeLimits((current) => ({ ...current, [mode]: setting }))}
       onStart={handleStart}
     />
   );
 };
 
 export const PracticePage: React.FC = () => {
-  const queryClient = useQueryClient();
-  const [unlockedIcons, setUnlockedIcons] = useState<PlayerIcon[]>([]);
-
-  const handleIconUnlocked = useCallback(
-    (icon: PlayerIcon) => {
-      setUnlockedIcons((current) =>
-        current.some(({ id }) => id === icon.id) ? current : [...current, icon]
-      );
-      void queryClient.invalidateQueries({ queryKey: MY_ICONS_QUERY_KEY });
-    },
-    [queryClient]
-  );
+  const { t } = useTranslation();
+  const { unlockedIcons, handleIconUnlocked } = useUnlockedIcons();
 
   return (
     <>
-      <PracticeFlow onIconUnlocked={handleIconUnlocked} />
+      <PracticeCatalogGate title={t('practice.title')} errorMessage={t('practice.catalogFailed')}>
+        {(catalog) => <PracticeFlow catalog={catalog} onIconUnlocked={handleIconUnlocked} />}
+      </PracticeCatalogGate>
       <IconUnlockToast icons={unlockedIcons} />
     </>
   );

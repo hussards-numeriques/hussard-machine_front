@@ -1,8 +1,10 @@
 import React, { type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../Button';
 import { Mascot } from '../Mascot';
-import { LEVELS } from '../../lib/grades';
+import { LEVELS, type Level } from '../../lib/grades';
+import type { Notion } from '../../lib/notions';
 import {
   SERIES_LENGTHS,
   resolvePracticeOptions,
@@ -11,7 +13,7 @@ import {
   type SeriesLength,
   type TimeLimitSetting,
 } from '../../lib/practice';
-import type { PracticeCatalog, PracticeNotion, PracticeTopic } from '../../services/practice';
+import type { PracticeCatalog, PracticeTopic } from '../../services/practice';
 import { CategoryPicker, LevelSelect, NotionPicker } from './PracticeNotionControls';
 import { ChoiceButton, Step } from './PracticeSetupControls';
 import { PracticeTablesPicker, type TimesTablesState } from './PracticeTablesPicker';
@@ -41,11 +43,12 @@ interface PracticeSetupProps {
 
 const resolveTopic = (
   mode: PracticeMode,
-  notion: PracticeNotion | null,
+  level: Level,
+  notion: Notion | null,
   tables: number[],
   tablesAvailable: boolean
 ): PracticeTopic | null => {
-  if (mode === 'notion') return notion && { kind: 'notion', ...notion };
+  if (mode === 'notion') return notion && { kind: 'notion', level, notion };
   return tablesAvailable && tables.length > 0 ? { kind: 'timesTables', tables } : null;
 };
 
@@ -110,7 +113,13 @@ export const PracticeSetup: React.FC<PracticeSetupProps> = ({
   const { t } = useTranslation();
   const options = resolvePracticeOptions(catalog, choice);
   const levels = LEVELS.filter((level) => catalog[level] !== undefined);
-  const topic = resolveTopic(mode, options.notion, selectedTables, timesTables.status === 'ready');
+  const topic = resolveTopic(
+    mode,
+    choice.level,
+    options.notion,
+    selectedTables,
+    timesTables.status === 'ready'
+  );
 
   const notionSteps: SetupStep[] = [
     {
@@ -131,20 +140,20 @@ export const PracticeSetup: React.FC<PracticeSetupProps> = ({
         <CategoryPicker
           categories={options.categories}
           selected={options.category}
-          onChange={(category) => onChoiceChange({ ...choice, category, promptType: null })}
+          onChange={(category) => onChoiceChange({ ...choice, category, notion: null })}
         />
       ),
     },
   ];
-  if (options.promptTypes.length > 1) {
+  if (options.notions.length > 1) {
     notionSteps.push({
       key: 'notion',
       title: t('practice.notion'),
       content: (
         <NotionPicker
-          promptTypes={options.promptTypes}
-          selected={options.notion?.promptType ?? null}
-          onChange={(promptType) => onChoiceChange({ ...choice, promptType })}
+          notions={options.notions}
+          selected={options.notion}
+          onChange={(notion) => onChoiceChange({ ...choice, category: options.category, notion })}
         />
       ),
     });
@@ -197,6 +206,16 @@ export const PracticeSetup: React.FC<PracticeSetupProps> = ({
             {step.content}
           </Step>
         ))}
+
+        {topic?.kind === 'notion' && (
+          <Link
+            to={`/lessons/${topic.notion}`}
+            state={{ level: topic.level }}
+            className="block text-center text-sm font-bold text-primary hover:underline"
+          >
+            {t('practice.seeLesson')}
+          </Link>
+        )}
 
         <Button
           size="lg"

@@ -76,15 +76,17 @@ describe('PodiumView - Display final scores when game is finished', () => {
       questions: [
         {
           id: 'q1',
-          prompt: { type: 'addition', left: 2, right: 2 },
+          prompt: { type: 'operation', operator: 'add', left: 2, right: 2 },
           answer: 4,
+          notion: 'addition_within_10',
           category: 'addition',
           time_limit_seconds: 10,
         },
         {
           id: 'q2',
-          prompt: { type: 'addition', left: 3, right: 3 },
+          prompt: { type: 'operation', operator: 'add', left: 3, right: 3 },
           answer: 6,
+          notion: 'addition_within_10',
           category: 'addition',
           time_limit_seconds: 10,
         },

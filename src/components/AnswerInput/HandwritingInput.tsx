@@ -14,7 +14,7 @@ const fillWhite = (canvas: HTMLCanvasElement) => {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 };
 
-export const HandwritingInput: React.FC<AnswerInputProps> = ({ onSubmit, disabled }) => {
+export const HandwritingInput: React.FC<AnswerInputProps> = ({ onSubmit, disabled, onStart }) => {
   const { t } = useTranslation();
   const { isAuthenticated } = useAuth();
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
@@ -62,6 +62,7 @@ export const HandwritingInput: React.FC<AnswerInputProps> = ({ onSubmit, disable
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (disabled) return;
+    onStart?.();
     cancelPendingRecognition();
     drawing.current = true;
     setError(null);

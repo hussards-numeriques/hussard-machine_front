@@ -40,7 +40,7 @@ export const CorrectionCard: React.FC<CorrectionCardProps> = ({
         {titleFor(feedback.status, t)}
       </div>
 
-      <QuestionPrompt prompt={question.prompt} className="text-3xl" />
+      <QuestionPrompt notion={question.notion} prompt={question.prompt} className="text-3xl" />
 
       {!isCorrect && (
         <div className="flex items-center justify-center gap-3 text-4xl font-black">

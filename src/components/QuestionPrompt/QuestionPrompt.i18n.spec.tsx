@@ -7,7 +7,7 @@ describe('QuestionPrompt i18n', () => {
   it('renders the double prompt in English', async () => {
     await i18n.changeLanguage('en');
 
-    render(<QuestionPrompt prompt={{ type: 'double', value: 7 }} />);
+    render(<QuestionPrompt notion="doubles" prompt={{ type: 'double', value: 7 }} />);
 
     expect(screen.getByTestId('question-prompt')).toHaveTextContent('Double of7');
   });

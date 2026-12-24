@@ -6,13 +6,25 @@ import { Button } from '../Button';
 import { Mascot } from '../Mascot';
 import { cn } from '../../lib/utils';
 import { resolvePracticeTopicLabel } from '../../lib/labels';
-import { correctCount, ratePractice, type PracticeSeries } from '../../lib/practice';
+import {
+  correctCount,
+  ratePractice,
+  toReviewCount,
+  type PracticeOutcome,
+  type PracticeSeries,
+} from '../../lib/practice';
 
 interface PracticeResultProps {
   series: PracticeSeries;
   onReplay: () => void;
   onBackToSetup: () => void;
 }
+
+const STAR_CLASSES: Record<PracticeOutcome, string> = {
+  correct: 'text-secondary drop-shadow-sm',
+  incorrect: 'text-slate-200',
+  toReview: 'text-primary-light',
+};
 
 const OutcomeStars: React.FC<{ series: PracticeSeries }> = ({ series }) => {
   const { t } = useTranslation();
@@ -21,11 +33,13 @@ const OutcomeStars: React.FC<{ series: PracticeSeries }> = ({ series }) => {
       {series.outcomes.map((outcome, index) => (
         <li
           key={index}
-          aria-label={t(`answerDots.${outcome}`)}
+          aria-label={
+            outcome === 'toReview' ? t('practice.toReviewStar') : t(`answerDots.${outcome}`)
+          }
           style={{ animationDelay: `${index * 60}ms` }}
           className={cn(
             'text-2xl leading-none motion-safe:animate-pop-in [animation-fill-mode:both]',
-            outcome === 'correct' ? 'text-secondary drop-shadow-sm' : 'text-slate-200'
+            STAR_CLASSES[outcome]
           )}
         >
           ★
@@ -42,6 +56,8 @@ export const PracticeResult: React.FC<PracticeResultProps> = ({
 }) => {
   const { t, i18n } = useTranslation();
   const correct = correctCount(series);
+  const toReview = toReviewCount(series);
+  const answered = series.length - toReview;
   const rating = ratePractice(correct, series.length);
   const isTables = series.topic.kind === 'timesTables';
   const isGreat = rating === 'perfect' || rating === 'great';
@@ -72,16 +88,21 @@ export const PracticeResult: React.FC<PracticeResultProps> = ({
             {resolvePracticeTopicLabel(series.topic, t, i18n.language)}
           </p>
         </div>
-        <p
-          aria-label={t('practice.score', { correct, total: series.length })}
-          className="text-7xl font-black tabular-nums animate-pop-in"
-        >
-          <span className="bg-gradient-to-r from-primary to-violet-500 bg-clip-text text-transparent">
-            {correct}
-          </span>
-          <span className="text-slate-300">/{series.length}</span>
-        </p>
+        {answered > 0 && (
+          <p
+            aria-label={t('practice.score', { correct, total: answered })}
+            className="text-7xl font-black tabular-nums animate-pop-in"
+          >
+            <span className="bg-gradient-to-r from-primary to-violet-500 bg-clip-text text-transparent">
+              {correct}
+            </span>
+            <span className="text-slate-300">/{answered}</span>
+          </p>
+        )}
         <OutcomeStars series={series} />
+        {toReview > 0 && (
+          <p className="font-bold text-primary">{t('practice.toReview', { count: toReview })}</p>
+        )}
         <p className="text-lg font-bold text-slate-600">{t(`practice.ratings.${rating}`)}</p>
         <div className="space-y-3 pt-2">
           <Button size="lg" className="w-full" onClick={onReplay}>

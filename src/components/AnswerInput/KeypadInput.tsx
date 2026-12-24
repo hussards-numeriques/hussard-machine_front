@@ -6,7 +6,7 @@ import type { AnswerInputProps } from './port';
 
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const;
 
-export const KeypadInput: React.FC<AnswerInputProps> = ({ onSubmit, disabled }) => {
+export const KeypadInput: React.FC<AnswerInputProps> = ({ onSubmit, disabled, onStart }) => {
   const { t } = useTranslation();
   const play = useSound();
   const [digits, setDigits] = useState('');
@@ -22,6 +22,7 @@ export const KeypadInput: React.FC<AnswerInputProps> = ({ onSubmit, disabled }) 
   /* eslint-enable react-hooks/set-state-in-effect */
 
   const appendDigit = (digit: string) => {
+    onStart?.();
     play('tap');
     setDigits((prev) => prev + digit);
   };
@@ -76,7 +77,10 @@ export const KeypadInput: React.FC<AnswerInputProps> = ({ onSubmit, disabled }) 
           size="lg"
           aria-label="±"
           className="min-w-0 px-0"
-          onClick={() => setIsNegative((s) => !s)}
+          onClick={() => {
+            onStart?.();
+            setIsNegative((s) => !s);
+          }}
           disabled={disabled}
         >
           ±

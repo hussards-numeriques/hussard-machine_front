@@ -11,19 +11,19 @@ const respond = (body: unknown, status = 200) =>
   vi.fn<AuthorizedFetch>(async () => new Response(JSON.stringify(body), { status }));
 
 describe('fetchPracticeCatalog', () => {
-  it('fetches /practice/catalog and keeps only known levels and prompt types', async () => {
+  it('fetches /practice/catalog and keeps only known levels and notions', async () => {
     const authorizedFetch = respond({
       CM1: {
-        division: ['division_table', 'division', 'future_type'],
-        mystery: ['future_type'],
+        division: ['division_tables', 'division_by_25_or_50', 'future_notion'],
+        mystery: ['future_notion'],
       },
-      UNKNOWN: { addition: ['addition'] },
+      UNKNOWN: { addition: ['addition_within_10'] },
     });
 
     const catalog = await fetchPracticeCatalog(authorizedFetch);
 
     expect((authorizedFetch.mock.calls[0][0] as string).endsWith('/practice/catalog')).toBe(true);
-    expect(catalog).toEqual({ CM1: { division: ['division_table', 'division'] } });
+    expect(catalog).toEqual({ CM1: { division: ['division_tables', 'division_by_25_or_50'] } });
   });
 
   it('throws an ApiError carrying the subscription code', async () => {
@@ -40,31 +40,39 @@ describe('fetchPracticeQuestion', () => {
   const notion = {
     kind: 'notion',
     level: 'CM1',
-    category: 'division',
-    promptType: 'division_table',
+    notion: 'division_tables',
   } as const;
 
   it('fetches one question for the notion', async () => {
     const authorizedFetch = respond({
-      prompt: { type: 'division_table', dividend: 56, divisor: 7 },
+      notion: 'division_tables',
+      prompt: { type: 'operation', operator: 'divide', left: 56, right: 7 },
       answer: 8,
+      time_limit_seconds: 10,
     });
 
     const question = await fetchPracticeQuestion(authorizedFetch, notion);
 
     expect(
-      (authorizedFetch.mock.calls[0][0] as string).endsWith('/practice/CM1/division/division_table')
+      (authorizedFetch.mock.calls[0][0] as string).endsWith('/practice/notions/CM1/division_tables')
     ).toBe(true);
     expect(question).toEqual({
-      prompt: { type: 'division_table', dividend: 56, divisor: 7 },
+      notion: 'division_tables',
+      prompt: { type: 'operation', operator: 'divide', left: 56, right: 7 },
       answer: 8,
+      timeLimitSeconds: 10,
     });
   });
 
   it('maps unlocked_icon to unlockedIcon', async () => {
     const icon = { id: 'practice-silver', rarity: 'SILVER', url: 'http://x/practice-silver.svg' };
     const question = await fetchPracticeQuestion(
-      respond({ prompt: { type: 'double', value: 4 }, answer: 8, unlocked_icon: icon }),
+      respond({
+        notion: 'doubles',
+        prompt: { type: 'double', value: 4 },
+        answer: 8,
+        unlocked_icon: icon,
+      }),
       notion
     );
 
@@ -73,11 +81,16 @@ describe('fetchPracticeQuestion', () => {
 
   it('treats a null or missing unlocked_icon as absent', async () => {
     const withNull = await fetchPracticeQuestion(
-      respond({ prompt: { type: 'double', value: 4 }, answer: 8, unlocked_icon: null }),
+      respond({
+        notion: 'doubles',
+        prompt: { type: 'double', value: 4 },
+        answer: 8,
+        unlocked_icon: null,
+      }),
       notion
     );
     const without = await fetchPracticeQuestion(
-      respond({ prompt: { type: 'double', value: 4 }, answer: 8 }),
+      respond({ notion: 'doubles', prompt: { type: 'double', value: 4 }, answer: 8 }),
       notion
     );
 
@@ -87,7 +100,7 @@ describe('fetchPracticeQuestion', () => {
 
   it('rejects a malformed prompt', async () => {
     await expect(
-      fetchPracticeQuestion(respond({ prompt: { type: 'division_table' }, answer: 8 }), notion)
+      fetchPracticeQuestion(respond({ prompt: { type: 'operation' }, answer: 8 }), notion)
     ).rejects.toThrow();
   });
 
@@ -127,7 +140,8 @@ describe('fetchPracticeQuestion for times tables', () => {
 
   it('sends one tables parameter per table', async () => {
     const authorizedFetch = respond({
-      prompt: { type: 'multiplication_table', table: 6, factor: 3 },
+      notion: 'multiplication_tables',
+      prompt: { type: 'operation', operator: 'multiply', left: 6, right: 3 },
       answer: 18,
     });
 
@@ -139,7 +153,8 @@ describe('fetchPracticeQuestion for times tables', () => {
       )
     ).toBe(true);
     expect(question).toEqual({
-      prompt: { type: 'multiplication_table', table: 6, factor: 3 },
+      notion: 'multiplication_tables',
+      prompt: { type: 'operation', operator: 'multiply', left: 6, right: 3 },
       answer: 18,
     });
   });
