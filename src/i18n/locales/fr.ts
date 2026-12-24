@@ -605,9 +605,8 @@ export const fr = {
     title: 'Entraînement',
     subtitle: 'Comme en classé, mais sans adversaire : mêmes calculs, même temps.',
     timedOutEncouragement: 'Relis le calcul avec sa réponse, puis continue quand tu veux.',
-    toReview_one: '{{count}} calcul à revoir',
-    toReview_other: '{{count}} calculs à revoir',
-    toReviewStar: 'À revoir',
+    clockHint:
+      "Le chrono te montre le temps du classé. S'il se termine, continue à réfléchir : seule une mauvaise réponse compte comme une erreur.",
     level: 'Niveau',
     length: 'Nombre de questions',
     start: "C'est parti !",

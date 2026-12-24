@@ -1,5 +1,11 @@
 # Calc Rush Front
 
+## [0.45.0] - 2026-12-24
+
+### Changed
+
+- In practice, the clock is only a guide. It still beeps and says when the ranked time is up, but the child can keep thinking and answer. Only a wrong answer is a mistake, and the score is always out of the whole series (9/10): questions "to review", left out of the score, are gone.
+
 ## [0.44.0] - 2026-12-24
 
 ### Fixed

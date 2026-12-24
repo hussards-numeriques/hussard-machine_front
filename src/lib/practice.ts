@@ -16,7 +16,7 @@ export const closestLevel = (levels: Level[], preferred: Level): Level => {
   return levels.reduce((best, level) => (distance(level) < distance(best) ? level : best));
 };
 
-export type PracticeOutcome = 'correct' | 'incorrect' | 'toReview';
+export type PracticeOutcome = 'correct' | 'incorrect';
 
 export interface TimeLimitSetting {
   enabled: boolean;
@@ -45,7 +45,7 @@ export const toggleTable = (tables: number[], table: number): number[] =>
   );
 
 export type PendingAnswer =
-  | { kind: 'answered'; given: number; outcome: Exclude<PracticeOutcome, 'toReview'> }
+  | { kind: 'answered'; given: number; outcome: PracticeOutcome }
   | { kind: 'timedOut' };
 
 export interface PracticeSeries {
@@ -84,7 +84,7 @@ export const timeOutQuestion = (series: PracticeSeries): PracticeSeries =>
   series.pending !== null ? series : { ...series, pending: { kind: 'timedOut' } };
 
 const pendingOutcome = (pending: PendingAnswer): PracticeOutcome =>
-  pending.kind === 'answered' ? pending.outcome : 'toReview';
+  pending.kind === 'answered' ? pending.outcome : 'incorrect';
 
 export const nextQuestion = (series: PracticeSeries): PracticeSeries =>
   series.pending === null
@@ -99,9 +99,6 @@ export const isLastQuestion = (series: PracticeSeries): boolean =>
 
 export const correctCount = (series: PracticeSeries): number =>
   series.outcomes.filter((outcome) => outcome === 'correct').length;
-
-export const toReviewCount = (series: PracticeSeries): number =>
-  series.outcomes.filter((outcome) => outcome === 'toReview').length;
 
 export const TRAINING_GOAL: SeriesLength = 10;
 

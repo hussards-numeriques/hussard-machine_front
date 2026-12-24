@@ -611,9 +611,8 @@ export const de = {
     title: 'Training',
     subtitle: 'Wie im Ranglistenspiel, nur ohne Gegner: gleiche Aufgaben, gleiche Zeit.',
     timedOutEncouragement: 'Lies die Aufgabe mit der Lösung und mach weiter, wann du willst.',
-    toReview_one: '{{count}} Aufgabe zum Wiederholen',
-    toReview_other: '{{count}} Aufgaben zum Wiederholen',
-    toReviewStar: 'Wiederholen',
+    clockHint:
+      'Die Uhr zeigt dir die Zeit im Ranglistenspiel. Ist sie abgelaufen, denk ruhig weiter: Nur eine falsche Antwort zählt als Fehler.',
     level: 'Klassenstufe',
     length: 'Anzahl der Fragen',
     start: "Los geht's!",

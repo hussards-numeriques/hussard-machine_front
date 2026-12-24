@@ -597,9 +597,8 @@ export const en = {
     title: 'Practice',
     subtitle: 'Just like ranked, without an opponent: same calculations, same time.',
     timedOutEncouragement: 'Read the calculation with its answer, then go on when you like.',
-    toReview_one: '{{count}} calculation to review',
-    toReview_other: '{{count}} calculations to review',
-    toReviewStar: 'To review',
+    clockHint:
+      'The clock shows the ranked time limit. If it runs out, keep thinking: only a wrong answer counts as a mistake.',
     level: 'Grade',
     length: 'Number of questions',
     start: "Let's go!",

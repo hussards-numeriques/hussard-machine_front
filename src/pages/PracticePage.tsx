@@ -47,6 +47,7 @@ const LevelPractice: React.FC = () => {
           },
         ]}
         length={length}
+        lengthHint={t('practice.clockHint')}
         onLengthChange={setLength}
         onStart={() => setIsRunning(true)}
       />

@@ -13,7 +13,6 @@ import {
   teachingLevels,
   timeOutQuestion,
   toggleTable,
-  toReviewCount,
 } from './practice';
 import type { PracticeCatalog, PracticeTopic } from '../services/practice';
 
@@ -83,11 +82,10 @@ describe('practice series', () => {
     expect(correctCount(series)).toBe(4);
   });
 
-  it('sets a timed-out question aside for review and ignores late answers', () => {
+  it('closes a timed-out question without a success and ignores late answers', () => {
     const series = startSeries(timesTablesTopic, 5, 1);
     expect(timeOutQuestion(series).pending).toEqual({ kind: 'timedOut' });
-    expect(nextQuestion(timeOutQuestion(series)).outcomes).toEqual(['toReview']);
-    expect(toReviewCount(nextQuestion(timeOutQuestion(series)))).toBe(1);
+    expect(nextQuestion(timeOutQuestion(series)).outcomes).toEqual(['incorrect']);
     expect(timeOutQuestion(answerQuestion(series, 6, 6)).pending).toMatchObject({
       kind: 'answered',
     });

@@ -2,7 +2,9 @@
 
 Réservé aux abonnés **Calc Rush+**. **L'entraînement simule le classé sans adversaire** : l'élève
 choisit un niveau et une longueur (5, 10 ou 20), et reçoit les questions d'une partie de ce niveau,
-avec leur temps limite (`time_limit_seconds`). Aucun réglage de temps, aucun délai supplémentaire.
+avec leur temps limite (`time_limit_seconds`). **Le chrono est indicatif** : il bipe et affiche
+« Temps écoulé ! » à zéro, mais l'élève peut continuer à réfléchir. Seule une mauvaise réponse est une
+erreur (et permet de passer un calcul) ; la note porte toujours sur toutes les questions.
 
 Réviser une notion ou des tables se fait dans les **cours** ([lessons.md](lessons.md)), avec une autre
 règle : réussir N fois, sans note (`LessonTraining`). Le sujet est un `PracticeTopic`
@@ -52,8 +54,8 @@ exporté par `services/gameSchemas.ts`). Erreurs (`ApiError.code`) : `INVALID_TO
   `DEFAULT_TIME_LIMIT_SECONDS` (12), `clampTimeLimit`, `TYPING_GRACE_SECONDS` (5). `toggleTable` (sélection triée).
   Ces réglages ne servent qu'aux cours. `PracticeSeries` porte `topic` ; `pending` est un `PendingAnswer` (`answered` avec la réponse donnée, ou
   `timedOut`). `timeOutQuestion` marque la question comme expirée (sans effet si une réponse est
-  déjà en attente) ; une question expirée vaut `toReview` dans
-  `outcomes` : elle ne compte pas dans la note. `teachingLevels` et `closestLevel` servent
+  déjà en attente) ; seul l'exercice
+  des cours s'en sert, une question expirée n'y est pas une réussite. `teachingLevels` et `closestLevel` servent
   aux cours.
 - `hooks/useCountdown.ts` : `useCountdown(durationSeconds, startTimeSeconds)` renvoie les
   secondes restantes (`null` sans durée), rafraîchies toutes les 250 ms ; partagé avec
@@ -81,13 +83,13 @@ question ou l'écran change.
 - `PracticeRun` : assemble `ProgressSteps` (barre segmentée neutre, sans bon/faux),
   `QuestionClock` et `PracticeQuestionCard`, partagés avec l'exercice des cours. La carte rend
   `QuestionPrompt` et `AnswerInput` du jeu (remontés par question via `key`). Si la question a un temps
-  limite, un `CountdownBadge` la décompte ; à zéro, `onTimeOut` appelle `timeOutQuestion` :
-  carte « Temps écoulé ! » (`practice.timedOutTitle`) avec la bonne réponse. Juste → « Bravo ! » (texte
+  limite, un `CountdownBadge` la décompte ; à zéro,
+  « Temps écoulé ! » (`practice.timedOutTitle`) le remplace et la saisie reste ouverte. `onExpire`,
+  facultatif, sert aux cours pour afficher la correction. Juste → « Bravo ! » (texte
   varié), Rushy champion, mini-confettis, passage automatique après 1,4 s ou bouton.
   Faux → carte calme (bordure ambre) : réponse donnée barrée, bonne réponse en vert, mot
   d'encouragement ; on avance quand on veut. « Arrêter la série » revient à la configuration.
-- `PracticeResult` : note en grand sur les seules questions répondues, nombre de calculs « à
-  revoir » (temps écoulé), une étoile par question (couleur neutre si à revoir), message selon
+- `PracticeResult` : note en grand sur toutes les questions, une étoile par question, message selon
   `ratePractice`, confettis, « Rejouer » (nouveau `runId`) ou
   « Changer les réglages » (choix conservés). Le rejeu conserve sujet et
   longueur.

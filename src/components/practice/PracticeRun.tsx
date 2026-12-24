@@ -14,7 +14,6 @@ interface PracticeRunProps {
   onAnswer: (given: number, expected: number) => void;
   onNext: () => void;
   onQuit: () => void;
-  onTimeOut: () => void;
   onIconUnlocked: (icon: PlayerIcon) => void;
 }
 
@@ -23,7 +22,6 @@ export const PracticeRun: React.FC<PracticeRunProps> = ({
   onAnswer,
   onNext,
   onQuit,
-  onTimeOut,
   onIconUnlocked,
 }) => {
   const { t, i18n } = useTranslation();
@@ -44,7 +42,7 @@ export const PracticeRun: React.FC<PracticeRunProps> = ({
           {resolvePracticeTopicLabel(topic, t, i18n.language)}
         </span>
         {pending === null && timeLimitSeconds !== undefined && (
-          <QuestionClock key={index} seconds={timeLimitSeconds} onExpire={onTimeOut} />
+          <QuestionClock key={index} seconds={timeLimitSeconds} />
         )}
         <button
           type="button"

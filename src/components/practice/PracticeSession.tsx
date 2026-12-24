@@ -5,7 +5,6 @@ import {
   isSeriesFinished,
   nextQuestion,
   startSeries,
-  timeOutQuestion,
   type SeriesLength,
 } from '../../lib/practice';
 import type { PracticeTopic } from '../../services/practice';
@@ -30,7 +29,6 @@ export const PracticeSession: React.FC<PracticeSessionProps> = ({ topic, length,
     []
   );
   const handleNext = useCallback(() => setSeries(nextQuestion), []);
-  const handleTimeOut = useCallback(() => setSeries(timeOutQuestion), []);
 
   return (
     <>
@@ -46,7 +44,6 @@ export const PracticeSession: React.FC<PracticeSessionProps> = ({ topic, length,
           onAnswer={handleAnswer}
           onNext={handleNext}
           onQuit={onQuit}
-          onTimeOut={handleTimeOut}
           onIconUnlocked={handleIconUnlocked}
         />
       )}

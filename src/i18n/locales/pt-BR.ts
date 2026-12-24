@@ -607,9 +607,8 @@ export const ptBR = {
     title: 'Treino',
     subtitle: 'Como nas partidas ranqueadas, mas sem adversário: as mesmas contas e o mesmo tempo.',
     timedOutEncouragement: 'Leia a conta com a resposta e continue quando quiser.',
-    toReview_one: '{{count}} conta para rever',
-    toReview_other: '{{count}} contas para rever',
-    toReviewStar: 'Para rever',
+    clockHint:
+      'O relógio mostra o tempo das ranqueadas. Se ele acabar, continue pensando: só uma resposta errada conta como erro.',
     level: 'Nível',
     length: 'Número de perguntas',
     start: 'Vamos lá!',

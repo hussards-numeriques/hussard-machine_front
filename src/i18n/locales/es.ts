@@ -606,9 +606,8 @@ export const es = {
     subtitle:
       'Como en las partidas clasificatorias, pero sin rival: los mismos cálculos y el mismo tiempo.',
     timedOutEncouragement: 'Lee el cálculo con su respuesta y sigue cuando quieras.',
-    toReview_one: '{{count}} cálculo por repasar',
-    toReview_other: '{{count}} cálculos por repasar',
-    toReviewStar: 'Por repasar',
+    clockHint:
+      'El reloj te muestra el tiempo de las clasificatorias. Si se acaba, sigue pensando: solo una respuesta incorrecta cuenta como fallo.',
     level: 'Nivel',
     length: 'Número de preguntas',
     start: '¡Vamos!',

@@ -42,18 +42,16 @@ const buildSeries = (pending: PendingAnswer | null = null, answered = 0): Practi
 });
 
 describe('PracticeRun time limit', () => {
-  const onTimeOut = vi.fn();
-
   const onNext = vi.fn();
+  const onAnswer = vi.fn();
 
   const runElement = (series: PracticeSeries) => (
     <MemoryRouter>
       <PracticeRun
         series={series}
-        onAnswer={vi.fn()}
+        onAnswer={onAnswer}
         onNext={onNext}
         onQuit={vi.fn()}
-        onTimeOut={onTimeOut}
         onIconUnlocked={vi.fn()}
       />
     </MemoryRouter>
@@ -65,7 +63,6 @@ describe('PracticeRun time limit', () => {
 
   beforeEach(() => {
     vi.useFakeTimers();
-    onTimeOut.mockClear();
     onNext.mockClear();
     questionState.data = {
       notion: 'multiplication_tables',
@@ -86,15 +83,20 @@ describe('PracticeRun time limit', () => {
     renderRun(buildSeries());
     advance(5000);
     expect(screen.queryByText(/^\d+s$/)).not.toBeInTheDocument();
-    expect(onTimeOut).not.toHaveBeenCalled();
+    expect(screen.queryByText('Temps écoulé !')).not.toBeInTheDocument();
   });
 
-  it('times out when the limit is reached', () => {
+  it('says when time is up, then lets the child think and answer', () => {
     renderRun(buildSeries());
     advance(1900);
-    expect(onTimeOut).not.toHaveBeenCalled();
-    advance(350);
-    expect(onTimeOut).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText('Temps écoulé !')).not.toBeInTheDocument();
+    advance(60_000);
+    expect(screen.getByText('Temps écoulé !')).toBeInTheDocument();
+    expect(screen.queryByTestId('practice-correction')).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByPlaceholderText('?'), { target: { value: '18' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Valider' }));
+    expect(onAnswer).toHaveBeenCalledWith(18, 18);
   });
 
   it('does not run the clock while the question loads', () => {
@@ -102,7 +104,7 @@ describe('PracticeRun time limit', () => {
     const series = buildSeries();
     const { rerender } = renderRun(series);
     advance(5000);
-    expect(onTimeOut).not.toHaveBeenCalled();
+    expect(screen.queryByText('Temps écoulé !')).not.toBeInTheDocument();
 
     questionState.data = {
       notion: 'multiplication_tables',
@@ -112,9 +114,9 @@ describe('PracticeRun time limit', () => {
     };
     rerender(runElement(series));
     advance(1900);
-    expect(onTimeOut).not.toHaveBeenCalled();
+    expect(screen.queryByText('Temps écoulé !')).not.toBeInTheDocument();
     advance(350);
-    expect(onTimeOut).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('Temps écoulé !')).toBeInTheDocument();
   });
 
   it('does not run the clock on a failed question', () => {
@@ -123,13 +125,13 @@ describe('PracticeRun time limit', () => {
     questionState.error = new Error('boom');
     renderRun(buildSeries());
     advance(5000);
-    expect(onTimeOut).not.toHaveBeenCalled();
+    expect(screen.queryByText('Temps écoulé !')).not.toBeInTheDocument();
   });
 
   it('stops the clock once answered', () => {
     renderRun(buildSeries({ kind: 'answered', given: 18, outcome: 'correct' }));
     advance(5000);
-    expect(onTimeOut).not.toHaveBeenCalled();
+    expect(screen.queryByText('Temps écoulé !')).not.toBeInTheDocument();
   });
 
   it('restarts the clock on the next question', () => {
@@ -137,7 +139,7 @@ describe('PracticeRun time limit', () => {
     advance(1500);
     rerender(runElement(buildSeries(null, 1)));
     advance(1500);
-    expect(onTimeOut).not.toHaveBeenCalled();
+    expect(screen.queryByText('Temps écoulé !')).not.toBeInTheDocument();
   });
 
   it('clears the confetti when leaving the cheer', () => {

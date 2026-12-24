@@ -603,9 +603,8 @@ export const it = {
     title: 'Allenamento',
     subtitle: 'Come nelle partite classificate, ma senza avversari: stessi calcoli, stesso tempo.',
     timedOutEncouragement: 'Rileggi il calcolo con la risposta, poi continua quando vuoi.',
-    toReview_one: '{{count}} calcolo da rivedere',
-    toReview_other: '{{count}} calcoli da rivedere',
-    toReviewStar: 'Da rivedere',
+    clockHint:
+      'Il cronometro ti mostra il tempo delle classificate. Se scade, continua a pensare: solo una risposta sbagliata conta come errore.',
     level: 'Livello',
     length: 'Numero di domande',
     start: 'Si parte!',

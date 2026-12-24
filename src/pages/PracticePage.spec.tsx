@@ -123,6 +123,28 @@ describe('PracticePage', () => {
     expect(screen.getByLabelText('Niveau')).toHaveValue('CE2');
   });
 
+  it('never closes a question on time, and scores out of the whole series', async () => {
+    let value = 0;
+    mocks.fetchQuestion.mockImplementation(async () => ({
+      ...doubleOf(++value),
+      timeLimitSeconds: value === 1 ? 1 : 12,
+    }));
+    renderPage();
+    start();
+
+    expect(await screen.findByText('Temps écoulé !', {}, { timeout: 2500 })).toBeInTheDocument();
+    expect(screen.getByText('Question 1 sur 5')).toBeInTheDocument();
+    await answer(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Question suivante' }));
+    for (const given of [0, 0, 0]) {
+      await answer(given);
+      fireEvent.click(screen.getByRole('button', { name: 'Question suivante' }));
+    }
+    await answer(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Voir mon résultat' }));
+    expect(screen.getByLabelText('1 bonnes réponses sur 5')).toHaveTextContent('1/5');
+  });
+
   it('offers a retry when a question fails to load', async () => {
     mocks.fetchQuestion.mockRejectedValueOnce(new Error('network'));
     renderPage();
