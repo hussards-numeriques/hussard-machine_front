@@ -4,15 +4,11 @@ import {
   clampTimeLimit,
   closestLevel,
   correctCount,
-  defaultTimeLimits,
   isLastQuestion,
   isSeriesFinished,
   isTrainingComplete,
   nextQuestion,
-  parsePracticePreset,
   ratePractice,
-  resolvePracticeOptions,
-  resolveTimeLimitSeconds,
   startSeries,
   teachingLevels,
   timeOutQuestion,
@@ -37,53 +33,6 @@ const notionTopic: PracticeTopic = {
 };
 const timesTablesTopic: PracticeTopic = { kind: 'timesTables', tables: [6] };
 
-describe('resolvePracticeOptions', () => {
-  it('lists the categories of the level and waits for a category', () => {
-    const options = resolvePracticeOptions(catalog, { level: 'CM1', category: null, notion: null });
-    expect(options.categories).toEqual(['multiplication', 'addition']);
-    expect(options.notions).toEqual([]);
-    expect(options.notion).toBeNull();
-  });
-
-  it('auto-selects the only notion of a category', () => {
-    const choice = { level: 'CM1', category: 'addition', notion: null } as const;
-    expect(resolvePracticeOptions(catalog, choice).notion).toBe('addition_near_round');
-  });
-
-  it('requires a notion choice when the category holds several', () => {
-    const choice = { level: 'CM1', category: 'multiplication', notion: null } as const;
-    expect(resolvePracticeOptions(catalog, choice).notion).toBeNull();
-    expect(
-      resolvePracticeOptions(catalog, { ...choice, notion: 'multiplication_tables' }).notion
-    ).toBe('multiplication_tables');
-  });
-
-  it('finds the category of a preset notion', () => {
-    const options = resolvePracticeOptions(catalog, {
-      level: 'CM1',
-      category: null,
-      notion: 'multiplication_tables',
-    });
-    expect(options.category).toBe('multiplication');
-    expect(options.notion).toBe('multiplication_tables');
-  });
-
-  it('drops a category or notion that the level does not offer', () => {
-    const options = resolvePracticeOptions(catalog, {
-      level: 'CP',
-      category: 'multiplication',
-      notion: 'multiplication_tables',
-    });
-    expect(options.category).toBeNull();
-    expect(options.notion).toBeNull();
-  });
-
-  it('returns nothing for a level missing from the catalog', () => {
-    const choice = { level: 'TROISIEME', category: null, notion: null } as const;
-    expect(resolvePracticeOptions(catalog, choice).categories).toEqual([]);
-  });
-});
-
 describe('teaching levels', () => {
   it('lists the levels that teach a notion', () => {
     expect(teachingLevels(catalog, 'addition_near_round')).toEqual(['CE2', 'CM1']);
@@ -97,25 +46,6 @@ describe('teaching levels', () => {
     ['TROISIEME', 'CM1'],
   ] as const)('picks the level closest to %s', (preferred, expected) => {
     expect(closestLevel(['CE2', 'CM1'], preferred)).toBe(expected);
-  });
-});
-
-describe('parsePracticePreset', () => {
-  it('accepts a known level and notion only', () => {
-    const preset = { level: 'CP', notion: 'doubles' };
-    expect(parsePracticePreset(preset)).toEqual(preset);
-    for (const state of [null, 'CP', {}, { ...preset, level: 'X' }, { ...preset, notion: 'x' }]) {
-      expect(parsePracticePreset(state)).toBeNull();
-    }
-  });
-});
-
-describe('defaultTimeLimits', () => {
-  it('turns the clock on for the tables, and for a notion only when it is recalled', () => {
-    const off = { enabled: false, seconds: 12 };
-    const on = { enabled: true, seconds: 12 };
-    expect(defaultTimeLimits(false)).toEqual({ notion: off, timesTables: on });
-    expect(defaultTimeLimits(true)).toEqual({ notion: on, timesTables: on });
   });
 });
 
@@ -199,12 +129,5 @@ describe('ratePractice', () => {
     [0, 5, 'keepGoing'],
   ] as const)('%i/%i is %s', (correct, total, rating) => {
     expect(ratePractice(correct, total)).toBe(rating);
-  });
-});
-
-describe('resolveTimeLimitSeconds', () => {
-  it('gives the seconds only when the limit is enabled', () => {
-    expect(resolveTimeLimitSeconds({ enabled: true, seconds: 7 })).toBe(7);
-    expect(resolveTimeLimitSeconds({ enabled: false, seconds: 7 })).toBeNull();
   });
 });

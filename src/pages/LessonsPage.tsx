@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Mascot } from '../components/Mascot';
 import { PracticeCatalogGate } from '../components/practice/PracticeCatalogGate';
-import { LevelSelect } from '../components/practice/PracticeNotionControls';
+import { LevelSelect } from '../components/practice/LevelSelect';
 import { usePlayerProfile } from '../hooks/usePlayerProfile';
 import { useIsLessonCompleted } from '../hooks/useLessons';
 import { LessonMedal } from '../lessons/LessonMedal';

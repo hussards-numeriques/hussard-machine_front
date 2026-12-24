@@ -6,18 +6,18 @@ question and lists, per level, the notions it teaches (`GET /practice/catalog`).
 
 ## Notions
 
-`src/lib/notions.ts` lists the 50 notions shared with the back. Labels are `notions.*` in the six
+`src/lib/notions.ts` lists the 53 notions shared with the back. Labels are `notions.*` in the six
 locales (`resolveNotionLabel`). A notion the front does not know is dropped from the catalog.
 
 ## Registry (`src/lessons/registry.ts`)
 
 `LESSONS: Record<Notion, Lesson>`, so `tsc` flags a notion without an entry. Three kinds:
 
-| Kind         | For                                      | Page                                                       |
-| ------------ | ---------------------------------------- | ---------------------------------------------------------- |
-| `recall`     | Facts learnt by heart (tables, doubles…) | Short text, then the practice drill with 12 s per question |
-| `available`  | A calculation trick                      | Explanation, video, exercise (below)                       |
-| `comingSoon` | Lesson not written yet                   | Placeholder with Rushy and a link to practice              |
+| Kind         | For                                      | Page                                                        |
+| ------------ | ---------------------------------------- | ----------------------------------------------------------- |
+| `recall`     | Facts learnt by heart (tables, doubles…) | Short text, then the drill, 12 s per question by default    |
+| `available`  | A calculation trick                      | Explanation, video, exercise (below)                        |
+| `comingSoon` | Lesson not written yet                   | Placeholder with Rushy, then the drill, no clock by default |
 
 ## Pages
 
@@ -42,6 +42,13 @@ Both are lazy and sit behind `PracticeCatalogGate` (subscription check, then cat
    numbers of the question (`TrickSteps`) and waits for the child.
 
 The difficulty is the school level. The choice only shows when several levels teach the notion.
+
+## Drill (`NotionDrill`)
+
+Shown on `recall` and `comingSoon` pages: level (if several teach the notion) or times tables, time per
+question (none, or 2 to 99 s), length, then a `PracticeSession` ([practice.md](practice.md)). Once the
+child begins to answer, 5 more seconds are granted, once per question. Practice itself only
+simulates ranked games: revising one notion or the tables happens here.
 
 ## Medals
 

@@ -59,7 +59,6 @@ export const PracticeResult: React.FC<PracticeResultProps> = ({
   const toReview = toReviewCount(series);
   const answered = series.length - toReview;
   const rating = ratePractice(correct, series.length);
-  const isTables = series.topic.kind === 'timesTables';
   const isGreat = rating === 'perfect' || rating === 'great';
 
   useEffect(() => {
@@ -106,10 +105,10 @@ export const PracticeResult: React.FC<PracticeResultProps> = ({
         <p className="text-lg font-bold text-slate-600">{t(`practice.ratings.${rating}`)}</p>
         <div className="space-y-3 pt-2">
           <Button size="lg" className="w-full" onClick={onReplay}>
-            {t(isTables ? 'practice.replayTables' : 'practice.replay')}
+            {t('practice.replay')}
           </Button>
           <Button variant="secondary" className="w-full" onClick={onBackToSetup}>
-            {t(isTables ? 'practice.changeTables' : 'practice.changeNotion')}
+            {t('practice.backToSetup')}
           </Button>
         </div>
         <Link

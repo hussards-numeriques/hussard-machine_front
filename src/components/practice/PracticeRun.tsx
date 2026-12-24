@@ -35,9 +35,13 @@ export const PracticeRun: React.FC<PracticeRunProps> = ({
   const question = usePracticeQuestion(series, !isLastQuestion(series), onIconUnlocked);
   const index = currentQuestionIndex(series);
   const nextLabel = isLastQuestion(series) ? t('practice.seeResult') : t('practice.next');
-  const { topic, pending, timeLimitSeconds } = series;
+  const { topic, pending } = series;
+  const isLevelRun = topic.kind === 'level';
+  const timeLimitSeconds = isLevelRun
+    ? (question.data?.timeLimitSeconds ?? null)
+    : series.timeLimitSeconds;
   const [startedIndex, setStartedIndex] = useState<number | null>(null);
-  const typingGrace = startedIndex === index ? TYPING_GRACE_SECONDS : 0;
+  const typingGrace = !isLevelRun && startedIndex === index ? TYPING_GRACE_SECONDS : 0;
   const clockActive = question.data !== undefined && pending === null;
 
   if (isSubscriptionRequiredError(question.error)) {

@@ -1,5 +1,13 @@
 # Calc Rush Front
 
+## [0.43.0] - 2026-12-24
+
+### Changed
+
+- Practice now simulates ranked games without an opponent: pick a level, get the questions and the time limits of a game of that level. Requires the matching back version (`GET /practice/levels/{level}`).
+- Times tables and drills on a single notion moved from practice to the lesson pages, with their settings (tables, level, time per question).
+- « Ajouter 9, 19, 99… » only teaches that trick. Adding, taking away and multiplying by 11 (21, 31…) are now separate notions, with lessons to come.
+
 ## [0.42.0] - 2026-12-24
 
 ### Added

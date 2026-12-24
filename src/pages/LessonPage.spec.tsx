@@ -1,5 +1,5 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LessonPage } from './LessonPage';
 import { LessonsPage } from './LessonsPage';
@@ -52,15 +52,12 @@ const question: PracticeQuestion = {
   timeLimitSeconds: 12,
 };
 
-const PracticeProbe = () => <div>Practice {JSON.stringify(useLocation().state)}</div>;
-
 const renderAt = (path: string) =>
   renderWithQueryClient(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
         <Route path="/lessons" element={<LessonsPage />} />
         <Route path="/lessons/:notion" element={<LessonPage />} />
-        <Route path="/practice" element={<PracticeProbe />} />
         <Route path="/subscription" element={<div>Subscription page</div>} />
       </Routes>
     </MemoryRouter>
@@ -159,21 +156,6 @@ describe('LessonsPage', () => {
 });
 
 describe('LessonPage', () => {
-  it('launches a timed drill for a notion learnt by heart', async () => {
-    renderAt('/lessons/doubles');
-    expect(await screen.findByText('À connaître par cœur')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: "S'entraîner" }));
-    expect(screen.getByText('Practice {"level":"CP","notion":"doubles"}')).toBeInTheDocument();
-  });
-
-  it('announces a lesson that is not ready and offers to practice', async () => {
-    renderAt('/lessons/addition_place_value');
-    expect(await screen.findByText('Bientôt disponible')).toBeInTheDocument();
-    expect(screen.queryByRole('group', { name: 'Niveau' })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: "S'entraîner" }));
-    expect(screen.getByText(/^Practice .*addition_place_value/)).toBeInTheDocument();
-  });
-
   it('shows the explanation, the video and the exercise', async () => {
     renderAt('/lessons/addition_near_round');
     for (const name of ["L'astuce", 'En images', 'À toi de jouer']) {

@@ -1,3 +1,4 @@
+import { resolveLevelLabel } from './grades';
 import type { TFunction } from 'i18next';
 import type { SubscriptionPlanKey } from '../services/subscription';
 import { AuthError } from '../services/AuthClient';
@@ -61,6 +62,7 @@ export const resolvePracticeTopicLabel = (
   t: TFunction,
   locale: string
 ): string => {
+  if (topic.kind === 'level') return resolveLevelLabel(topic.level, t, 'long');
   if (topic.kind === 'notion') return resolveNotionLabel(topic.notion, t);
   const tables = new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' }).format(
     topic.tables.map(String)

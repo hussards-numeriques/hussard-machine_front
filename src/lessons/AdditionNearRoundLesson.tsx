@@ -13,12 +13,11 @@ const EXAMPLES = [
   [47, 9],
   [36, 19],
   [254, 99],
-  [47, 11],
 ] as const;
 
 const SCENE_SECONDS = 5;
 
-const FAMILY = [9, 19, 29, 99, 11] as const;
+const FAMILY = [9, 19, 29, 99] as const;
 
 const written = ({ operator, left, right, result }: TrickStep): string =>
   `${formatBinary(operator, left, right)} = ${formatInteger(result)}`;
@@ -43,10 +42,7 @@ const exampleScenes = (left: number, right: number, t: TFunction): VideoScene[] 
       picture: <NearRoundLine jump={jump} />,
     },
     {
-      caption:
-        fix.operator === 'subtract'
-          ? t('lessons.additionNearRound.stepBack', { calculation: written(fix) })
-          : t('lessons.additionNearRound.stepForward', { calculation: written(fix) }),
+      caption: t('lessons.additionNearRound.stepBack', { calculation: written(fix) }),
       seconds: SCENE_SECONDS,
       picture: <NearRoundLine jump={jump} fix={fix} />,
     },
@@ -87,7 +83,7 @@ const Family: React.FC = () => (
           <span className="text-slate-400">=</span>
           <span className="text-primary">
             {OPERATOR_SYMBOLS.add} {formatInteger(round.right)}{' '}
-            <span className={fix.operator === 'subtract' ? 'text-rose-500' : 'text-emerald-600'}>
+            <span className="text-rose-500">
               {OPERATOR_SYMBOLS[fix.operator]} {formatInteger(fix.right)}
             </span>
           </span>

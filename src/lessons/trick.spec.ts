@@ -3,14 +3,13 @@ import { explainAdditionNearRound } from './trick';
 
 describe('explainAdditionNearRound', () => {
   it.each([
-    [47, 9, 10, 57, 'subtract', 56],
-    [36, 19, 20, 56, 'subtract', 55],
-    [254, 99, 100, 354, 'subtract', 353],
-    [47, 11, 10, 57, 'add', 58],
-  ] as const)('explains %i + %i', (left, right, round, afterRound, operator, result) => {
+    [47, 9, 10, 57, 56],
+    [36, 19, 20, 56, 55],
+    [254, 99, 100, 354, 353],
+  ] as const)('explains %i + %i', (left, right, round, afterRound, result) => {
     expect(explainAdditionNearRound({ type: 'operation', operator: 'add', left, right })).toEqual([
       { operator: 'add', left, right: round, result: afterRound },
-      { operator, left: afterRound, right: 1, result },
+      { operator: 'subtract', left: afterRound, right: 1, result },
     ]);
   });
 

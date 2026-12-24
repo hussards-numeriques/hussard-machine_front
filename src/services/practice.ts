@@ -10,6 +10,7 @@ import { apiErrorFrom, type AuthorizedFetch } from './http';
 export type PracticeCatalog = Partial<Record<Level, Record<string, Notion[]>>>;
 
 export type PracticeTopic =
+  | { kind: 'level'; level: Level }
   | { kind: 'notion'; level: Level; notion: Notion }
   | { kind: 'timesTables'; tables: number[] };
 
@@ -90,6 +91,7 @@ export const fetchPracticeTimesTables = async (
 };
 
 const questionPath = (topic: PracticeTopic): string => {
+  if (topic.kind === 'level') return `/practice/levels/${topic.level}`;
   if (topic.kind === 'notion') return `/practice/notions/${topic.level}/${topic.notion}`;
   const query = new URLSearchParams(topic.tables.map((table) => ['tables', String(table)]));
   return `/practice/times-tables/question?${query.toString()}`;

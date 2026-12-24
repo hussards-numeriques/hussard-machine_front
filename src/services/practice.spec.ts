@@ -64,6 +64,18 @@ describe('fetchPracticeQuestion', () => {
     });
   });
 
+  it('fetches one question of a game of the level', async () => {
+    const authorizedFetch = respond({
+      notion: 'doubles',
+      prompt: { type: 'double', value: 4 },
+      answer: 8,
+      time_limit_seconds: 12,
+    });
+    const question = await fetchPracticeQuestion(authorizedFetch, { kind: 'level', level: 'CM1' });
+    expect(authorizedFetch.mock.calls[0][0]).toMatch(/\/practice\/levels\/CM1$/);
+    expect(question.timeLimitSeconds).toBe(12);
+  });
+
   it('maps unlocked_icon to unlockedIcon', async () => {
     const icon = { id: 'practice-silver', rarity: 'SILVER', url: 'http://x/practice-silver.svg' };
     const question = await fetchPracticeQuestion(
