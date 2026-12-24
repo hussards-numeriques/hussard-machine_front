@@ -5,7 +5,7 @@ import { Mascot } from '../components/Mascot';
 import { PracticeCatalogGate } from '../components/practice/PracticeCatalogGate';
 import { LevelSelect } from '../components/practice/LevelSelect';
 import { usePlayerProfile } from '../hooks/usePlayerProfile';
-import { useIsLessonCompleted } from '../hooks/useLessons';
+import { useNotionMedal } from '../hooks/useLessons';
 import { LessonMedal } from '../lessons/LessonMedal';
 import { lessonOf, type Lesson } from '../lessons/registry';
 import { LEVELS, type Level } from '../lib/grades';
@@ -24,11 +24,9 @@ const LessonList: React.FC<{ catalog: PracticeCatalog }> = ({ catalog }) => {
   const [chosenLevel, setChosenLevel] = useState<Level | null>(null);
   const levels = LEVELS.filter((level) => catalog[level] !== undefined);
   const level = chosenLevel ?? levels.find((candidate) => candidate === profileLevel) ?? levels[0];
-  const isCompleted = useIsLessonCompleted();
-  const medalNotions = Object.values(catalog[level] ?? {})
-    .flat()
-    .filter((notion) => lessonOf(notion).kind === 'available');
-  const earned = medalNotions.filter((notion) => isCompleted(level, notion)).length;
+  const medalOf = useNotionMedal();
+  const notionsOfLevel = Object.values(catalog[level] ?? {}).flat();
+  const earned = notionsOfLevel.filter((notion) => medalOf(level, notion).grade).length;
 
   return (
     <div className="min-h-screen p-4 pt-20 max-w-2xl mx-auto w-full space-y-6">
@@ -42,11 +40,9 @@ const LessonList: React.FC<{ catalog: PracticeCatalog }> = ({ catalog }) => {
 
       <LevelSelect levels={levels} value={level} onChange={setChosenLevel} />
 
-      {medalNotions.length > 0 && (
-        <p className="text-center text-sm font-black text-slate-500">
-          {t('lessons.medalCount', { earned, total: medalNotions.length })}
-        </p>
-      )}
+      <p className="text-center text-sm font-black text-slate-500">
+        {t('lessons.medalCount', { earned, total: notionsOfLevel.length })}
+      </p>
 
       {Object.entries(catalog[level] ?? {}).map(([category, notions]) => (
         <section
@@ -57,28 +53,32 @@ const LessonList: React.FC<{ catalog: PracticeCatalog }> = ({ catalog }) => {
             {resolveQuestionCategoryLabel(category, t)}
           </h2>
           <ul className="space-y-2">
-            {notions.map((notion) => (
-              <li key={notion}>
-                <Link
-                  to={`/lessons/${notion}`}
-                  state={{ level }}
-                  className="flex items-center justify-between gap-3 rounded-2xl border-2 border-slate-200 p-3 font-bold text-slate-700 transition-colors hover:border-primary"
-                >
-                  <span className="flex items-center gap-2">
-                    {resolveNotionLabel(notion, t)}
-                    {isCompleted(level, notion) && <LessonMedal className="text-2xl" />}
-                  </span>
-                  <span
-                    className={cn(
-                      'shrink-0 rounded-full px-3 py-1 text-xs font-black',
-                      BADGE_CLASSES[lessonOf(notion).kind]
-                    )}
+            {notions.map((notion) => {
+              const { grade, due } = medalOf(level, notion);
+              const { kind } = lessonOf(notion);
+              return (
+                <li key={notion}>
+                  <Link
+                    to={`/lessons/${notion}`}
+                    state={{ level }}
+                    className="flex items-center justify-between gap-3 rounded-2xl border-2 border-slate-200 p-3 font-bold text-slate-700 transition-colors hover:border-primary"
                   >
-                    {t(`lessons.status.${lessonOf(notion).kind}`)}
-                  </span>
-                </Link>
-              </li>
-            ))}
+                    <span className="flex items-center gap-2">
+                      {resolveNotionLabel(notion, t)}
+                      {grade && <LessonMedal grade={grade} className="text-2xl" />}
+                    </span>
+                    <span
+                      className={cn(
+                        'shrink-0 rounded-full px-3 py-1 text-xs font-black',
+                        due ? 'bg-orange-100 text-orange-700' : BADGE_CLASSES[kind]
+                      )}
+                    >
+                      {due ? t('lessons.dueBadge') : t(`lessons.status.${kind}`)}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ))}

@@ -1,5 +1,16 @@
 # Calc Rush Front
 
+## [0.47.0] - 2026-12-24
+
+### Added
+
+- Lesson medals have three grades: bronze, silver, gold. Each grade opens two days after the former one, to space out revisions. The lesson says when to come back, and the list shows « À réactiver » when it is time. Requires back 0.36.0.
+- By-heart lessons give medals too, with one per times table. The clock must be set to 12 seconds or less.
+
+### Changed
+
+- Lesson exercises take 5 right answers instead of 10. By-heart drills still offer 10 and 20.
+
 ## [0.46.0] - 2026-12-24
 
 ### Added

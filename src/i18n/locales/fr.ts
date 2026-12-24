@@ -738,7 +738,22 @@ export const fr = {
     trainedTitle: 'Bravo, tu es entraîné !',
     trainedText: "{{goal}} calculs réussis dans le temps : l'astuce est à toi.",
     redo: "Refaire l'exercice",
-    medal: 'Astuce maîtrisée',
+    medals: { bronze: 'Médaille de bronze', silver: "Médaille d'argent", gold: "Médaille d'or" },
+    dueBadge: 'À réactiver',
+    mastery: {
+      first: "Réussis l'exercice pour gagner le bronze.",
+      due: {
+        silver: "C'est le moment : refais l'exercice pour passer à l'argent !",
+        gold: "C'est le moment : refais l'exercice pour passer à l'or !",
+      },
+      wait: {
+        silver: "Rejoue {{when}} pour passer à l'argent.",
+        gold: "Rejoue {{when}} pour passer à l'or.",
+      },
+      done: "En or : tu l'as retenu pour de bon !",
+      needsOneTable: 'Pour une médaille, choisis une seule table.',
+      needsTime: 'Pour une médaille, règle le temps sur {{seconds}} secondes ou moins.',
+    },
     medalCount: 'Médailles : {{earned}} sur {{total}}',
     medalFailed: "Ta médaille n'a pas pu être enregistrée.",
     status: {

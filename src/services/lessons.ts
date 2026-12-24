@@ -1,36 +1,53 @@
 import { z } from 'zod';
-import { isLevel, type Level } from '../lib/grades';
-import { isNotion, type Notion } from '../lib/notions';
+import { MASTERY_GRADES, type Mastery } from '../lib/mastery';
 import { getApiUrl } from './apiConfig';
 import { apiErrorFrom, type AuthorizedFetch } from './http';
 
-export interface CompletedLesson {
-  level: Level;
-  notion: Notion;
+export type Masteries = Partial<Record<string, Mastery>>;
+
+export interface PractisedLesson extends Mastery {
+  upgraded: boolean;
 }
 
-const completedLessonsSchema = z
-  .object({ completed: z.array(z.object({ level: z.string(), notion: z.string() })) })
-  .transform(({ completed }) =>
-    completed.flatMap(({ level, notion }): CompletedLesson[] =>
-      isLevel(level) && isNotion(notion) ? [{ level, notion }] : []
-    )
+const masterySchema = z.object({
+  lesson: z.string(),
+  grade: z.enum(MASTERY_GRADES),
+  next_grade_at: z.string().nullable(),
+});
+
+const masteriesSchema = z
+  .object({ masteries: z.array(masterySchema) })
+  .transform(
+    ({ masteries }): Masteries =>
+      Object.fromEntries(
+        masteries.map(({ lesson, grade, next_grade_at }) => [
+          lesson,
+          { grade, nextGradeAt: next_grade_at },
+        ])
+      )
   );
 
-export const fetchCompletedLessons = async (
-  authorizedFetch: AuthorizedFetch
-): Promise<CompletedLesson[]> => {
+const practisedLessonSchema = masterySchema.extend({ upgraded: z.boolean() }).transform(
+  ({ grade, next_grade_at, upgraded }): PractisedLesson => ({
+    grade,
+    nextGradeAt: next_grade_at,
+    upgraded,
+  })
+);
+
+export const fetchMasteries = async (authorizedFetch: AuthorizedFetch): Promise<Masteries> => {
   const response = await authorizedFetch(`${getApiUrl()}/me/lessons`);
-  if (!response.ok) throw await apiErrorFrom(response, 'Failed to fetch completed lessons');
-  return completedLessonsSchema.parse(await response.json());
+  if (!response.ok) throw await apiErrorFrom(response, 'Failed to fetch the lesson medals');
+  return masteriesSchema.parse(await response.json());
 };
 
-export const completeLesson = async (
+export const practiseLesson = async (
   authorizedFetch: AuthorizedFetch,
-  { level, notion }: CompletedLesson
-): Promise<void> => {
-  const response = await authorizedFetch(`${getApiUrl()}/me/lessons/${level}/${notion}`, {
+  lessonId: string
+): Promise<PractisedLesson> => {
+  const response = await authorizedFetch(`${getApiUrl()}/me/lessons/${lessonId}`, {
     method: 'PUT',
   });
-  if (!response.ok) throw await apiErrorFrom(response, 'Failed to save the completed lesson');
+  if (!response.ok) throw await apiErrorFrom(response, 'Failed to save the lesson medal');
+  return practisedLessonSchema.parse(await response.json());
 };

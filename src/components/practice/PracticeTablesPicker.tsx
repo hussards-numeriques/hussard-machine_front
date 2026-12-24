@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../Button';
 import { toggleTable } from '../../lib/practice';
@@ -13,12 +13,14 @@ interface PracticeTablesPickerProps {
   state: TimesTablesState;
   selected: number[];
   onChange: (selected: number[]) => void;
+  renderMedal?: (table: number) => ReactNode;
 }
 
 export const PracticeTablesPicker: React.FC<PracticeTablesPickerProps> = ({
   state,
   selected,
   onChange,
+  renderMedal,
 }) => {
   const { t } = useTranslation();
 
@@ -44,9 +46,10 @@ export const PracticeTablesPicker: React.FC<PracticeTablesPickerProps> = ({
             selected={selected.includes(table)}
             ariaLabel={t('practice.tableOption', { table })}
             onClick={() => onChange(toggleTable(selected, table))}
-            className="px-0 text-xl font-black"
+            className="flex flex-col items-center gap-1 px-0 text-xl font-black"
           >
             {table}
+            {renderMedal?.(table)}
           </ChoiceButton>
         ))}
       </div>

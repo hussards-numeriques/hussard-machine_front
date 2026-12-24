@@ -100,7 +100,7 @@ export const isLastQuestion = (series: PracticeSeries): boolean =>
 export const correctCount = (series: PracticeSeries): number =>
   series.outcomes.filter((outcome) => outcome === 'correct').length;
 
-export const TRAINING_GOAL: SeriesLength = 10;
+export const TRAINING_GOAL: SeriesLength = 5;
 
 export const isTrainingComplete = (series: PracticeSeries): boolean =>
   correctCount(series) >= series.length;

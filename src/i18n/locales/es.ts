@@ -739,7 +739,22 @@ export const es = {
     trainedTitle: '¡Bravo, ya dominas el truco!',
     trainedText: '{{goal}} cálculos acertados a tiempo: el truco es tuyo.',
     redo: 'Repetir el ejercicio',
-    medal: 'Truco dominado',
+    medals: { bronze: 'Medalla de bronce', silver: 'Medalla de plata', gold: 'Medalla de oro' },
+    dueBadge: 'Para repasar',
+    mastery: {
+      first: 'Completa el ejercicio para ganar el bronce.',
+      due: {
+        silver: 'Es el momento: repite el ejercicio para pasar a plata.',
+        gold: 'Es el momento: repite el ejercicio para pasar a oro.',
+      },
+      wait: {
+        silver: 'Vuelve a jugar {{when}} para pasar a plata.',
+        gold: 'Vuelve a jugar {{when}} para pasar a oro.',
+      },
+      done: 'Oro: ¡ya no se te olvida!',
+      needsOneTable: 'Para ganar una medalla, elige una sola tabla.',
+      needsTime: 'Para ganar una medalla, pon el tiempo en {{seconds}} segundos o menos.',
+    },
     medalCount: 'Medallas: {{earned}} de {{total}}',
     medalFailed: 'No se ha podido guardar tu medalla.',
     status: {

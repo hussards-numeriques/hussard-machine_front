@@ -16,6 +16,7 @@ interface PracticeSetupProps {
   lengthTitle?: string;
   lengthHint?: string;
   canStart?: boolean;
+  footer?: ReactNode;
   onLengthChange: (length: SeriesLength) => void;
   onStart: () => void;
 }
@@ -26,6 +27,7 @@ export const PracticeSetup: React.FC<PracticeSetupProps> = ({
   lengthTitle,
   lengthHint,
   canStart = true,
+  footer,
   onLengthChange,
   onStart,
 }) => {
@@ -59,6 +61,7 @@ export const PracticeSetup: React.FC<PracticeSetupProps> = ({
           {step.content}
         </Step>
       ))}
+      {footer}
       <Button size="lg" className="w-full" disabled={!canStart} onClick={onStart}>
         {t('practice.start')}
       </Button>

@@ -12,8 +12,8 @@ const mocks = vi.hoisted(() => ({
   play: vi.fn(),
   fetchCatalog: vi.fn(),
   fetchQuestion: vi.fn(),
-  fetchCompleted: vi.fn(),
-  complete: vi.fn(),
+  fetchMasteries: vi.fn(),
+  practise: vi.fn(),
 }));
 
 vi.mock('canvas-confetti', () => ({ default: Object.assign(vi.fn(), { reset: vi.fn() }) }));
@@ -32,11 +32,11 @@ vi.mock('../hooks/usePlayerProfile', () => ({
 vi.mock('../services/practice', () => ({
   fetchPracticeCatalog: mocks.fetchCatalog,
   fetchPracticeQuestion: mocks.fetchQuestion,
-  fetchPracticeTimesTables: vi.fn(),
+  fetchPracticeTimesTables: async () => [6, 7],
 }));
 vi.mock('../services/lessons', () => ({
-  fetchCompletedLessons: mocks.fetchCompleted,
-  completeLesson: mocks.complete,
+  fetchMasteries: mocks.fetchMasteries,
+  practiseLesson: mocks.practise,
 }));
 
 const catalog: PracticeCatalog = {
@@ -63,7 +63,9 @@ const renderAt = (path: string) =>
     </MemoryRouter>
   );
 
-const MEDAL = { name: 'Astuce maîtrisée' };
+const MEDAL = { name: 'Médaille de bronze' };
+const inDays = (days: number) => new Date(Date.now() + days * 86_400_000 - 60_000).toISOString();
+const bronze = { grade: 'bronze', nextGradeAt: inDays(2) };
 
 const startTraining = async () => {
   renderAt('/lessons/addition_near_round');
@@ -85,10 +87,10 @@ const succeed = async (times: number) => {
 };
 
 const finish = async () => {
-  await succeed(9);
-  expect(mocks.complete).not.toHaveBeenCalled();
+  await succeed(4);
+  expect(mocks.practise).not.toHaveBeenCalled();
   await answer(353);
-  await waitFor(() => expect(mocks.complete).toHaveBeenCalledTimes(1));
+  await waitFor(() => expect(mocks.practise).toHaveBeenCalledTimes(1));
   fireEvent.click(screen.getByRole('button', { name: 'Terminer' }));
 };
 
@@ -99,8 +101,8 @@ beforeEach(() => {
   mocks.level = 'CM1';
   mocks.fetchCatalog.mockResolvedValue(catalog);
   mocks.fetchQuestion.mockResolvedValue(question);
-  mocks.fetchCompleted.mockResolvedValue([]);
-  mocks.complete.mockResolvedValue(undefined);
+  mocks.fetchMasteries.mockResolvedValue({});
+  mocks.practise.mockResolvedValue({ ...bronze, upgraded: true });
 });
 
 describe('lesson access', () => {
@@ -131,11 +133,11 @@ describe('LessonsPage', () => {
 
     fireEvent.change(screen.getByLabelText('Niveau'), { target: { value: 'CP' } });
     expect(screen.getByRole('link', { name: /Les doubles/ })).toHaveTextContent('Par cœur');
-    expect(screen.queryByText(/Médailles/)).not.toBeInTheDocument();
+    expect(screen.getByText('Médailles : 0 sur 1')).toBeInTheDocument();
   });
 
   it('shows the medal at the completed level only', async () => {
-    mocks.fetchCompleted.mockResolvedValue([{ level: 'CE2', notion: 'addition_near_round' }]);
+    mocks.fetchMasteries.mockResolvedValue({ 'CE2/addition_near_round': bronze });
     renderAt('/lessons');
     await screen.findByText('Médailles : 0 sur 2');
     expect(screen.queryByRole('img', MEDAL)).not.toBeInTheDocument();
@@ -145,8 +147,30 @@ describe('LessonsPage', () => {
     expect(screen.getByText('Médailles : 1 sur 1')).toBeInTheDocument();
   });
 
+  it('invites the child to refresh a lesson once two days have passed', async () => {
+    mocks.fetchMasteries.mockResolvedValue({
+      'CM1/addition_near_round': { grade: 'silver', nextGradeAt: inDays(-1) },
+    });
+    renderAt('/lessons');
+    const link = screen.findByRole('link', { name: /Ajouter 8, 9, 18, 19….*À réactiver/ });
+    fireEvent.click(await link);
+    expect(
+      await screen.findByText("C'est le moment : refais l'exercice pour passer à l'or !")
+    ).toBeInTheDocument();
+  });
+
+  it('gives the times tables the lowest medal of all the tables', async () => {
+    mocks.fetchCatalog.mockResolvedValue({ CM1: { multiplication: ['multiplication_tables'] } });
+    mocks.fetchMasteries.mockResolvedValue({
+      'times-tables/6': { grade: 'gold', nextGradeAt: null },
+      'times-tables/7': bronze,
+    });
+    renderAt('/lessons');
+    expect(await screen.findByRole('img', MEDAL)).toBeInTheDocument();
+  });
+
   it('stays usable when the medals cannot be loaded', async () => {
-    mocks.fetchCompleted.mockRejectedValue(new Error('network'));
+    mocks.fetchMasteries.mockRejectedValue(new Error('network'));
     renderAt('/lessons');
     fireEvent.click(await screen.findByRole('link', { name: /Ajouter 8, 9, 18, 19…/ }));
     expect(await screen.findByRole('button', { name: "Commencer l'exercice" })).toBeEnabled();
@@ -164,7 +188,7 @@ describe('LessonPage', () => {
 
   it('starts from the closest level and marks the levels already completed', async () => {
     mocks.level = 'CP';
-    mocks.fetchCompleted.mockResolvedValue([{ level: 'CM1', notion: 'addition_near_round' }]);
+    mocks.fetchMasteries.mockResolvedValue({ 'CM1/addition_near_round': bronze });
     renderAt('/lessons/addition_near_round');
 
     const levels = within(await screen.findByRole('group', { name: 'Niveau' }));
@@ -198,7 +222,7 @@ describe('lesson training', () => {
   it('details the trick after a miss, waits for the child and keeps the progress', async () => {
     await startTraining();
     await succeed(1);
-    expect(screen.getByLabelText('1 réussis sur 10')).toBeInTheDocument();
+    expect(screen.getByLabelText('1 réussis sur 5')).toBeInTheDocument();
     await answer(350);
 
     expect(screen.getByText('254 + 100 = 354')).toBeInTheDocument();
@@ -208,7 +232,7 @@ describe('lesson training', () => {
 
     next();
     expect(await screen.findByPlaceholderText('?')).toBeInTheDocument();
-    expect(screen.getByLabelText('1 réussis sur 10')).toBeInTheDocument();
+    expect(screen.getByLabelText('1 réussis sur 5')).toBeInTheDocument();
   });
 
   it('uses the time limit of the back, and a timeout costs nothing', async () => {
@@ -216,29 +240,36 @@ describe('lesson training', () => {
     await startTraining();
     expect(await screen.findByText('Temps écoulé !', {}, { timeout: 2500 })).toBeInTheDocument();
     expect(screen.getByText('354 − 1 = 353')).toBeInTheDocument();
-    expect(screen.getByLabelText('0 réussis sur 10')).toBeInTheDocument();
+    expect(screen.getByLabelText('0 réussis sur 5')).toBeInTheDocument();
   });
 
-  it('saves the medal once at 10, reveals it with its sound, and can be redone', async () => {
+  it('saves the medal once at 5, reveals it with its sound, and can be redone', async () => {
     await startTraining();
     await finish();
 
     expect(screen.getByText('Bravo, tu es entraîné !')).toBeInTheDocument();
-    expect(await screen.findByText('Astuce maîtrisée')).toBeInTheDocument();
-    expect(mocks.complete).toHaveBeenCalledTimes(1);
-    expect(mocks.complete.mock.calls[0][1]).toEqual({
-      level: 'CM1',
-      notion: 'addition_near_round',
-    });
+    expect(await screen.findByRole('img', MEDAL)).toBeInTheDocument();
+    expect(mocks.practise).toHaveBeenCalledTimes(1);
+    expect(mocks.practise.mock.calls[0][1]).toBe('CM1/addition_near_round');
     expect(mocks.play).toHaveBeenCalledWith('unlock');
-    await waitFor(() => expect(mocks.fetchCompleted).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(mocks.fetchMasteries).toHaveBeenCalledTimes(2));
 
     fireEvent.click(screen.getByRole('button', { name: "Refaire l'exercice" }));
-    expect(await screen.findByLabelText('0 réussis sur 10')).toBeInTheDocument();
+    expect(await screen.findByLabelText('0 réussis sur 5')).toBeInTheDocument();
+  });
+
+  it('keeps the medal and says when to come back when the child revises too early', async () => {
+    mocks.practise.mockResolvedValue({ ...bronze, upgraded: false });
+    await startTraining();
+    await finish();
+    expect(
+      await screen.findByText("Rejoue après-demain pour passer à l'argent.")
+    ).toBeInTheDocument();
+    expect(mocks.play).not.toHaveBeenCalledWith('unlock');
   });
 
   it('keeps the success when the medal cannot be saved, and retries', async () => {
-    mocks.complete.mockRejectedValueOnce(new Error('network'));
+    mocks.practise.mockRejectedValueOnce(new Error('network'));
     await startTraining();
     await finish();
 
@@ -247,7 +278,7 @@ describe('lesson training', () => {
     expect(mocks.play).not.toHaveBeenCalledWith('unlock');
 
     fireEvent.click(screen.getByRole('button', { name: 'Réessayer' }));
-    expect(await screen.findByText('Astuce maîtrisée')).toBeInTheDocument();
-    expect(mocks.complete).toHaveBeenCalledTimes(2);
+    expect(await screen.findByRole('img', MEDAL)).toBeInTheDocument();
+    expect(mocks.practise).toHaveBeenCalledTimes(2);
   });
 });

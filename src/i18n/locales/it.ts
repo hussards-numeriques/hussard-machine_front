@@ -736,7 +736,22 @@ export const it = {
     trainedTitle: 'Bravo, ora sei allenato!',
     trainedText: '{{goal}} calcoli riusciti in tempo: il trucco è tuo.',
     redo: "Rifai l'esercizio",
-    medal: 'Trucco imparato',
+    medals: { bronze: 'Medaglia di bronzo', silver: "Medaglia d'argento", gold: "Medaglia d'oro" },
+    dueBadge: 'Da ripassare',
+    mastery: {
+      first: "Completa l'esercizio per vincere il bronzo.",
+      due: {
+        silver: "È il momento: rifai l'esercizio per passare all'argento!",
+        gold: "È il momento: rifai l'esercizio per passare all'oro!",
+      },
+      wait: {
+        silver: "Rigioca {{when}} per passare all'argento.",
+        gold: "Rigioca {{when}} per passare all'oro.",
+      },
+      done: 'Oro: ormai lo sai per sempre!',
+      needsOneTable: 'Per una medaglia, scegli una sola tabellina.',
+      needsTime: 'Per una medaglia, imposta il tempo a {{seconds}} secondi o meno.',
+    },
     medalCount: 'Medaglie: {{earned}} su {{total}}',
     medalFailed: 'Non è stato possibile salvare la tua medaglia.',
     status: {

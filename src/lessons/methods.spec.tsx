@@ -14,7 +14,10 @@ import { LESSON_TEXTS } from './texts';
 import { TrickSteps } from './TrickSteps';
 import { WrittenLesson } from './WrittenLesson';
 
-vi.mock('../hooks/useLessons', () => ({ useIsLessonCompleted: () => () => false }));
+vi.mock('../hooks/useLessons', () => ({
+  useMasteries: () => ({}),
+  useNotionMedal: () => () => ({ due: false }),
+}));
 
 const METHOD_NOTIONS = NOTIONS.filter(isMethodNotion);
 

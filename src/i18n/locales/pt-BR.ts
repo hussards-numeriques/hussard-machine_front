@@ -740,7 +740,22 @@ export const ptBR = {
     trainedTitle: 'Parabéns, você já domina o truque!',
     trainedText: '{{goal}} contas certas no tempo: o truque é seu.',
     redo: 'Refazer o exercício',
-    medal: 'Truque dominado',
+    medals: { bronze: 'Medalha de bronze', silver: 'Medalha de prata', gold: 'Medalha de ouro' },
+    dueBadge: 'Hora de revisar',
+    mastery: {
+      first: 'Complete o exercício para ganhar o bronze.',
+      due: {
+        silver: 'Chegou a hora: refaça o exercício para passar à prata!',
+        gold: 'Chegou a hora: refaça o exercício para passar ao ouro!',
+      },
+      wait: {
+        silver: 'Jogue de novo {{when}} para passar à prata.',
+        gold: 'Jogue de novo {{when}} para passar ao ouro.',
+      },
+      done: 'Ouro: você aprendeu de vez!',
+      needsOneTable: 'Para ganhar uma medalha, escolha uma só tabuada.',
+      needsTime: 'Para ganhar uma medalha, ajuste o tempo para {{seconds}} segundos ou menos.',
+    },
     medalCount: 'Medalhas: {{earned}} de {{total}}',
     medalFailed: 'Não foi possível salvar sua medalha.',
     status: {

@@ -1,6 +1,6 @@
 import i18n from '../i18n';
 
-function parseIsoAsUtc(iso: string): Date {
+export function parseIsoAsUtc(iso: string): Date {
   const hasTimezone = /[Zz]|[+-]\d{2}:\d{2}$/.test(iso);
   return new Date(hasTimezone ? iso : `${iso}Z`);
 }

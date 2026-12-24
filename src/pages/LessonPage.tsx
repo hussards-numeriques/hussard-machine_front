@@ -5,9 +5,7 @@ import { BackControl } from '../components/BackControl';
 import { Mascot } from '../components/Mascot';
 import { PracticeCatalogGate } from '../components/practice/PracticeCatalogGate';
 import { usePlayerProfile } from '../hooks/usePlayerProfile';
-import { useIsLessonCompleted } from '../hooks/useLessons';
 import { usePreloadHandwriting } from '../hooks/usePreloadHandwriting';
-import { LessonMedal } from '../lessons/LessonMedal';
 import { NotionDrill } from '../lessons/NotionDrill';
 import { LESSON_PAGE_CLASS } from '../lessons/layout';
 import { lessonOf } from '../lessons/registry';
@@ -20,7 +18,6 @@ const LessonView: React.FC<{ notion: Notion; levels: Level[] }> = ({ notion, lev
   const { t } = useTranslation();
   const requestedLevel = (useLocation().state as { level?: unknown } | null)?.level;
   const profileLevel = usePlayerProfile().data?.level;
-  const isCompleted = useIsLessonCompleted();
   const [chosenLevel, setChosenLevel] = useState<Level | null>(null);
   const preferredLevel = LEVELS.find((level) => level === (requestedLevel ?? profileLevel));
   const level = chosenLevel ?? closestLevel(levels, preferredLevel ?? levels[0]);
@@ -31,10 +28,7 @@ const LessonView: React.FC<{ notion: Notion; levels: Level[] }> = ({ notion, lev
   const header = (
     <header className="space-y-3">
       <BackControl label={t('lessons.back')} to="/lessons" />
-      <div className="flex items-center gap-3">
-        <h1 className="text-3xl font-black text-primary-dark">{resolveNotionLabel(notion, t)}</h1>
-        {isCompleted(level, notion) && <LessonMedal className="text-4xl" />}
-      </div>
+      <h1 className="text-3xl font-black text-primary-dark">{resolveNotionLabel(notion, t)}</h1>
     </header>
   );
 

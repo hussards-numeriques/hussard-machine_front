@@ -731,7 +731,22 @@ export const en = {
     trainedTitle: "Well done, you're trained!",
     trainedText: '{{goal}} calculations right in time: the trick is yours.',
     redo: 'Do the exercise again',
-    medal: 'Trick mastered',
+    medals: { bronze: 'Bronze medal', silver: 'Silver medal', gold: 'Gold medal' },
+    dueBadge: 'Time to refresh',
+    mastery: {
+      first: 'Complete the exercise to win bronze.',
+      due: {
+        silver: "It's time: do the exercise again to reach silver!",
+        gold: "It's time: do the exercise again to reach gold!",
+      },
+      wait: {
+        silver: 'Play again {{when}} to reach silver.',
+        gold: 'Play again {{when}} to reach gold.',
+      },
+      done: 'Gold: you know it for good!',
+      needsOneTable: 'For a medal, choose a single table.',
+      needsTime: 'For a medal, set the time to {{seconds}} seconds or less.',
+    },
     medalCount: 'Medals: {{earned}} out of {{total}}',
     medalFailed: 'Your medal could not be saved.',
     status: {

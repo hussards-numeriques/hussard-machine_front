@@ -745,7 +745,22 @@ export const de = {
     trainedTitle: 'Super, du hast es drauf!',
     trainedText: '{{goal}} Aufgaben in der Zeit gelöst: Der Trick gehört dir.',
     redo: 'Übung wiederholen',
-    medal: 'Trick gemeistert',
+    medals: { bronze: 'Bronzemedaille', silver: 'Silbermedaille', gold: 'Goldmedaille' },
+    dueBadge: 'Auffrischen',
+    mastery: {
+      first: 'Schaffe die Übung und hol dir Bronze.',
+      due: {
+        silver: 'Jetzt ist es so weit: Wiederhole die Übung und hol dir Silber!',
+        gold: 'Jetzt ist es so weit: Wiederhole die Übung und hol dir Gold!',
+      },
+      wait: {
+        silver: 'Spiel {{when}} noch einmal und hol dir Silber.',
+        gold: 'Spiel {{when}} noch einmal und hol dir Gold.',
+      },
+      done: 'Gold: Das sitzt jetzt für immer!',
+      needsOneTable: 'Für eine Medaille wähle nur eine Reihe.',
+      needsTime: 'Für eine Medaille stell höchstens {{seconds}} Sekunden ein.',
+    },
     medalCount: 'Medaillen: {{earned}} von {{total}}',
     medalFailed: 'Deine Medaille konnte nicht gespeichert werden.',
     status: {

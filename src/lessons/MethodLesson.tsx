@@ -2,13 +2,16 @@ import React, { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../components/Button';
 import { ChoiceButton } from '../components/practice/PracticeSetupControls';
-import { useIsLessonCompleted } from '../hooks/useLessons';
+import { useNotionMedal } from '../hooks/useLessons';
 import { resolveLevelLabel } from '../lib/grades';
+import { lessonIdOf } from '../lib/mastery';
 import { TRAINING_GOAL } from '../lib/practice';
 import { LessonMedal } from './LessonMedal';
 import { LessonTraining } from './LessonTraining';
 import { LessonVideo, type VideoScene } from './LessonVideo';
+import { MasteryStatus } from './MasteryStatus';
 import type { LessonContentProps } from './registry';
+import type { PracticeTopic } from '../services/practice';
 import type { ExplainTrick } from './trick';
 
 interface MethodLessonProps extends LessonContentProps {
@@ -34,18 +37,20 @@ export const MethodLesson: React.FC<MethodLessonProps> = ({
   explainTrick,
 }) => {
   const { t } = useTranslation();
-  const isCompleted = useIsLessonCompleted();
+  const medalOf = useNotionMedal();
+  const topic: PracticeTopic = { kind: 'notion', level, notion };
+  const lessonId = lessonIdOf(topic);
   const [isTraining, setIsTraining] = useState(false);
 
   if (isTraining) {
     return (
       <LessonTraining
-        topic={{ kind: 'notion', level, notion }}
+        topic={topic}
         goal={TRAINING_GOAL}
         quitLabel={t('lessons.quitTraining')}
         successText={t('lessons.trainedText', { goal: TRAINING_GOAL })}
         explainTrick={explainTrick}
-        medal={{ level, notion }}
+        lessonId={lessonId}
         onQuit={() => setIsTraining(false)}
       />
     );
@@ -69,11 +74,14 @@ export const MethodLesson: React.FC<MethodLessonProps> = ({
                 className="flex items-center justify-center gap-2"
               >
                 {resolveLevelLabel(option, t, 'short')}
-                {isCompleted(option, notion) && <LessonMedal className="text-xl" />}
+                {medalOf(option, notion).grade && (
+                  <LessonMedal {...medalOf(option, notion)} className="text-xl" />
+                )}
               </ChoiceButton>
             ))}
           </div>
         )}
+        <MasteryStatus lessonId={lessonId} />
         <Button size="lg" className="w-full" onClick={() => setIsTraining(true)}>
           {t('lessons.startTraining')}
         </Button>

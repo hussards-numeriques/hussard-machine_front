@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   fetchCatalog: vi.fn(),
   fetchQuestion: vi.fn(),
   fetchTimesTables: vi.fn(),
+  practise: vi.fn(),
 }));
 
 vi.mock('canvas-confetti', () => ({ default: Object.assign(vi.fn(), { reset: vi.fn() }) }));
@@ -40,6 +41,11 @@ vi.mock('../services/practice', () => ({
   fetchPracticeCatalog: mocks.fetchCatalog,
   fetchPracticeQuestion: mocks.fetchQuestion,
   fetchPracticeTimesTables: mocks.fetchTimesTables,
+}));
+
+vi.mock('../services/lessons', () => ({
+  fetchMasteries: async () => ({}),
+  practiseLesson: mocks.practise,
 }));
 
 const catalog: PracticeCatalog = {
@@ -90,6 +96,7 @@ describe('NotionDrill', () => {
     localStorage.clear();
     mocks.fetchCatalog.mockResolvedValue(catalog);
     mocks.fetchTimesTables.mockResolvedValue([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    mocks.practise.mockResolvedValue({ grade: 'bronze', nextGradeAt: null, upgraded: true });
     let value = 0;
     mocks.fetchQuestion.mockImplementation(async () => doubleOf(++value));
   });
@@ -97,7 +104,7 @@ describe('NotionDrill', () => {
   it('gives 12 seconds per question to a notion learnt by heart', async () => {
     renderPage();
     fireEvent.click(await screen.findByRole('button', { name: "C'est parti !" }));
-    expect(await screen.findByText('0 réussis sur 10')).toBeInTheDocument();
+    expect(await screen.findByText('0 réussis sur 5')).toBeInTheDocument();
     expect(await screen.findByText(/^1[12]s$/)).toBeInTheDocument();
     expect(mocks.fetchQuestion.mock.calls[0][1]).toEqual({
       kind: 'notion',
@@ -149,6 +156,28 @@ describe('NotionDrill', () => {
     );
     expect(table(8)).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByLabelText('Secondes par question')).toHaveValue(15);
+    expect(mocks.practise).not.toHaveBeenCalled();
+  });
+
+  it('gives a medal for a single times table, 12 seconds at most', async () => {
+    renderPage('multiplication_tables');
+    await screen.findByRole('button', { name: 'Table de 6' });
+    expect(screen.getByText('Pour une médaille, choisis une seule table.')).toBeInTheDocument();
+    fireEvent.click(table(7));
+    setSeconds('13');
+    expect(
+      screen.getByText('Pour une médaille, règle le temps sur 12 secondes ou moins.')
+    ).toBeInTheDocument();
+    setSeconds('12');
+    expect(screen.getByText("Réussis l'exercice pour gagner le bronze.")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: "C'est parti !" }));
+    for (let index = 1; index <= 5; index++) {
+      await answer(index * 2);
+      if (index < 5) fireEvent.click(screen.getByRole('button', { name: 'Question suivante' }));
+    }
+    await waitFor(() => expect(mocks.practise).toHaveBeenCalledTimes(1));
+    expect(mocks.practise.mock.calls[0][1]).toBe('times-tables/7');
   });
 
   it('lets the times tables retry when they fail to load', async () => {

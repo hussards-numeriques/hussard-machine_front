@@ -9,13 +9,11 @@ import { IconUnlockToast } from '../components/icons/IconUnlockToast';
 import { PracticeQuestionCard } from '../components/practice/PracticeQuestionCard';
 import { ProgressSteps } from '../components/practice/ProgressSteps';
 import { QuestionClock } from '../components/practice/QuestionClock';
-import { useCompleteLesson } from '../hooks/useLessons';
+import { usePractiseLesson } from '../hooks/useLessons';
 import { isSubscriptionRequiredError, usePracticeQuestion } from '../hooks/usePractice';
 import { useSound } from '../hooks/useSound';
 import { useUnlockedIcons } from '../hooks/useUnlockedIcons';
-import type { Level } from '../lib/grades';
 import { resolvePracticeTopicLabel } from '../lib/labels';
-import type { Notion } from '../lib/notions';
 import {
   TYPING_GRACE_SECONDS,
   answerQuestion,
@@ -29,25 +27,28 @@ import {
   type SeriesLength,
 } from '../lib/practice';
 import type { PlayerIcon } from '../services/icons';
+import type { PractisedLesson } from '../services/lessons';
 import type { PracticeTopic } from '../services/practice';
 import { LessonMedal } from './LessonMedal';
 import type { ExplainTrick } from './trick';
 import { TrickSteps } from './TrickSteps';
-
-type MedalStatus = 'idle' | 'pending' | 'success' | 'error';
+import { useMasteryText } from './useMasteryText';
 
 const TrainingSuccess: React.FC<{
   text: string;
-  medalStatus: MedalStatus;
+  practised?: PractisedLesson;
+  medalFailed: boolean;
   onRetryMedal: () => void;
   onRedo: () => void;
-}> = ({ text, medalStatus, onRetryMedal, onRedo }) => {
+}> = ({ text, practised, medalFailed, onRetryMedal, onRedo }) => {
   const { t } = useTranslation();
   const play = useSound();
+  const masteryText = useMasteryText();
+  const upgraded = practised?.upgraded ?? false;
 
   useEffect(() => {
-    if (medalStatus === 'success') play('unlock');
-  }, [medalStatus, play]);
+    if (upgraded) play('unlock');
+  }, [upgraded, play]);
 
   useEffect(() => {
     confetti({
@@ -68,15 +69,18 @@ const TrainingSuccess: React.FC<{
         {t('lessons.trainedTitle')}
       </h2>
       <p className="text-slate-600">{text}</p>
-      {medalStatus === 'success' && (
+      {practised && (
         <div className="space-y-1 animate-pop-in">
-          <LessonMedal className="text-8xl" />
-          <p aria-hidden="true" className="font-black text-amber-600">
-            {t('lessons.medal')}
-          </p>
+          <LessonMedal grade={practised.grade} className={upgraded ? 'text-8xl' : 'text-5xl'} />
+          {upgraded && (
+            <p aria-hidden="true" className="text-xl font-black text-slate-700">
+              {t(`lessons.medals.${practised.grade}`)}
+            </p>
+          )}
+          <p className="text-sm font-bold text-slate-600">{masteryText(practised)}</p>
         </div>
       )}
-      {medalStatus === 'error' && (
+      {medalFailed && (
         <div role="alert" className="space-y-2">
           <p className="text-sm font-semibold text-slate-500">{t('lessons.medalFailed')}</p>
           <Button variant="secondary" size="sm" onClick={onRetryMedal}>
@@ -177,7 +181,7 @@ interface LessonTrainingProps {
   successText: string;
   chosenTimeLimit?: number | null;
   explainTrick?: ExplainTrick;
-  medal?: { level: Level; notion: Notion };
+  lessonId?: string;
   onQuit: () => void;
 }
 
@@ -188,16 +192,16 @@ export const LessonTraining: React.FC<LessonTrainingProps> = ({
   successText,
   chosenTimeLimit,
   explainTrick,
-  medal,
+  lessonId,
   onQuit,
 }) => {
   const start = () => startSeries(topic, goal, Date.now());
   const [series, setSeries] = useState(start);
   const { unlockedIcons, handleIconUnlocked } = useUnlockedIcons();
-  const { mutate, status } = useCompleteLesson();
+  const { mutate, data, isError } = usePractiseLesson();
 
   const saveMedal = () => {
-    if (medal) mutate(medal);
+    if (lessonId) mutate(lessonId);
   };
 
   return (
@@ -206,7 +210,8 @@ export const LessonTraining: React.FC<LessonTrainingProps> = ({
       {isTrainingComplete(series) ? (
         <TrainingSuccess
           text={successText}
-          medalStatus={status}
+          practised={data}
+          medalFailed={isError}
           onRetryMedal={saveMedal}
           onRedo={() => setSeries(start())}
         />

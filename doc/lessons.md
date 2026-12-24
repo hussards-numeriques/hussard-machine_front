@@ -26,7 +26,7 @@ locales (`resolveNotionLabel`). A notion the front does not know is dropped from
 Both are lazy and sit behind `PracticeCatalogGate` (subscription check, then catalog).
 
 - `LessonsPage`: level select (profile level first), notions grouped by category with their
-  status, medals, and the count of medals earned out of the `available` lessons of the level.
+  status, medals, and the count of lessons with a medal at the level.
 - `LessonPage`: level from the navigation state, else from the profile, else the closest level
   that teaches the notion. An unknown or untaught notion goes back to `/lessons`.
 
@@ -38,7 +38,7 @@ Both are lazy and sit behind `PracticeCatalogGate` (subscription check, then cat
    light. It starts when the child presses play and pauses when the page is hidden. The music
    follows it (see [sound.md](sound.md)). With reduced motion, the pictures are still but the
    scenes keep advancing.
-3. **Exercise** (`LessonTraining`, below): 10 correct answers, each within the `time_limit_seconds`
+3. **Exercise** (`LessonTraining`, below): 5 correct answers, each within the `time_limit_seconds`
    sent by the back, the same as in the real game. No extra typing time here. The correction details
    the trick with the numbers of the question (`TrickSteps`): a sentence, then the calculation.
 
@@ -51,25 +51,34 @@ time. Misses and timeouts are unlimited, never counted and never shown as a scor
 displayed, waits for the child, then another question comes. Only a success moves the progress.
 
 - `chosenTimeLimit`: absent = the back's limit, `null` = no clock, a number = the drill's setting.
-- `medal`: absent = nothing to save (drills).
+- `lessonId`: the medal to save. Absent = the exercise gives no medal.
 
 ## Drill (`NotionDrill`)
 
 Shown on `recall` pages: level (if several teach the notion) or times tables, time per
-question (none, or 2 to 99 s), number of successes to reach (5, 10 or 20), then `LessonTraining`. Once the
+question (none, or 2 to 99 s), number of successes to reach (5 by default, 10 or 20), then `LessonTraining`. Once the
 child begins to answer, 5 more seconds are granted, once per question. Practice itself only
 simulates ranked games: revising one notion or the tables happens here.
 
 ## Medals
 
-« Astuce maîtrisée » (`LessonMedal`) is earned per notion **and** level when the exercise reaches 10.
+One medal per lesson, by heart or method, that goes **bronze, silver, gold**: the new grade replaces
+the former one. The first success gives bronze, then each grade opens two days (UTC dates) after the
+former one, so that the child comes back when the trick starts to fade. Revising earlier is allowed
+and changes nothing. The back decides (`LessonMastery` there); the front only displays.
 
-- `PUT /me/lessons/{level}/{notion}`: sent once at 10. If it fails, the success screen stays, with
-  a message and a retry button. Redoing the exercise sends it again; the back keeps the first date.
-- `GET /me/lessons`: `{ completed: [{ level, notion, completed_at }] }`. If it fails, the lessons
+- A lesson is named by its path (`lessonIdOf`): `CM1/doubles`, or `times-tables/7`. Times tables have
+  one medal each, whatever the level; the lesson list shows the lowest one, once every table has one.
+- In a drill, any number of successes counts, but the medal needs 12 s or less per question and, for
+  the tables, a single table. `MasteryStatus` says what is missing, just above the start button.
+- `MasteryStatus`: the medal and one sentence (`useMasteryText`): win it, come back in 2 days, it is
+  time, done. When a grade is open, the medal has an orange dot and the lesson list shows « À réactiver ».
+- `PUT /me/lessons/{lessonId}`: sent once on success, returns the medal and `upgraded`. If it fails,
+  the success screen stays, with a message and a retry button.
+- `GET /me/lessons`: `{ masteries: [{ lesson, grade, next_grade_at }] }`. If it fails, the lessons
   work without medals.
 
-Code: `src/services/lessons.ts`, `src/hooks/useLessons.ts`.
+Code: `src/lib/mastery.ts`, `src/services/lessons.ts`, `src/hooks/useLessons.ts`.
 
 ## Layout
 
