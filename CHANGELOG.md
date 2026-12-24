@@ -1,5 +1,22 @@
 # Calc Rush Front
 
+## [0.44.0] - 2026-12-24
+
+### Fixed
+
+- Every lesson exercise now follows the same rule: get 5, 10 or 20 calculations right in time. A mistake or a timeout shows the correction and gives another chance; it is never counted, and there is no score any more. By-heart drills (times tables, doubles…) wrongly used the scored practice series.
+- Lesson texts no longer leave a single word or number alone on the last line.
+
+### Changed
+
+- The back button of the lessons is a real, visible button.
+- « Ajouter 8, 9, 18, 19… » also covers numbers ending in 8 (go to the round number, take 2 away): explanation, video and corrections. « Ajouter 11 » and « Enlever 11 » become « 11, 21, 31… ».
+- Clearer names for a few notions (two-digit additions, hundreds, products around a square).
+
+### Added
+
+- Eight notions from the matching back version, as lessons to come with their drill: taking away across a ten, × 4 or 8, × 20, 30, 40…, × 15, ÷ 4 or 8, ÷ 5, halving by splitting, going to the next ten.
+
 ## [0.43.0] - 2026-12-24
 
 ### Changed

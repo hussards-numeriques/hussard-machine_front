@@ -123,10 +123,10 @@ describe('lesson access', () => {
 describe('LessonsPage', () => {
   it('lists the notions of the level with their status, and counts available medals only', async () => {
     renderAt('/lessons');
-    expect(await screen.findByRole('link', { name: /Ajouter 9, 19, 99…/ })).toHaveTextContent(
+    expect(await screen.findByRole('link', { name: /Ajouter 8, 9, 18, 19…/ })).toHaveTextContent(
       'Cours'
     );
-    expect(screen.getByRole('link', { name: /Ajouter des centaines/ })).toHaveTextContent(
+    expect(screen.getByRole('link', { name: /Compléter une centaine/ })).toHaveTextContent(
       'Bientôt'
     );
     expect(screen.getByText('Médailles : 0 sur 1')).toBeInTheDocument();
@@ -150,7 +150,7 @@ describe('LessonsPage', () => {
   it('stays usable when the medals cannot be loaded', async () => {
     mocks.fetchCompleted.mockRejectedValue(new Error('network'));
     renderAt('/lessons');
-    fireEvent.click(await screen.findByRole('link', { name: /Ajouter 9, 19, 99…/ }));
+    fireEvent.click(await screen.findByRole('link', { name: /Ajouter 8, 9, 18, 19…/ }));
     expect(await screen.findByRole('button', { name: "Commencer l'exercice" })).toBeEnabled();
   });
 });

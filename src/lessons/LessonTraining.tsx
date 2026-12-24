@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { BackControl } from '../components/BackControl';
 import { Button } from '../components/Button';
 import { Mascot } from '../components/Mascot';
 import { IconUnlockToast } from '../components/icons/IconUnlockToast';
@@ -13,9 +14,10 @@ import { isSubscriptionRequiredError, usePracticeQuestion } from '../hooks/usePr
 import { useSound } from '../hooks/useSound';
 import { useUnlockedIcons } from '../hooks/useUnlockedIcons';
 import type { Level } from '../lib/grades';
+import { resolvePracticeTopicLabel } from '../lib/labels';
 import type { Notion } from '../lib/notions';
 import {
-  TRAINING_GOAL,
+  TYPING_GRACE_SECONDS,
   answerQuestion,
   correctCount,
   currentQuestionIndex,
@@ -24,8 +26,10 @@ import {
   startSeries,
   timeOutQuestion,
   type PracticeSeries,
+  type SeriesLength,
 } from '../lib/practice';
 import type { PlayerIcon } from '../services/icons';
+import type { PracticeTopic } from '../services/practice';
 import { LessonMedal } from './LessonMedal';
 import type { ExplainTrick } from './trick';
 import { TrickSteps } from './TrickSteps';
@@ -33,10 +37,11 @@ import { TrickSteps } from './TrickSteps';
 type MedalStatus = 'idle' | 'pending' | 'success' | 'error';
 
 const TrainingSuccess: React.FC<{
+  text: string;
   medalStatus: MedalStatus;
   onRetryMedal: () => void;
   onRedo: () => void;
-}> = ({ medalStatus, onRetryMedal, onRedo }) => {
+}> = ({ text, medalStatus, onRetryMedal, onRedo }) => {
   const { t } = useTranslation();
   const play = useSound();
 
@@ -62,7 +67,7 @@ const TrainingSuccess: React.FC<{
       <h2 role="status" className="text-2xl font-black text-emerald-600">
         {t('lessons.trainedTitle')}
       </h2>
-      <p className="text-slate-600">{t('lessons.trainedText', { goal: TRAINING_GOAL })}</p>
+      <p className="text-slate-600">{text}</p>
       {medalStatus === 'success' && (
         <div className="space-y-1 animate-pop-in">
           <LessonMedal className="text-8xl" />
@@ -94,7 +99,8 @@ const TrainingSuccess: React.FC<{
 
 interface TrainingRunProps {
   series: PracticeSeries;
-  explainTrick: ExplainTrick;
+  explainTrick?: ExplainTrick;
+  chosenTimeLimit?: number | null;
   onSeriesChange: (update: (series: PracticeSeries) => PracticeSeries) => void;
   onComplete: () => void;
   onIconUnlocked: (icon: PlayerIcon) => void;
@@ -103,17 +109,23 @@ interface TrainingRunProps {
 const TrainingRun: React.FC<TrainingRunProps> = ({
   series,
   explainTrick,
+  chosenTimeLimit,
   onSeriesChange,
   onComplete,
   onIconUnlocked,
 }) => {
-  const { t } = useTranslation();
-  const { pending } = series;
+  const { t, i18n } = useTranslation();
+  const { topic, length: goal, pending } = series;
   const index = currentQuestionIndex(series);
   const successes = correctCount(series);
   const willComplete = isTrainingComplete(nextQuestion(series));
-  const question = usePracticeQuestion(series, successes < TRAINING_GOAL - 1, onIconUnlocked);
-  const timeLimitSeconds = question.data?.timeLimitSeconds;
+  const needsAnother = pending === null ? successes < goal - 1 : !willComplete;
+  const question = usePracticeQuestion(series, needsAnother, onIconUnlocked);
+  const [startedIndex, setStartedIndex] = useState<number | null>(null);
+  const typingGrace = startedIndex === index ? TYPING_GRACE_SECONDS : 0;
+  const chosenSeconds = chosenTimeLimit ? chosenTimeLimit + typingGrace : null;
+  const timeLimitSeconds =
+    chosenTimeLimit === undefined ? question.data?.timeLimitSeconds : chosenSeconds;
 
   const handleAnswer = (given: number, expected: number) => {
     const answered = answerQuestion(series, given, expected);
@@ -129,22 +141,28 @@ const TrainingRun: React.FC<TrainingRunProps> = ({
 
   return (
     <>
-      <div className="flex min-h-[2rem] justify-end">
-        {pending === null && timeLimitSeconds !== undefined && (
+      <div className="flex min-h-[2rem] items-center justify-between gap-3">
+        <span className="rounded-full bg-primary/10 px-3 py-1 text-sm font-black text-primary-dark">
+          {resolvePracticeTopicLabel(topic, t, i18n.language)}
+        </span>
+        {question.data && pending === null && timeLimitSeconds && (
           <QuestionClock key={index} seconds={timeLimitSeconds} onExpire={handleTimeOut} />
         )}
       </div>
       <ProgressSteps
-        label={t('lessons.goal', { successes, goal: TRAINING_GOAL })}
+        label={t('lessons.goal', { successes, goal })}
         current={successes}
-        total={TRAINING_GOAL}
+        total={goal}
       />
       <PracticeQuestionCard
         question={question}
         index={index}
         pending={pending}
         nextLabel={willComplete ? t('lessons.finish') : t('practice.next')}
-        explanation={question.data && <TrickSteps steps={explainTrick(question.data.prompt)} />}
+        explanation={
+          question.data && explainTrick && <TrickSteps steps={explainTrick(question.data.prompt)} />
+        }
+        onStart={() => setStartedIndex(index)}
         onAnswer={handleAnswer}
         onNext={handleNext}
       />
@@ -153,38 +171,41 @@ const TrainingRun: React.FC<TrainingRunProps> = ({
 };
 
 interface LessonTrainingProps {
-  notion: Notion;
-  level: Level;
-  explainTrick: ExplainTrick;
+  topic: PracticeTopic;
+  goal: SeriesLength;
+  quitLabel: string;
+  successText: string;
+  chosenTimeLimit?: number | null;
+  explainTrick?: ExplainTrick;
+  medal?: { level: Level; notion: Notion };
   onQuit: () => void;
 }
 
 export const LessonTraining: React.FC<LessonTrainingProps> = ({
-  notion,
-  level,
+  topic,
+  goal,
+  quitLabel,
+  successText,
+  chosenTimeLimit,
   explainTrick,
+  medal,
   onQuit,
 }) => {
-  const { t } = useTranslation();
-  const start = () =>
-    startSeries({ kind: 'notion', level, notion }, TRAINING_GOAL, Date.now(), null);
+  const start = () => startSeries(topic, goal, Date.now());
   const [series, setSeries] = useState(start);
   const { unlockedIcons, handleIconUnlocked } = useUnlockedIcons();
   const { mutate, status } = useCompleteLesson();
 
-  const saveMedal = () => mutate({ level, notion });
+  const saveMedal = () => {
+    if (medal) mutate(medal);
+  };
 
   return (
     <div className="space-y-4">
-      <button
-        type="button"
-        onClick={onQuit}
-        className="text-sm font-bold text-slate-400 hover:text-primary transition-colors"
-      >
-        {t('lessons.quitTraining')}
-      </button>
+      <BackControl label={quitLabel} onClick={onQuit} />
       {isTrainingComplete(series) ? (
         <TrainingSuccess
+          text={successText}
           medalStatus={status}
           onRetryMedal={saveMedal}
           onRedo={() => setSeries(start())}
@@ -193,6 +214,7 @@ export const LessonTraining: React.FC<LessonTrainingProps> = ({
         <TrainingRun
           series={series}
           explainTrick={explainTrick}
+          chosenTimeLimit={chosenTimeLimit}
           onSeriesChange={setSeries}
           onComplete={saveMedal}
           onIconUnlocked={handleIconUnlocked}

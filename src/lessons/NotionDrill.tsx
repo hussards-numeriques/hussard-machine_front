@@ -2,7 +2,6 @@ import React, { useState, type ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LevelSelect } from '../components/practice/LevelSelect';
-import { PracticeSession } from '../components/practice/PracticeSession';
 import { PracticeSetup, type SetupStep } from '../components/practice/PracticeSetup';
 import {
   PracticeTablesPicker,
@@ -17,7 +16,9 @@ import {
   type TimeLimitSetting,
 } from '../lib/practice';
 import type { PracticeTopic } from '../services/practice';
+import { LessonTraining } from './LessonTraining';
 import type { LessonContentProps } from './registry';
+import { LESSON_PAGE_CLASS } from './layout';
 
 const TablesStep: React.FC<{
   selected: number[];
@@ -66,12 +67,16 @@ export const NotionDrill: React.FC<NotionDrillProps> = ({
 
   if (isRunning) {
     return (
-      <PracticeSession
-        topic={topic}
-        length={length}
-        timeLimitSeconds={timeLimit.enabled ? timeLimit.seconds : null}
-        onQuit={() => setIsRunning(false)}
-      />
+      <div className={LESSON_PAGE_CLASS}>
+        <LessonTraining
+          topic={topic}
+          goal={length}
+          quitLabel={t('practice.backToSetup')}
+          successText={t('lessons.drilledText', { goal: length })}
+          chosenTimeLimit={timeLimit.enabled ? timeLimit.seconds : null}
+          onQuit={() => setIsRunning(false)}
+        />
+      </div>
     );
   }
 
@@ -96,11 +101,13 @@ export const NotionDrill: React.FC<NotionDrillProps> = ({
   });
 
   return (
-    <div className="min-h-screen p-4 pt-20 max-w-md mx-auto w-full space-y-5">
+    <div className={LESSON_PAGE_CLASS}>
       {children}
       <PracticeSetup
         steps={steps}
         length={length}
+        lengthTitle={t('lessons.goalTitle')}
+        lengthHint={t('lessons.goalHint')}
         canStart={!isTables || tables.length > 0}
         onLengthChange={setLength}
         onStart={() => setIsRunning(true)}

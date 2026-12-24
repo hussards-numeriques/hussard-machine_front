@@ -98,7 +98,7 @@ describe('NotionDrill', () => {
   it('gives 12 seconds per question to a notion learnt by heart', async () => {
     renderPage();
     fireEvent.click(await screen.findByRole('button', { name: "C'est parti !" }));
-    expect(await screen.findByText('Question 1 sur 10')).toBeInTheDocument();
+    expect(await screen.findByText('0 réussis sur 10')).toBeInTheDocument();
     expect(await screen.findByText(/^1[12]s$/)).toBeInTheDocument();
     expect(mocks.fetchQuestion.mock.calls[0][1]).toEqual({
       kind: 'notion',
@@ -111,7 +111,7 @@ describe('NotionDrill', () => {
     renderPage('addition_place_value');
     expect(await screen.findByText('Bientôt disponible')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: "C'est parti !" }));
-    expect(await screen.findByText('Question 1 sur 10')).toBeInTheDocument();
+    expect(await screen.findByText('0 réussis sur 10')).toBeInTheDocument();
     expect(screen.queryByText(/^\d+s$/)).not.toBeInTheDocument();
   });
 
@@ -137,21 +137,21 @@ describe('NotionDrill', () => {
     fireEvent.click(screen.getByRole('button', { name: '5' }));
     fireEvent.click(start);
 
-    expect(await screen.findByText('Question 1 sur 5')).toBeInTheDocument();
+    expect(await screen.findByText('0 réussis sur 5')).toBeInTheDocument();
     expect(screen.getByText('Tables de 6 et 7')).toBeInTheDocument();
     expect(mocks.fetchQuestion.mock.calls[0][1]).toEqual({ kind: 'timesTables', tables: [6, 7] });
     for (let index = 1; index <= 5; index++) {
       await answer(index * 2);
       fireEvent.click(
         screen.getByRole('button', {
-          name: index === 5 ? 'Voir mon résultat' : 'Question suivante',
+          name: index === 5 ? 'Terminer' : 'Question suivante',
         })
       );
     }
 
-    fireEvent.click(screen.getByRole('button', { name: 'Rejouer' }));
+    fireEvent.click(screen.getByRole('button', { name: "Refaire l'exercice" }));
     expect(await screen.findByText(/^1[45]s$/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Arrêter la série' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Changer les réglages' }));
     expect(await screen.findByRole('button', { name: 'Table de 6' })).toHaveAttribute(
       'aria-pressed',
       'true'
@@ -173,23 +173,52 @@ describe('NotionDrill', () => {
     expect(await screen.findByText('Subscription page')).toBeInTheDocument();
   });
 
-  it('leaves a timeout out of the score', { timeout: 15000 }, async () => {
+  it(
+    'ends after 5 right answers, whatever the misses and timeouts',
+    { timeout: 15000 },
+    async () => {
+      renderPage();
+      await screen.findByLabelText('Secondes par question');
+      setSeconds('2');
+      fireEvent.click(screen.getByRole('button', { name: '5' }));
+      fireEvent.click(screen.getByRole('button', { name: "C'est parti !" }));
+
+      expect(await screen.findByText('Temps écoulé !', {}, { timeout: 3500 })).toBeInTheDocument();
+      await clickWhenEnabled('Question suivante');
+      expect(screen.getByText('0 réussis sur 5')).toBeInTheDocument();
+
+      for (const missed of [2, 3, 4, 5, 6, 7]) {
+        await answer(0);
+        expect(screen.getByTestId('practice-correction')).toHaveTextContent(String(missed * 2));
+        fireEvent.click(screen.getByRole('button', { name: 'Question suivante' }));
+        expect(screen.getByText('0 réussis sur 5')).toBeInTheDocument();
+      }
+
+      for (const [index, value] of [8, 9, 10, 11].entries()) {
+        await answer(value * 2);
+        fireEvent.click(screen.getByRole('button', { name: 'Question suivante' }));
+        expect(screen.getByText(`${index + 1} réussis sur 5`)).toBeInTheDocument();
+      }
+      await answer(0);
+      fireEvent.click(screen.getByRole('button', { name: 'Question suivante' }));
+      expect(screen.getByText('4 réussis sur 5')).toBeInTheDocument();
+
+      await answer(26);
+      fireEvent.click(screen.getByRole('button', { name: 'Terminer' }));
+      expect(screen.getByText(/^5 calculs réussis/)).toBeInTheDocument();
+      expect(screen.queryByText(/bonnes réponses|à revoir/)).not.toBeInTheDocument();
+    }
+  );
+
+  it('gives 5 more seconds once the child starts typing', { timeout: 10000 }, async () => {
     renderPage();
     await screen.findByLabelText('Secondes par question');
     setSeconds('2');
-    fireEvent.click(screen.getByRole('button', { name: '5' }));
     fireEvent.click(screen.getByRole('button', { name: "C'est parti !" }));
-
-    for (const value of [2, 4, 6, 8]) {
-      await answer(value);
-      fireEvent.click(screen.getByRole('button', { name: 'Question suivante' }));
-    }
-    expect(await screen.findByText('Temps écoulé !', {}, { timeout: 3500 })).toBeInTheDocument();
-    await clickWhenEnabled('Voir mon résultat');
-
-    expect(screen.getByLabelText('4 bonnes réponses sur 4')).toBeInTheDocument();
-    expect(screen.getByText('1 calcul à revoir')).toBeInTheDocument();
-    expect(screen.getAllByLabelText('À revoir')).toHaveLength(1);
+    fireEvent.change(await screen.findByPlaceholderText('?'), { target: { value: '1' } });
+    expect(await screen.findByText(/^[67]s$/)).toBeInTheDocument();
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+    expect(screen.queryByText('Temps écoulé !')).not.toBeInTheDocument();
   });
 
   it.each([

@@ -11,13 +11,13 @@ import { explainAdditionNearRound, nearRoundAdditionSteps, type TrickStep } from
 
 const EXAMPLES = [
   [47, 9],
-  [36, 19],
+  [36, 28],
   [254, 99],
 ] as const;
 
 const SCENE_SECONDS = 5;
 
-const FAMILY = [9, 19, 29, 99] as const;
+const FAMILY = [9, 19, 99, 8, 18, 38] as const;
 
 const written = ({ operator, left, right, result }: TrickStep): string =>
   `${formatBinary(operator, left, right)} = ${formatInteger(result)}`;
@@ -42,7 +42,10 @@ const exampleScenes = (left: number, right: number, t: TFunction): VideoScene[] 
       picture: <NearRoundLine jump={jump} />,
     },
     {
-      caption: t('lessons.additionNearRound.stepBack', { calculation: written(fix) }),
+      caption: t('lessons.additionNearRound.stepBack', {
+        extra: formatInteger(fix.right),
+        calculation: written(fix),
+      }),
       seconds: SCENE_SECONDS,
       picture: <NearRoundLine jump={jump} fix={fix} />,
     },

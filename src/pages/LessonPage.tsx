@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
+import { Navigate, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { BackControl } from '../components/BackControl';
 import { Mascot } from '../components/Mascot';
 import { PracticeCatalogGate } from '../components/practice/PracticeCatalogGate';
 import { usePlayerProfile } from '../hooks/usePlayerProfile';
@@ -8,13 +9,12 @@ import { useIsLessonCompleted } from '../hooks/useLessons';
 import { usePreloadHandwriting } from '../hooks/usePreloadHandwriting';
 import { LessonMedal } from '../lessons/LessonMedal';
 import { NotionDrill } from '../lessons/NotionDrill';
+import { LESSON_PAGE_CLASS } from '../lessons/layout';
 import { LESSONS } from '../lessons/registry';
 import { LEVELS, type Level } from '../lib/grades';
 import { resolveNotionLabel } from '../lib/labels';
 import { isNotion, type Notion } from '../lib/notions';
 import { closestLevel, teachingLevels } from '../lib/practice';
-
-const PAGE = 'min-h-screen p-4 pt-20 max-w-md mx-auto w-full space-y-5';
 
 const LessonNotice: React.FC<{ title: string; text: string }> = ({ title, text }) => (
   <section className="bg-white rounded-3xl shadow-xl border-2 border-slate-100 p-8 text-center space-y-4">
@@ -37,13 +37,8 @@ const LessonView: React.FC<{ notion: Notion; levels: Level[] }> = ({ notion, lev
   usePreloadHandwriting();
 
   const header = (
-    <header className="space-y-1">
-      <Link
-        to="/lessons"
-        className="text-sm font-bold text-slate-400 hover:text-primary transition-colors"
-      >
-        {t('lessons.back')}
-      </Link>
+    <header className="space-y-3">
+      <BackControl label={t('lessons.back')} to="/lessons" />
       <div className="flex items-center gap-3">
         <h1 className="text-3xl font-black text-primary-dark">{resolveNotionLabel(notion, t)}</h1>
         {isCompleted(level, notion) && <LessonMedal className="text-4xl" />}
@@ -53,7 +48,7 @@ const LessonView: React.FC<{ notion: Notion; levels: Level[] }> = ({ notion, lev
 
   if (lesson.kind === 'available') {
     return (
-      <div className={PAGE}>
+      <div className={LESSON_PAGE_CLASS}>
         {header}
         <lesson.Content {...contentProps} />
       </div>

@@ -52,7 +52,6 @@ export interface PracticeSeries {
   topic: PracticeTopic;
   length: SeriesLength;
   runId: number;
-  timeLimitSeconds: number | null;
   outcomes: PracticeOutcome[];
   pending: PendingAnswer | null;
 }
@@ -60,9 +59,8 @@ export interface PracticeSeries {
 export const startSeries = (
   topic: PracticeTopic,
   length: SeriesLength,
-  runId: number,
-  timeLimitSeconds: number | null
-): PracticeSeries => ({ topic, length, runId, timeLimitSeconds, outcomes: [], pending: null });
+  runId: number
+): PracticeSeries => ({ topic, length, runId, outcomes: [], pending: null });
 
 export const currentQuestionIndex = (series: PracticeSeries): number => series.outcomes.length;
 
@@ -108,7 +106,7 @@ export const toReviewCount = (series: PracticeSeries): number =>
 export const TRAINING_GOAL: SeriesLength = 10;
 
 export const isTrainingComplete = (series: PracticeSeries): boolean =>
-  correctCount(series) >= TRAINING_GOAL;
+  correctCount(series) >= series.length;
 
 export type PracticeRating = 'perfect' | 'great' | 'good' | 'keepGoing';
 

@@ -16,17 +16,11 @@ import { PracticeRun } from './PracticeRun';
 interface PracticeSessionProps {
   topic: PracticeTopic;
   length: SeriesLength;
-  timeLimitSeconds: number | null;
   onQuit: () => void;
 }
 
-export const PracticeSession: React.FC<PracticeSessionProps> = ({
-  topic,
-  length,
-  timeLimitSeconds,
-  onQuit,
-}) => {
-  const start = () => startSeries(topic, length, Date.now(), timeLimitSeconds);
+export const PracticeSession: React.FC<PracticeSessionProps> = ({ topic, length, onQuit }) => {
+  const start = () => startSeries(topic, length, Date.now());
   const [series, setSeries] = useState(start);
   const { unlockedIcons, handleIconUnlocked } = useUnlockedIcons();
 

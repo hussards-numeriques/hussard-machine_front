@@ -24,7 +24,6 @@ const LevelPractice: React.FC = () => {
       <PracticeSession
         topic={{ kind: 'level', level }}
         length={length}
-        timeLimitSeconds={null}
         onQuit={() => setIsRunning(false)}
       />
     );

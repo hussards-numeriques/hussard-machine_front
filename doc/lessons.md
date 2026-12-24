@@ -6,7 +6,7 @@ question and lists, per level, the notions it teaches (`GET /practice/catalog`).
 
 ## Notions
 
-`src/lib/notions.ts` lists the 53 notions shared with the back. Labels are `notions.*` in the six
+`src/lib/notions.ts` lists the 61 notions shared with the back. Labels are `notions.*` in the six
 locales (`resolveNotionLabel`). A notion the front does not know is dropped from the catalog.
 
 ## Registry (`src/lessons/registry.ts`)
@@ -36,17 +36,25 @@ Both are lazy and sit behind `PracticeCatalogGate` (subscription check, then cat
    light. It starts when the child presses play and pauses when the page is hidden. The music
    follows it (see [sound.md](sound.md)). With reduced motion, the pictures are still but the
    scenes keep advancing.
-3. **Exercise** (`LessonTraining`): 10 correct answers, each within the `time_limit_seconds` sent
-   by the back, the same as in the real game. No extra typing time here. Misses and timeouts are
-   unlimited, not counted and never lower the progress: the correction details the trick with the
-   numbers of the question (`TrickSteps`) and waits for the child.
+3. **Exercise** (`LessonTraining`, below): 10 correct answers, each within the `time_limit_seconds`
+   sent by the back, the same as in the real game. No extra typing time here. The correction details
+   the trick with the numbers of the question (`TrickSteps`).
 
 The difficulty is the school level. The choice only shows when several levels teach the notion.
+
+## Exercise (`LessonTraining`)
+
+The only exercise of the lessons, method and drill alike: the child must **succeed** `goal` times in
+time. Misses and timeouts are unlimited, never counted and never shown as a score: the correction is
+displayed, waits for the child, then another question comes. Only a success moves the progress.
+
+- `chosenTimeLimit`: absent = the back's limit, `null` = no clock, a number = the drill's setting.
+- `medal`: absent = nothing to save (drills).
 
 ## Drill (`NotionDrill`)
 
 Shown on `recall` and `comingSoon` pages: level (if several teach the notion) or times tables, time per
-question (none, or 2 to 99 s), length, then a `PracticeSession` ([practice.md](practice.md)). Once the
+question (none, or 2 to 99 s), number of successes to reach (5, 10 or 20), then `LessonTraining`. Once the
 child begins to answer, 5 more seconds are granted, once per question. Practice itself only
 simulates ranked games: revising one notion or the tables happens here.
 
@@ -60,6 +68,11 @@ simulates ranked games: revising one notion or the tables happens here.
   work without medals.
 
 Code: `src/services/lessons.ts`, `src/hooks/useLessons.ts`.
+
+## Layout
+
+`LESSON_PAGE_CLASS` (`src/lessons/layout.ts`) sets `text-balance`, so a paragraph never ends with a
+single word on its last line. `BackControl` is the visible back button (link or button).
 
 ## Adding a lesson
 

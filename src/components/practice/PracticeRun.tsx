@@ -1,13 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { resolvePracticeTopicLabel } from '../../lib/labels';
-import {
-  TYPING_GRACE_SECONDS,
-  currentQuestionIndex,
-  isLastQuestion,
-  type PracticeSeries,
-} from '../../lib/practice';
+import { currentQuestionIndex, isLastQuestion, type PracticeSeries } from '../../lib/practice';
 import type { PlayerIcon } from '../../services/icons';
 import { isSubscriptionRequiredError, usePracticeQuestion } from '../../hooks/usePractice';
 import { PracticeQuestionCard } from './PracticeQuestionCard';
@@ -36,13 +31,7 @@ export const PracticeRun: React.FC<PracticeRunProps> = ({
   const index = currentQuestionIndex(series);
   const nextLabel = isLastQuestion(series) ? t('practice.seeResult') : t('practice.next');
   const { topic, pending } = series;
-  const isLevelRun = topic.kind === 'level';
-  const timeLimitSeconds = isLevelRun
-    ? (question.data?.timeLimitSeconds ?? null)
-    : series.timeLimitSeconds;
-  const [startedIndex, setStartedIndex] = useState<number | null>(null);
-  const typingGrace = !isLevelRun && startedIndex === index ? TYPING_GRACE_SECONDS : 0;
-  const clockActive = question.data !== undefined && pending === null;
+  const timeLimitSeconds = question.data?.timeLimitSeconds;
 
   if (isSubscriptionRequiredError(question.error)) {
     return <Navigate to="/subscription" replace />;
@@ -54,12 +43,8 @@ export const PracticeRun: React.FC<PracticeRunProps> = ({
         <span className="rounded-full bg-primary/10 px-3 py-1 text-sm font-black text-primary-dark">
           {resolvePracticeTopicLabel(topic, t, i18n.language)}
         </span>
-        {clockActive && timeLimitSeconds !== null && (
-          <QuestionClock
-            key={index}
-            seconds={timeLimitSeconds + typingGrace}
-            onExpire={onTimeOut}
-          />
+        {pending === null && timeLimitSeconds !== undefined && (
+          <QuestionClock key={index} seconds={timeLimitSeconds} onExpire={onTimeOut} />
         )}
         <button
           type="button"
@@ -81,7 +66,6 @@ export const PracticeRun: React.FC<PracticeRunProps> = ({
         index={index}
         pending={pending}
         nextLabel={nextLabel}
-        onStart={() => setStartedIndex(index)}
         onAnswer={onAnswer}
         onNext={onNext}
       />

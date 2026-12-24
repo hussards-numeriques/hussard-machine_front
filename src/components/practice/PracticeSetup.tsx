@@ -13,6 +13,8 @@ export interface SetupStep {
 interface PracticeSetupProps {
   steps: SetupStep[];
   length: SeriesLength;
+  lengthTitle?: string;
+  lengthHint?: string;
   canStart?: boolean;
   onLengthChange: (length: SeriesLength) => void;
   onStart: () => void;
@@ -21,6 +23,8 @@ interface PracticeSetupProps {
 export const PracticeSetup: React.FC<PracticeSetupProps> = ({
   steps,
   length,
+  lengthTitle,
+  lengthHint,
   canStart = true,
   onLengthChange,
   onStart,
@@ -28,20 +32,23 @@ export const PracticeSetup: React.FC<PracticeSetupProps> = ({
   const { t } = useTranslation();
   const lengthStep: SetupStep = {
     key: 'length',
-    title: t('practice.length'),
+    title: lengthTitle ?? t('practice.length'),
     content: (
-      <div className="grid grid-cols-3 gap-2">
-        {SERIES_LENGTHS.map((option) => (
-          <ChoiceButton
-            key={option}
-            selected={option === length}
-            onClick={() => onLengthChange(option)}
-            className="text-2xl font-black"
-          >
-            {option}
-          </ChoiceButton>
-        ))}
-      </div>
+      <>
+        <div className="grid grid-cols-3 gap-2">
+          {SERIES_LENGTHS.map((option) => (
+            <ChoiceButton
+              key={option}
+              selected={option === length}
+              onClick={() => onLengthChange(option)}
+              className="text-2xl font-black"
+            >
+              {option}
+            </ChoiceButton>
+          ))}
+        </div>
+        {lengthHint && <p className="text-sm font-semibold text-slate-500">{lengthHint}</p>}
+      </>
     ),
   };
 

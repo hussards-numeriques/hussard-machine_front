@@ -40,9 +40,12 @@ export const MethodLesson: React.FC<MethodLessonProps> = ({
   if (isTraining) {
     return (
       <LessonTraining
-        notion={notion}
-        level={level}
+        topic={{ kind: 'notion', level, notion }}
+        goal={TRAINING_GOAL}
+        quitLabel={t('lessons.quitTraining')}
+        successText={t('lessons.trainedText', { goal: TRAINING_GOAL })}
         explainTrick={explainTrick}
+        medal={{ level, notion }}
         onQuit={() => setIsTraining(false)}
       />
     );

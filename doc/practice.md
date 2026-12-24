@@ -4,8 +4,8 @@ Réservé aux abonnés **Calc Rush+**. **L'entraînement simule le classé sans 
 choisit un niveau et une longueur (5, 10 ou 20), et reçoit les questions d'une partie de ce niveau,
 avec leur temps limite (`time_limit_seconds`). Aucun réglage de temps, aucun délai supplémentaire.
 
-Réviser une notion ou des tables se fait dans les **cours** ([lessons.md](lessons.md)), qui
-réutilisent la même série (`PracticeSession`). Le sujet est un `PracticeTopic`
+Réviser une notion ou des tables se fait dans les **cours** ([lessons.md](lessons.md)), avec une autre
+règle : réussir N fois, sans note (`LessonTraining`). Le sujet est un `PracticeTopic`
 (`services/practice.ts`), union discriminée :
 
 - `{ kind: 'level', level }` : l'entraînement.
@@ -50,7 +50,7 @@ exporté par `services/gameSchemas.ts`). Erreurs (`ApiError.code`) : `INVALID_TO
   `SERIES_LENGTHS` (5, 10, 20 : 20 est le maximum), encouragements.
   Temps optionnel : `TIME_LIMIT_MIN_SECONDS` (2), `TIME_LIMIT_MAX_SECONDS` (99),
   `DEFAULT_TIME_LIMIT_SECONDS` (12), `clampTimeLimit`, `TYPING_GRACE_SECONDS` (5). `toggleTable` (sélection triée).
-  `PracticeSeries` porte `topic` et `timeLimitSeconds` (`null` = pas de limite) ; `pending` est un `PendingAnswer` (`answered` avec la réponse donnée, ou
+  Ces réglages ne servent qu'aux cours. `PracticeSeries` porte `topic` ; `pending` est un `PendingAnswer` (`answered` avec la réponse donnée, ou
   `timedOut`). `timeOutQuestion` marque la question comme expirée (sans effet si une réponse est
   déjà en attente) ; une question expirée vaut `toReview` dans
   `outcomes` : elle ne compte pas dans la note. `teachingLevels` et `closestLevel` servent
@@ -76,13 +76,12 @@ question ou l'écran change.
   `/subscription`), niveau (présélectionné sur le profil) et longueur. Précharge le modèle manuscrit
   (`usePreloadHandwriting`, aussi sur les cours).
 - `PracticeSetup` : carte de réglages partagée avec les cours ; reçoit ses étapes et ajoute la
-  longueur et le bouton de départ.
+  longueur (titre et aide remplaçables) et le bouton de départ.
 - `PracticeSession` : une série de bout en bout (questions, résultat, rejeu, toast d'icône).
 - `PracticeRun` : assemble `ProgressSteps` (barre segmentée neutre, sans bon/faux),
   `QuestionClock` et `PracticeQuestionCard`, partagés avec l'exercice des cours. La carte rend
-  `QuestionPrompt` et `AnswerInput` du jeu (remontés par question via `key`). Si `timeLimitSeconds` est défini
-  (ou si le sujet est un niveau : temps de la question), un `CountdownBadge` décompte chaque question. Dans les cours seulement, 5 secondes de plus, une seule fois par
-  question, dès que l'élève commence à répondre ; à zéro, `onTimeOut` appelle `timeOutQuestion` :
+  `QuestionPrompt` et `AnswerInput` du jeu (remontés par question via `key`). Si la question a un temps
+  limite, un `CountdownBadge` la décompte ; à zéro, `onTimeOut` appelle `timeOutQuestion` :
   carte « Temps écoulé ! » (`practice.timedOutTitle`) avec la bonne réponse. Juste → « Bravo ! » (texte
   varié), Rushy champion, mini-confettis, passage automatique après 1,4 s ou bouton.
   Faux → carte calme (bordure ambre) : réponse donnée barrée, bonne réponse en vert, mot
@@ -90,8 +89,8 @@ question ou l'écran change.
 - `PracticeResult` : note en grand sur les seules questions répondues, nombre de calculs « à
   revoir » (temps écoulé), une étoile par question (couleur neutre si à revoir), message selon
   `ratePractice`, confettis, « Rejouer » (nouveau `runId`) ou
-  « Changer les réglages » (choix conservés). Le rejeu conserve sujet,
-  longueur et temps limite.
+  « Changer les réglages » (choix conservés). Le rejeu conserve sujet et
+  longueur.
 
 ## Points d'entrée (abonnés uniquement)
 
@@ -108,6 +107,6 @@ entraînement » listé dans `PERKS` de `/subscription`.
 ## Tests
 
 `lib/practice.spec.ts`, `services/practice.spec.ts`, `components/practice/PracticeRun.spec.tsx`
-(temps limité, délai de saisie, verrou du bouton après un temps écoulé), `pages/PracticePage.spec.tsx` (garde,
-niveau, série complète, relance, toast d'icône), `lessons/NotionDrill.spec.tsx` (tables, temps limité), `components/icons/IconUnlockToast.spec.tsx`, plus les cas de visibilité dans `Header.spec.tsx`
+(temps limité, verrou du bouton après un temps écoulé), `pages/PracticePage.spec.tsx` (garde,
+niveau, série complète, relance, toast d'icône), `lessons/NotionDrill.spec.tsx` (tables, temps limité, délai de saisie, réussites sans pénalité), `components/icons/IconUnlockToast.spec.tsx`, plus les cas de visibilité dans `Header.spec.tsx`
 et `HomePage.spec.tsx`.

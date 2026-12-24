@@ -50,9 +50,9 @@ describe('teaching levels', () => {
 });
 
 describe('isTrainingComplete', () => {
-  it('needs exactly 10 correct answers, whatever the misses and timeouts', () => {
-    let series = startSeries(notionTopic, 10, 1, null);
-    for (let index = 0; index < 9; index++) {
+  it.each([5, 10, 20] as const)('needs %i correct answers, whatever the misses', (goal) => {
+    let series = startSeries(notionTopic, goal, 1);
+    for (let index = 0; index < goal - 1; index++) {
       series = nextQuestion(answerQuestion(series, 1, 1));
       series = nextQuestion(answerQuestion(series, 0, 1));
       series = nextQuestion(timeOutQuestion(series));
@@ -65,7 +65,7 @@ describe('isTrainingComplete', () => {
 
 describe('practice series', () => {
   it('records each answer once, then moves on until the end', () => {
-    let series = startSeries(notionTopic, 5, 1, null);
+    let series = startSeries(notionTopic, 5, 1);
     series = answerQuestion(series, 12, 12);
     expect(series.pending).toEqual({ kind: 'answered', given: 12, outcome: 'correct' });
     expect(answerQuestion(series, 3, 12)).toBe(series);
@@ -83,13 +83,8 @@ describe('practice series', () => {
     expect(correctCount(series)).toBe(4);
   });
 
-  it('keeps the time limit chosen at start', () => {
-    expect(startSeries(timesTablesTopic, 5, 1, null).timeLimitSeconds).toBeNull();
-    expect(startSeries(timesTablesTopic, 5, 1, 10).timeLimitSeconds).toBe(10);
-  });
-
   it('sets a timed-out question aside for review and ignores late answers', () => {
-    const series = startSeries(timesTablesTopic, 5, 1, 10);
+    const series = startSeries(timesTablesTopic, 5, 1);
     expect(timeOutQuestion(series).pending).toEqual({ kind: 'timedOut' });
     expect(nextQuestion(timeOutQuestion(series)).outcomes).toEqual(['toReview']);
     expect(toReviewCount(nextQuestion(timeOutQuestion(series)))).toBe(1);

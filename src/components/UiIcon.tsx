@@ -2,6 +2,16 @@ import React from 'react';
 import { cn } from '../lib/utils';
 
 const ICONS = {
+  back: (
+    <path
+      d="M11 5l-7 7 7 7M4.5 12H20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  ),
   lock: (
     <>
       <path
